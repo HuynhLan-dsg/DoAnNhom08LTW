@@ -1,5 +1,24 @@
 ﻿@model DoAnNhom08LTW.Models.ViewModels.RegisterViewModel
 
+<style>
+    .password-swrapper{
+        position:relative;
+    }
+
+    .eye-btn {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-60%);
+        border: none;
+        background: none;
+        cursor: pointer;
+    }
+    .eye-closed
+    {
+        display: none;
+    }
+</style>
 <section class="section">
     <div class="auth_container">
 
@@ -42,20 +61,44 @@
                 </div>
 
                 <div class="form_group form_pass">
-                    <input asp-for="Password"
-                           type="password"
-                           placeholder="Password"
-                           class="form_input" />
+                    <div class="password-swrapper">
+                        <input asp-for="Password" id="password"
+                               type="password"
+                               placeholder="Password"
+                               class="form_input" />
+                        <button type="button" class="eye-btn" onclick="togglePassword('password', this)" title="An/hien mat khau">
+                            <img asp-append-version="true"
+                                 src="~/user/image/icons/eye_open.png"
+                                 class="eye-open" />
+
+                            <img asp-append-version="true"
+                                 src="~/user/image/icons/eye_close.png"
+                                 class="eye-closed" />
+                        </button>
+                    </div>
                     <span asp-validation-for="Password"
                           class="text-danger">
                     </span>
                 </div>
 
                 <div class="form_group form_pass">
-                    <input asp-for="ConfirmPassword"
-                           type="password"
-                           placeholder="Confirm Password"
-                           class="form_input" />
+                    <div class="password-swrapper">
+                        <input asp-for="ConfirmPassword"
+                               type="password"
+                               id="confirmpassword"
+                               placeholder="Confirm Password"
+                               class="form_input" />
+                        <button type="button" class="eye-btn" onclick="togglePassword('confirmpassword', this)" title="An/hien mat khau">
+                            <img asp-append-version="true"
+                                 src="~/user/image/icons/eye_open.png"
+                                 class="eye-open" />
+
+                            <img asp-append-version="true"
+                                 src="~/user/image/icons/eye_close.png"
+                                 class="eye-closed" />
+                        </button>
+                    </div>
+                   
                     <span asp-validation-for="ConfirmPassword"
                           class="text-danger">
                     </span>
@@ -84,3 +127,24 @@
         </div>
     </div>
 </section>
+<script>
+    function togglePassword(inputId, btn)
+    {
+        const input = document.getElementById(inputId);
+        const eyeOpen = btn.querySelector('.eye-open');
+        const eyeClosed= btn.querySelector('.eye-closed');
+
+        if(input.type=="password")
+        {
+            input.type = "text";
+            eyeOpen.style.display="none";
+            eyeClosed.style.display="block";
+        }
+        else
+        {
+            input.type = "password";
+            eyeOpen.style.display="block";
+            eyeClosed.style.display = "none";
+        }
+    }
+</script>

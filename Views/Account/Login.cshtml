@@ -1,4 +1,26 @@
 ﻿@model DoAnNhom08LTW.Models.ViewModels.LoginViewModel
+<style>
+    .password_wrapper
+    {
+        position: relative; /*Gui tham chieu den nut eye*/
+    }
+    .eye-btn
+    {
+        position: absolute;
+        right: 15px; /*Cach ben phai 15px*/
+        transform: translateY(-20%);
+        border: none;
+        background: none;
+        cursor: pointer;
+    }
+
+    .form_input {
+        padding-right: 45px;
+    }
+    .eye-closed{
+        display:none;
+    }
+</style>
 <section class="section">
     <div class="auth_container">
         <div class="auth_img">
@@ -18,10 +40,23 @@
                     </span>
                 </div>
                 <div class="form_group form_pass">
-                    <input type="password"
-                        asp-for="Password"
-                           placeholder="Password"
-                           class="form_input" />
+                   <div class="password_wrapper">
+                        <input type="password"
+                                id="password"
+                               asp-for="Password"
+                               placeholder="Password"
+                               class="form_input" />
+                        <button type="button" class="eye-btn" onclick="togglePassword('password', this)">
+                            <img asp-append-version="true"
+                                 src="~/user/image/icons/eye_open.png"
+                                 class="eye-open" />
+
+                            <img asp-append-version="true"
+                                 src="~/user/image/icons/eye_close.png"
+                                 class="eye-closed" />
+                        </button>
+                   </div>
+                    
                     <span asp-validation-for="Password" class="text-danger"></span>
                 </div>
                 <div class="form_group">
@@ -40,3 +75,20 @@
         </div>
     </div>
 </section>
+<script>
+    function togglePassword(inputId, btn) {
+        const input = document.getElementById(inputId);
+        const eyeOpen = btn.querySelector('.eye-open');
+        const eyeClosed = btn.querySelector('.eye-closed');
+
+        if (input.type === "password") {
+            input.type = "text";
+            eyeOpen.style.display = "none";
+            eyeClosed.style.display = "block";
+        } else {
+            input.type = "password";
+            eyeOpen.style.display = "block";
+            eyeClosed.style.display = "none";
+        }
+    }
+</script>
