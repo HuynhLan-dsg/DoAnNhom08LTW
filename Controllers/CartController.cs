@@ -1,8 +1,11 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using DoAnNhom08LTW.Services.Interfaces;
+using Microsoft.AspNetCore.Authentication;
 
+using Microsoft.AspNetCore.Authorization;
 namespace DoAnNhom08LTW.Controllers
 {
+    [Authorize]
     public class CartController : Controller
     {
         private readonly ICartService _cartService;
