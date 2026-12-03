@@ -3,7 +3,7 @@
 @using System.Text.Json
 @using DoAnNhom08LTW.Models.ViewModels.Admin
 @{
-    ViewData["Title"] = "Bảng điều khiển (Dashboard)";
+    ViewData["Title"] = "Dashboard";
     Layout = "~/Areas/Admin/Views/Shared/_Layout_admin.cshtml";
     var viCulture = CultureInfo.GetCultureInfo("vi-VN");
     var monthlyLabelsJson = JsonSerializer.Serialize(Model.DoanhThuTheoThang.Select(m => $"Tháng {m.Thang}"));
@@ -182,11 +182,7 @@
                             <td>@order.TenNguoiNhan</td>
                             <td>@order.NgayDat.ToString("dd/MM/yyyy")</td>
                             <td class="fw-semibold text-danger">@order.TongTien.ToString("N0", viCulture) ₫</td>
-                            <td>
-                                <span class="badge @OrderStatusHelper.GetBadgeClass(order.TrangThai)">
-                                    @OrderStatusHelper.GetDisplayName(order.TrangThai)
-                                </span>
-                            </td>
+                            <td>@OrderStatusHelper.GetDisplayName(order.TrangThai)</td>
                             <td class="text-end">
                                 <a asp-area="Admin" asp-controller="Order" asp-action="Details" asp-route-id="@order.Id"
                                    class="btn btn-sm btn-outline-secondary">

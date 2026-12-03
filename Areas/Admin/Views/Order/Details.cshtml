@@ -27,9 +27,7 @@
 <div class="d-flex justify-content-between align-items-center mb-3">
     <div class="d-flex align-items-center gap-2">
         <h5 class="fw-bold mb-0">Đơn hàng @orderCode</h5>
-        <span class="badge @OrderStatusHelper.GetBadgeClass(Model.TrangThai) fs-6">
-            @OrderStatusHelper.GetDisplayName(Model.TrangThai)
-        </span>
+        <span class="text-muted">(@OrderStatusHelper.GetDisplayName(Model.TrangThai))</span>
     </div>
     <a asp-area="Admin" asp-controller="Order" asp-action="Index" class="btn btn-sm btn-outline-secondary">
         <i class="bi bi-arrow-left me-1"></i>Quay lại danh sách
@@ -80,7 +78,7 @@
                     <dd class="col-sm-7">@Model.NgayDat.ToString("dd/MM/yyyy HH:mm:ss")</dd>
 
                     <dt class="col-sm-5 text-muted">Phương thức thanh toán</dt>
-                    <dd class="col-sm-7"><span class="badge bg-light text-dark border">@Model.PhuongThucThanhToan</span></dd>
+                    <dd class="col-sm-7">@Model.PhuongThucThanhToan</dd>
 
                     <dt class="col-sm-5 text-muted">Ghi chú</dt>
                     <dd class="col-sm-7">@(string.IsNullOrWhiteSpace(Model.GhiChu) ? "Không có" : Model.GhiChu)</dd>
@@ -190,7 +188,7 @@
                                     </div>
                                 </td>
                                 <td class="text-end">@item.DonGia.ToString("N0", viCulture) ₫</td>
-                                <td class="text-center"><span class="badge bg-light text-dark border">@item.SoLuong</span></td>
+                                <td class="text-center">@item.SoLuong</td>
                                 <td class="text-end pe-4 fw-semibold text-danger">@lineTotal.ToString("N0", viCulture) ₫</td>
                             </tr>
                         }

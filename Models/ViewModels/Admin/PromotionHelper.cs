@@ -6,7 +6,7 @@ namespace DoAnNhom08LTW.Models.ViewModels.Admin
     public static class PromotionHelper
     {
         public const string PhanTram = "PhanTram";
-        public const string SoTien = "SoTien";
+        public const string SoTien = "Tien";
 
         public static string NormalizeType(string? loaiGiam)
         {
@@ -14,7 +14,7 @@ namespace DoAnNhom08LTW.Models.ViewModels.Admin
             var lower = loaiGiam.Trim().ToLowerInvariant();
             if (lower is "phantram" or "%" or "percent" or "phần trăm")
                 return PhanTram;
-            if (lower is "sotien" or "tienmat" or "vnd" or "vnđ" or "fixed" or "số tiền")
+            if (lower is "tien" or "sotien" or "tienmat" or "vnd" or "vnđ" or "fixed" or "số tiền")
                 return SoTien;
             return loaiGiam.Trim();
         }

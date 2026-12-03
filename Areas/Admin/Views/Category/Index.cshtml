@@ -85,23 +85,8 @@
                                     }
                                 </td>
                                 <td class="fw-medium text-dark">@item.TenDanhMuc</td>
-                                <td class="text-center">
-                                    <span class="badge bg-light text-dark border">@productCount sản phẩm</span>
-                                </td>
-                                <td>
-                                    @if (item.DangHoatDong)
-                                    {
-                                        <span class="badge bg-success-subtle text-success border border-success-subtle">
-                                            <i class="bi bi-check-circle me-1"></i>Hoạt động
-                                        </span>
-                                    }
-                                    else
-                                    {
-                                        <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle">
-                                            <i class="bi bi-eye-slash me-1"></i>Tạm ẩn
-                                        </span>
-                                    }
-                                </td>
+                                <td class="text-center">@productCount</td>
+                                <td>@(item.DangHoatDong ? "Hoạt động" : "Tạm ẩn")</td>
                                 <td class="text-end pe-4">
                                     <div class="d-inline-flex gap-1">
                                         <a asp-area="Admin" asp-controller="Category" asp-action="Edit" asp-route-id="@item.Id"

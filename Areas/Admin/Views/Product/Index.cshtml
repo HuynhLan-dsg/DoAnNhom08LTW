@@ -122,9 +122,7 @@
                                 <td>
                                     @if (item.KhuyenMai != null)
                                     {
-                                        <span class="badge bg-danger-subtle text-danger border border-danger-subtle">
-                                            -@PromotionHelper.FormatDiscount(item.KhuyenMai.LoaiGiam, item.KhuyenMai.GiaTriGiam)
-                                        </span>
+                                        <span class="text-danger">-@PromotionHelper.FormatDiscount(item.KhuyenMai.LoaiGiam, item.KhuyenMai.GiaTriGiam)</span>
                                     }
                                     else
                                     {
@@ -142,28 +140,15 @@
                                         </button>
                                         @if (item.SoLuongTon == 0)
                                         {
-                                            <span class="badge bg-danger ms-1">Hết</span>
+                                            <span class="text-danger small ms-1">Hết</span>
                                         }
                                         else if (item.SoLuongTon <= 10)
                                         {
-                                            <span class="badge bg-warning text-dark ms-1">Thấp</span>
+                                            <span class="text-warning small ms-1">Thấp</span>
                                         }
                                     </form>
                                 </td>
-                                <td>
-                                    @if (item.DangBan)
-                                    {
-                                        <span class="badge bg-success-subtle text-success border border-success-subtle">
-                                            <i class="bi bi-check-circle me-1"></i>Đang bán
-                                        </span>
-                                    }
-                                    else
-                                    {
-                                        <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle">
-                                            <i class="bi bi-pause-circle me-1"></i>Ngừng bán
-                                        </span>
-                                    }
-                                </td>
+                                <td>@(item.DangBan ? "Đang bán" : "Ngừng bán")</td>
                                 <td class="text-end pe-4">
                                     <div class="d-inline-flex gap-1">
                                         <a asp-area="Admin" asp-controller="Product" asp-action="Edit" asp-route-id="@item.Id"

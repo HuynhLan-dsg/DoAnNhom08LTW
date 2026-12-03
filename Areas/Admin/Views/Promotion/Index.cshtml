@@ -80,14 +80,8 @@
                                     <div>@item.NgayBatDau.ToString("dd/MM/yyyy HH:mm")</div>
                                     <div class="text-muted">đến @item.NgayKetThuc.ToString("dd/MM/yyyy HH:mm")</div>
                                 </td>
-                                <td class="text-center">
-                                    <span class="badge bg-light text-dark border">@productCount SP</span>
-                                </td>
-                                <td>
-                                    <span class="badge @PromotionHelper.GetStatusBadgeClass(item)">
-                                        @PromotionHelper.GetStatusText(item)
-                                    </span>
-                                </td>
+                                <td class="text-center">@productCount</td>
+                                <td>@PromotionHelper.GetStatusText(item)</td>
                                 <td class="text-end pe-4">
                                     <div class="d-inline-flex gap-1">
                                         <a asp-area="Admin" asp-controller="Promotion" asp-action="Edit" asp-route-id="@item.Id"
