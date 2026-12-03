@@ -29,6 +29,18 @@ namespace DoAnNhom08LTW
                 AccountService>();
             builder.Services.AddScoped<EmailService>();
 
+            // Phần sản phẩm
+            // Đăng ký Repository sản phẩm
+            builder.Services.AddScoped<
+                IProductRepository, ProductRepository>();
+            // Đăng ký Service sản phẩm
+            builder.Services.AddScoped<
+                IProductService, ProductService>();
+            // Đăng ký dịch vụ truy cập HttpContext
+            builder.Services.AddHttpContextAccessor();
+            // Đăng ký dịch vụ xử lý giỏ hàng
+            builder.Services.AddScoped<ICartService, CartService>();
+
             //đăng ký cho DbContext
             builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("conn")));
 

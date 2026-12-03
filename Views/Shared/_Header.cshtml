@@ -1,11 +1,37 @@
 ﻿<style>
-    /* Thêm đoạn này để đưa toàn bộ thanh nav nổi lên trên cùng */
+    /* Đưa thanh điều hướng lên trên các thành phần khác */
     .nav {
         position: relative;
         z-index: 9999;
         overflow: visible !important;
     }
 
+    /* Định dạng tên thương hiệu TLTStore */
+    .nav_logo {
+        font-size: 4.0rem;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+        .nav_logo span {
+            color: #DB4444;
+        }
+
+        .nav_logo span {
+            color: #DB4444;
+        }
+
+    /* Định dạng nút tìm kiếm */
+    .nav_search_button {
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Khung chứa thông tin tài khoản */
     .user_dropdown {
         position: relative;
         display: flex;
@@ -17,9 +43,10 @@
         align-items: center;
         gap: 10px;
         cursor: pointer;
-        padding: 5px 0; /* Tăng vùng đệm để dễ rê chuột */
+        padding: 5px 0;
     }
 
+    /* Ảnh đại diện tài khoản */
     .user_avatar {
         width: 45px;
         height: 45px;
@@ -28,9 +55,10 @@
         border: 2px solid #DB4444;
     }
 
+    /* Menu tài khoản mặc định được ẩn */
     .user_dropdown_menu {
         position: absolute;
-        top: 100%; /* Sát ngay dưới toggle để tránh mất hover khi di chuột */
+        top: 100%;
         right: 0;
         width: 220px;
         background: white;
@@ -44,12 +72,15 @@
         z-index: 999999;
     }
 
-    .user_dropdown:hover .user_dropdown_menu {
+    /* Hiển thị menu khi rê chuột vào tài khoản */
+    .user_dropdown:hover .user_dropdown_menu,
+    .user_dropdown:focus-within .user_dropdown_menu {
         opacity: 1;
         visibility: visible;
         transform: translateY(0);
     }
 
+    /* Định dạng các mục trong menu tài khoản */
     .dropdown_item {
         display: block;
         padding: 12px 16px;
@@ -61,78 +92,167 @@
             background: #f5f5f5;
         }
 
+    /* Màu chữ của chức năng đăng xuất */
     .logout {
         color: #DB4444;
     }
 </style>
+
+
+@* Thanh thông tin phía trên website *@
 <div class="top_nav">
     <div class="container top_nav_container">
         <div class="top_nav_wrapper">
+
             <p class="tap_nav_p">
-                Summer Sale For All Swim Suits And Free Express Delivery - OFF 50%!
+                TLTStore - Phụ kiện điện thoại, mua sắm tiện lợi!
             </p>
-            <a href="#" class="top_nav_link">SHOP NOW</a>
+
+            <a asp-area=""
+               asp-controller="Product"
+               asp-action="Index"
+               class="top_nav_link">
+                MUA SẮM NGAY
+            </a>
+
         </div>
     </div>
 </div>
+
+
+@* Thanh điều hướng chính *@
 <nav class="nav">
     <div class="container nav_container">
-        <a href="#" class="nav_logo">EXCLUSIVE</a>
+
+        @* Logo liên kết về trang chủ *@
+        <a asp-area=""
+           asp-controller="Home"
+           asp-action="Index"
+           class="nav_logo">
+            TLT<span>Store</span>
+        </a>
+
+
+        @* Danh sách menu điều hướng *@
         <ul class="nav_list">
-            <li class="nav_item"><a href="/" class="nav_link">Home</a></li>
-            <li class="nav_item"><a href="#" class="nav_link">About</a></li>
-            <li class="nav_item"><a href="#" class="nav_link">Contact</a></li>
-            
+
+            <li class="nav_item">
+                <a asp-area=""
+                   asp-controller="Home"
+                   asp-action="Index"
+                   class="nav_link">
+                    Trang chủ
+                </a>
+            </li>
+
+            <li class="nav_item">
+                <a asp-area=""
+                   asp-controller="Product"
+                   asp-action="Index"
+                   class="nav_link">
+                    Sản phẩm
+                </a>
+            </li>
+
         </ul>
+
+
         <div class="nav_items">
-            <form action="#" class="nav_form">
+
+            @* Form tìm kiếm sản phẩm theo tên *@
+            <form asp-area=""
+                  asp-controller="Product"
+                  asp-action="Index"
+                  method="get"
+                  class="nav_form">
+
                 <input type="text"
+                       name="tuKhoa"
                        class="nav_input"
-                       placeholder="search here...." />
-                <img src="~/user/image/search.png" alt="" class="nav_search" />
+                       placeholder="Tìm kiếm sản phẩm..."
+                       value="@Context.Request.Query["tuKhoa"]"
+                       aria-label="Tìm kiếm sản phẩm" />
+
+                <button type="submit"
+                        class="nav_search_button"
+                        aria-label="Tìm kiếm">
+
+                    <img src="~/user/image/search.png"
+                         alt="Tìm kiếm"
+                         class="nav_search" />
+
+                </button>
+
             </form>
-            <img src="~/user/image/heart.png" alt="" class="nav_heart" />
-            <a asp-action="Index" asp-controller="Cart">
-                <img src="~/user/image/cart.png" alt="" class="nav_cart" />
+
+
+            @* Liên kết đến trang giỏ hàng *@
+            <a asp-area=""
+               asp-controller="Cart"
+               asp-action="Index">
+
+                <img src="~/user/image/cart.png"
+                     alt="Giỏ hàng"
+                     class="nav_cart" />
+
             </a>
+
+
+            @* Kiểm tra người dùng đã đăng nhập hay chưa *@
             @if (User.Identity?.IsAuthenticated == true)
             {
                 <div class="user_dropdown">
 
-                    <div class="user_dropdown_toggle">
+                    @* Hiển thị ảnh đại diện và tên tài khoản *@
+                    <div class="user_dropdown_toggle"
+                         tabindex="0">
+
                         <img src="~/user/image/icons/avatar.jpg"
+                             alt="Ảnh đại diện"
                              class="user_avatar" />
 
                         <span class="user_name">
                             @User.Identity.Name
                         </span>
+
                     </div>
 
+
+                    @* Menu chức năng của tài khoản *@
                     <div class="user_dropdown_menu">
 
-                        <a asp-controller="Account"
+                        <a asp-area=""
+                           asp-controller="Account"
                            asp-action="Profile"
                            class="dropdown_item">
                             Hồ sơ cá nhân
                         </a>
 
-                        <a asp-controller="Order"
+                        <a asp-area=""
+                           asp-controller="Order"
                            asp-action="Index"
                            class="dropdown_item">
                             Đơn hàng của tôi
                         </a>
 
-                        <a asp-controller="Account"
+                        @* Chỉ tài khoản Admin mới thấy trang quản trị *@
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-area="Admin"
+                               asp-controller="Dashboard"
+                               asp-action="Index"
+                               class="dropdown_item"
+                               style="font-weight: 600; color: #DB4444;">
+                                Trang quản trị
+                            </a>
+                        }
+
+                        <a asp-area=""
+                           asp-controller="Account"
                            asp-action="Logout"
                            class="dropdown_item logout">
                             Đăng xuất
                         </a>
-                        @if (User.IsInRole("Admin"))
-                        {
-                            <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="dropdown_item" style="font-weight: 600; color: #DB4444;">
-                                Trang quản trị (Admin)
-                            </a>
-                        }
 
                     </div>
 
@@ -140,24 +260,35 @@
             }
             else
             {
-                <a asp-action="Login"
+                @* Chưa đăng nhập thì hiển thị liên kết đăng nhập *@
+                <a asp-area=""
                    asp-controller="Account"
+                   asp-action="Login"
                    class="nav_link">
                     Đăng nhập
                 </a>
             }
+
         </div>
+
+
+        @* Biểu tượng mở menu trên thiết bị di động *@
         <span class="hamburger">
+
             <svg xmlns="http://www.w3.org/2000/svg"
                  fill="none"
                  viewBox="0 0 24 24"
                  stroke-width="1.5"
                  stroke="currentColor"
                  class="w-6 h-6">
+
                 <path stroke-linecap="round"
                       stroke-linejoin="round"
                       d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+
             </svg>
+
         </span>
+
     </div>
 </nav>

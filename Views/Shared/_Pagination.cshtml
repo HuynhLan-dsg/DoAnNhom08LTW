@@ -1,5 +1,61 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
+﻿@model DoAnNhom08LTW.Models.ViewModels.ProductListViewModel
+
+@if (Model.TongTrang > 1)
+{
+    <nav class="product_pagination"
+         aria-label="Phân trang sản phẩm">
+
+        @if (Model.TrangHienTai > 1)
+        {
+            <a asp-controller="Product"
+               asp-action="Index"
+               asp-route-trang="@(Model.TrangHienTai - 1)"
+               asp-route-tuKhoa="@Model.TuKhoa"
+               asp-route-danhMucId="@Model.DanhMucId"
+               asp-route-thuongHieu="@Model.ThuongHieu"
+               asp-route-giaTu="@Model.GiaTu"
+               asp-route-giaDen="@Model.GiaDen"
+               asp-route-sapXep="@Model.SapXep">
+
+                Trước
+
+            </a>
+        }
+
+        @for (int i = 1; i <= Model.TongTrang; i++)
+        {
+            <a asp-controller="Product"
+               asp-action="Index"
+               asp-route-trang="@i"
+               asp-route-tuKhoa="@Model.TuKhoa"
+               asp-route-danhMucId="@Model.DanhMucId"
+               asp-route-thuongHieu="@Model.ThuongHieu"
+               asp-route-giaTu="@Model.GiaTu"
+               asp-route-giaDen="@Model.GiaDen"
+               asp-route-sapXep="@Model.SapXep"
+               class="@(i == Model.TrangHienTai ? "active" : "")">
+
+                @i
+
+            </a>
+        }
+
+        @if (Model.TrangHienTai < Model.TongTrang)
+        {
+            <a asp-controller="Product"
+               asp-action="Index"
+               asp-route-trang="@(Model.TrangHienTai + 1)"
+               asp-route-tuKhoa="@Model.TuKhoa"
+               asp-route-danhMucId="@Model.DanhMucId"
+               asp-route-thuongHieu="@Model.ThuongHieu"
+               asp-route-giaTu="@Model.GiaTu"
+               asp-route-giaDen="@Model.GiaDen"
+               asp-route-sapXep="@Model.SapXep">
+
+                Sau
+
+            </a>
+        }
+
+    </nav>
 }

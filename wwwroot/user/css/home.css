@@ -1,0 +1,364 @@
+﻿/* =====================================
+   GIAO DIỆN TRANG CHỦ
+   ===================================== */
+
+
+/* 1. DANH MỤC BÊN TRÁI VÀ KHUNG BANNER */
+
+.home_header {
+    display: grid; /* Chia bố cục dạng lưới */
+    /* Cột danh mục rộng 240px,
+       cột banner chiếm phần còn lại */
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 3rem; /* Khoảng cách giữa hai cột */
+    align-items: start; /* Căn về phía trên */
+    padding-top: 3rem; /* Khoảng cách phía trên */
+}
+
+/* Khung danh mục bên trái */
+.home_sidebar {
+    max-height: 40rem; /* Chiều cao tối đa */
+    overflow-y: auto; /* Cho phép cuộn dọc */
+    border-right: 1px solid #ddd; /* Viền bên phải */
+    padding-right: 1.5rem; /* Khoảng đệm bên phải */
+}
+
+    /* Tiêu đề danh mục */
+    .home_sidebar h3 {
+        font-size: 1.8rem; /* Cỡ chữ */
+        margin-bottom: 1.5rem; /* Khoảng cách bên dưới */
+    }
+
+/* Từng đường dẫn danh mục */
+.home_sidebar_link {
+    display: flex; /* Sắp xếp theo hàng */
+    justify-content: space-between; /* Đẩy hai phần về hai phía */
+    align-items: center; /* Căn giữa theo chiều dọc */
+    padding: 1rem 0.8rem; /* Khoảng đệm */
+    color: #222; /* Màu chữ */
+    font-size: 1.5rem; /* Cỡ chữ */
+    transition: 0.2s; /* Thời gian chuyển hiệu ứng */
+}
+
+    /* Khi rê chuột vào danh mục */
+    .home_sidebar_link:hover {
+        color: #db4444; /* Đổi chữ sang màu đỏ */
+        background-color: #fff3f3; /* Đổi màu nền */
+        border-radius: 0.4rem; /* Bo góc */
+    }
+
+
+/* 2. BANNER TỰ ĐỘNG CHUYỂN ẢNH */
+
+/* Khung chứa toàn bộ banner */
+.home_banner_slider {
+    width: 100%; /* Chiếm hết chiều rộng */
+    min-width: 0; /* Cho phép thu nhỏ theo khung */
+    height: 40rem; /* Chiều cao banner */
+    border-radius: 0.6rem; /* Bo góc */
+    overflow: hidden; /* Ẩn phần vượt khỏi khung */
+    background-color: #f5f5f5; /* Màu nền */
+}
+
+    /* Khung chứa từng ảnh banner */
+    .home_banner_slider .swiper-slide {
+        width: 100%;
+        height: 100%;
+    }
+
+        /* Đường dẫn khi bấm vào banner */
+        .home_banner_slider .swiper-slide a {
+            display: block; /* Hiển thị dạng khối */
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Hình ảnh banner */
+        .home_banner_slider .swiper-slide img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            /* Phủ kín khung, giữ tỷ lệ ảnh */
+            object-fit: cover;
+        }
+
+
+    /* Nút chuyển banner trái và phải */
+
+    .home_banner_slider .swiper-button-prev,
+    .home_banner_slider .swiper-button-next {
+        color: #fff; /* Màu trắng */
+        /* Nền đen trong suốt 35% */
+        background: rgba(0, 0, 0, 0.35);
+        width: 3.8rem;
+        height: 3.8rem;
+        border-radius: 50%; /* Tạo nút hình tròn */
+    }
+
+        /* Kích thước biểu tượng mũi tên */
+        .home_banner_slider .swiper-button-prev::after,
+        .home_banner_slider .swiper-button-next::after {
+            font-size: 1.6rem;
+        }
+
+
+    /* Các dấu chấm chuyển banner */
+
+    .home_banner_slider .swiper-pagination-bullet {
+        width: 1rem;
+        height: 1rem;
+        background-color: #fff;
+        opacity: 0.7; /* Độ hiển thị 70% */
+    }
+
+    /* Dấu chấm của banner đang được hiển thị */
+    .home_banner_slider .swiper-pagination-bullet-active {
+        background-color: #db4444; /* Màu đỏ */
+        opacity: 1; /* Hiển thị rõ hoàn toàn */
+    }
+
+
+/* 3. CÁC KHU VỰC SẢN PHẨM */
+
+/* Khoảng cách giữa các khu vực */
+.home_section {
+    margin-top: 6rem;
+}
+
+    /* Khoảng cách dưới tiêu đề khu vực */
+    .home_section .section_header {
+        margin-bottom: 3rem;
+    }
+
+/* Lưới hiển thị sản phẩm */
+.home_product_grid {
+    display: grid;
+    /* Chia thành 4 cột bằng nhau */
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2.4rem; /* Khoảng cách giữa các sản phẩm */
+    /* Kéo các thẻ có cùng chiều cao trong mỗi hàng */
+    align-items: stretch;
+}
+
+    /* Thẻ sản phẩm */
+    .home_product_grid .card {
+        margin-bottom: 0;
+    }
+
+    /* Khung chứa ảnh sản phẩm */
+    .home_product_grid .card_top {
+        background-color: #f5f5f5;
+    }
+
+    /* Tên sản phẩm */
+    .home_product_grid .card_title a {
+        color: #222;
+    }
+
+        /* Đổi màu tên khi rê chuột */
+        .home_product_grid .card_title a:hover {
+            color: #db4444;
+        }
+
+    /* Thời gian hiệu ứng phóng to ảnh */
+    .home_product_grid .card_img {
+        transition: transform 0.3s ease;
+    }
+
+    /* Khi rê chuột vào ảnh, phóng to thêm 5% */
+    .home_product_grid .card_top:hover .card_img {
+        transform: scale(1.05);
+    }
+
+/* Khu vực nút xem tất cả sản phẩm */
+.home_view_all {
+    text-align: center; /* Căn giữa */
+    margin-top: 3rem;
+}
+
+    /* Khoảng đệm của nút xem tất cả */
+    .home_view_all .product_button {
+        padding: 1.4rem 3rem;
+    }
+
+
+/* 4. DANH MỤC SẢN PHẨM */
+
+/* Lưới chứa các danh mục */
+.home_categories {
+    display: grid;
+    /* Hiển thị 6 danh mục trên một hàng */
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+/* Từng thẻ danh mục */
+.home_category {
+    display: flex;
+    /* Sắp xếp ảnh và tên theo chiều dọc */
+    flex-direction: column;
+    align-items: center; /* Căn giữa theo chiều ngang */
+    justify-content: center; /* Căn giữa theo chiều dọc */
+
+    padding: 1.5rem;
+    border: 1px solid #ddd; /* Đường viền */
+    border-radius: 0.5rem; /* Bo góc */
+    color: #222; /* Màu chữ */
+    text-align: center; /* Căn giữa chữ */
+    transition: 0.3s; /* Thời gian hiệu ứng */
+}
+
+    /* Hình ảnh danh mục */
+    .home_category img {
+        width: 100%;
+        height: 10rem;
+        /* Hiển thị toàn bộ ảnh, không cắt ảnh */
+        object-fit: contain;
+        border-radius: 0.4rem;
+        background-color: #fff;
+    }
+
+    /* Tên danh mục */
+    .home_category p {
+        margin-top: 1.2rem;
+        font-size: 1.4rem;
+        line-height: 1.8rem; /* Chiều cao dòng chữ */
+        /* Dành đủ chiều cao cho hai dòng chữ */
+        min-height: 3.6rem;
+        display: flex;
+        align-items: center;
+    }
+
+    /* Hiệu ứng khi rê chuột vào danh mục */
+    .home_category:hover {
+        background-color: #db4444; /* Nền đỏ */
+        border-color: #db4444; /* Viền đỏ */
+        color: #fff; /* Chữ trắng */
+        /* Di chuyển thẻ lên trên 4px */
+        transform: translateY(-4px);
+    }
+
+
+/* 5. THÔNG TIN DỊCH VỤ */
+
+/* Khung chứa các thông tin dịch vụ */
+.home_services {
+    display: grid;
+    /* Chia thành 3 cột bằng nhau */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3rem;
+    text-align: center;
+}
+
+/* Từng ô dịch vụ */
+.home_service {
+    padding: 2rem;
+}
+
+    /* Tiêu đề dịch vụ */
+    .home_service h3 {
+        font-size: 1.6rem;
+        margin-bottom: 1rem;
+    }
+
+    /* Nội dung mô tả dịch vụ */
+    .home_service p {
+        font-size: 1.4rem;
+    }
+
+
+/* =====================================
+   6. GIAO DIỆN THÍCH ỨNG VỚI MÀN HÌNH
+   ===================================== */
+
+
+/* Màn hình có chiều rộng từ 1000px trở xuống */
+
+@media (max-width: 1000px) {
+
+    /* Thu nhỏ cột danh mục bên trái */
+    .home_header {
+        grid-template-columns: 190px minmax(0, 1fr);
+        gap: 2rem;
+    }
+
+    /* Hiển thị 3 sản phẩm trên một hàng */
+    .home_product_grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* Hiển thị 4 danh mục trên một hàng */
+    .home_categories {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+
+/* Màn hình có chiều rộng từ 768px trở xuống */
+
+@media (max-width: 768px) {
+
+    /* Chuyển bố cục thành một cột */
+    .home_header {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Ẩn danh mục bên trái để tiết kiệm diện tích */
+    .home_sidebar {
+        display: none;
+    }
+
+    /* Giảm chiều cao banner */
+    .home_banner_slider {
+        height: 28rem;
+    }
+
+    /* Hiển thị 2 sản phẩm trên một hàng */
+    .home_product_grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+
+    /* Hiển thị 3 danh mục trên một hàng */
+    .home_categories {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* Hiển thị từng dịch vụ trên một hàng */
+    .home_services {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+    }
+
+    /* Giảm khoảng cách giữa các khu vực */
+    .home_section {
+        margin-top: 4rem;
+    }
+}
+
+
+/* Màn hình có chiều rộng từ 480px trở xuống */
+
+@media (max-width: 480px) {
+
+    /* Giảm chiều cao banner cho điện thoại */
+    .home_banner_slider {
+        height: 18rem;
+    }
+
+    /* Hiển thị 2 danh mục trên một hàng */
+    .home_categories {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* Màn hình có chiều rộng từ 380px trở xuống */
+
+@media (max-width: 380px) {
+
+    /* Hiển thị 1 sản phẩm trên một hàng */
+    .home_product_grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
