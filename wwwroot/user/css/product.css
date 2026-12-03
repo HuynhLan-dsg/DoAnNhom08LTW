@@ -1,0 +1,803 @@
+﻿/* ==================================
+   MODULE QUẢN LÝ HIỂN THỊ SẢN PHẨM
+   ================================== */
+
+
+/* Khoảng cách phía trên khu vực sản phẩm */
+.product_section {
+    margin-top: 4rem;
+}
+
+
+/* Đường dẫn điều hướng
+   Ví dụ: Trang chủ > Sản phẩm > Chi tiết */
+.product_breadcrumb {
+    color: #7d8184; /* Màu chữ xám */
+    margin-bottom: 3rem;
+    font-size: 1.4rem;
+}
+
+    /* Màu chữ của đường dẫn */
+    .product_breadcrumb a {
+        color: #555;
+    }
+
+
+/* ==================================
+   1. BỐ CỤC DANH SÁCH SẢN PHẨM
+   ================================== */
+
+.product_catalog {
+    display: grid;
+    /* Cột bộ lọc rộng 250px,
+       cột sản phẩm chiếm phần còn lại */
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 3rem; /* Khoảng cách giữa hai cột */
+    align-items: start; /* Căn về phía trên */
+}
+
+
+/* Khung bộ lọc bên trái */
+.product_sidebar {
+    padding: 2rem; /* Khoảng đệm bên trong */
+    border: 1px solid #e5e5e5; /* Đường viền */
+    border-radius: 0.6rem; /* Bo góc */
+}
+
+    /* Tiêu đề bộ lọc */
+    .product_sidebar h3 {
+        margin-bottom: 2rem;
+    }
+
+
+/* Từng nhóm bộ lọc:
+   Tìm kiếm, danh mục, thương hiệu, giá... */
+.product_filter_group {
+    margin-bottom: 1.8rem;
+}
+
+    /* Tên của từng bộ lọc */
+    .product_filter_group label {
+        display: block; /* Hiển thị trên một dòng riêng */
+        font-size: 1.4rem;
+        font-weight: 600; /* Chữ đậm */
+        margin-bottom: 0.8rem;
+    }
+
+
+    /* Ô nhập liệu và danh sách lựa chọn */
+    .product_filter_group input,
+    .product_filter_group select {
+        width: 100%; /* Chiếm hết chiều rộng */
+        padding: 1rem;
+        border: 1px solid #ddd;
+        border-radius: 0.4rem;
+        background-color: #fff;
+        font: inherit; /* Kế thừa kiểu chữ */
+        font-size: 1.4rem;
+    }
+
+        /* Khi người dùng bấm vào ô nhập liệu */
+        .product_filter_group input:focus,
+        .product_filter_group select:focus {
+            /* Hiển thị viền theo màu chủ đạo */
+            outline: 1px solid var(--colo-primary);
+        }
+
+
+/* ==================================
+   2. CÁC NÚT THAO TÁC
+   ================================== */
+
+
+/* Giao diện chung của nút */
+.product_button {
+    display: inline-block;
+    /* Sử dụng màu chủ đạo của template */
+    background-color: var(--colo-primary);
+    color: #fff; /* Chữ màu trắng */
+    padding: 1.2rem 1.8rem;
+    border: none; /* Bỏ đường viền */
+    border-radius: 0.4rem;
+    font: inherit;
+    font-size: 1.4rem;
+    text-align: center; /* Căn giữa chữ */
+    cursor: pointer; /* Hiển thị con trỏ bàn tay */
+    /* Thời gian chuyển màu nền */
+    transition: background-color 0.2s;
+}
+
+    /* Khi rê chuột vào nút */
+    .product_button:hover {
+        background-color: #b83232; /* Đỏ đậm hơn */
+    }
+
+
+/* Nút trong bộ lọc chiếm hết chiều rộng */
+.product_sidebar .product_button {
+    width: 100%;
+}
+
+
+/* Đường dẫn đặt lại bộ lọc */
+.product_reset {
+    display: block;
+    margin-top: 1.5rem;
+    text-align: center;
+    color: #555;
+    font-size: 1.4rem;
+}
+
+
+/* ==================================
+   3. DANH SÁCH SẢN PHẨM
+   ================================== */
+
+
+/* Khu vực chứa kết quả tìm kiếm và lọc */
+.product_results {
+    min-width: 0; /* Cho phép thu nhỏ theo khung */
+}
+
+
+/* Thanh thông tin kết quả sản phẩm */
+.product_result_header {
+    display: flex;
+    /* Đẩy các thành phần về hai phía */
+    justify-content: space-between;
+    /* Tự xuống dòng khi không đủ chỗ */
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    font-size: 1.4rem;
+}
+
+
+/* Lưới hiển thị 3 sản phẩm trên một hàng */
+.product_grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+    /* Khoảng cách dưới từng thẻ sản phẩm */
+    .product_grid .card {
+        margin-bottom: 2rem;
+    }
+
+
+    /* Khung chứa ảnh sản phẩm
+   Áp dụng cho danh sách và sản phẩm liên quan */
+    .product_grid .card_top,
+    .product_related .card_top {
+        background-color: #f5f5f5;
+        border-radius: 0.5rem;
+        /* Ẩn phần ảnh vượt ra ngoài khung */
+        overflow: hidden;
+    }
+
+
+    /* Thời gian hiệu ứng phóng to ảnh */
+    .product_grid .card_img,
+    .product_related .card_img {
+        transition: transform 0.3s;
+    }
+
+
+    /* Phóng to ảnh thêm 5% khi rê chuột */
+    .product_grid .card_top:hover .card_img,
+    .product_related .card_top:hover .card_img {
+        transform: scale(1.05);
+    }
+
+
+    /* Màu chữ tên sản phẩm */
+    .product_grid .card_title a,
+    .product_related .card_title a {
+        color: #000;
+    }
+
+
+        /* Đổi màu tên sản phẩm khi rê chuột */
+        .product_grid .card_title a:hover,
+        .product_related .card_title a:hover {
+            color: var(--colo-primary);
+        }
+
+
+/* Tên thương hiệu sản phẩm */
+.product_brand {
+    color: #7d8184;
+    font-size: 1.3rem;
+    margin-bottom: 0.8rem;
+}
+
+
+/* Giá gốc của sản phẩm đang khuyến mãi */
+.product_old_price {
+    color: #888;
+    font-size: 1.3rem;
+    font-weight: 400; /* Độ đậm bình thường */
+    margin-left: 0.5rem;
+}
+
+
+/* Trạng thái còn hàng */
+.product_in_stock {
+    color: #16803c; /* Màu xanh lá */
+    font-size: 1.4rem;
+}
+
+
+/* Trạng thái hết hàng */
+.product_out_stock {
+    color: #db4444; /* Màu đỏ */
+    font-size: 1.4rem;
+}
+
+
+/* Nút thao tác bên trong thẻ sản phẩm */
+.card_body .product_button {
+    display: block;
+    margin-top: 1.2rem;
+}
+
+
+/* Khung thay thế khi sản phẩm chưa có ảnh */
+.product_no_image {
+    width: 100%;
+    min-height: 22rem;
+    display: flex;
+    align-items: center; /* Căn giữa theo chiều dọc */
+    justify-content: center; /* Căn giữa theo chiều ngang */
+
+    background-color: #f5f5f5;
+    color: #888;
+}
+
+
+/* Thông báo khi không tìm thấy sản phẩm */
+.product_empty {
+    text-align: center;
+    padding: 5rem 2rem;
+    background-color: #f5f5f5;
+    border-radius: 0.5rem;
+}
+
+
+    /* Nội dung thông báo */
+    .product_empty p {
+        margin: 1.5rem 0;
+    }
+
+
+/* ==================================
+   4. PHÂN TRANG
+   ================================== */
+
+
+/* Khung chứa các nút chuyển trang */
+.product_pagination {
+    display: flex;
+    justify-content: center; /* Căn giữa */
+    flex-wrap: wrap; /* Tự xuống dòng */
+    gap: 0.8rem;
+    margin-top: 3rem;
+}
+
+
+    /* Từng nút số trang */
+    .product_pagination a {
+        padding: 1rem 1.5rem;
+        border: 1px solid #ddd;
+        border-radius: 0.4rem;
+        color: #333;
+    }
+
+
+        /* Đổi màu khi rê chuột
+   hoặc khi đang ở trang được chọn */
+        .product_pagination a:hover,
+        .product_pagination a.active {
+            background-color: var(--colo-primary);
+            border-color: var(--colo-primary);
+            color: #fff;
+        }
+
+
+/* ==================================
+   5. CHI TIẾT SẢN PHẨM
+   ================================== */
+
+
+/* Bố cục trang chi tiết sản phẩm */
+.product_detail {
+    display: grid;
+    /* Chia thành hai cột bằng nhau:
+       Bên trái là ảnh, bên phải là thông tin */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4rem;
+    align-items: start;
+}
+
+
+/* Khung chứa ảnh chi tiết sản phẩm */
+.product_detail_image {
+    background-color: #fff;
+    border-radius: 0.6rem;
+    padding: 0; /* Bỏ khoảng đệm xung quanh ảnh */
+    overflow: hidden; /* Ẩn phần vượt khỏi khung */
+}
+
+    /* Hình ảnh chi tiết sản phẩm */
+    .product_detail_image img {
+        display: block;
+        width: 100%; /* Phủ hết chiều rộng */
+        height: auto; /* Chiều cao theo tỷ lệ ảnh */
+        object-fit: cover;
+    }
+
+
+/* Tên sản phẩm trong trang chi tiết */
+.product_detail_info h1 {
+    font-size: 2.8rem;
+    line-height: 1.4; /* Chiều cao dòng chữ */
+    margin-bottom: 1.5rem;
+}
+
+
+/* Giá bán hiện tại */
+.product_detail_price {
+    color: var(--colo-primary);
+    font-size: 2.6rem;
+    font-weight: 700; /* Chữ đậm */
+    margin-bottom: 2rem;
+}
+
+
+    /* Giá gốc trong trang chi tiết */
+    .product_detail_price .product_old_price {
+        font-size: 1.6rem;
+    }
+
+
+/* Khung thông tin khuyến mãi */
+.product_promotion {
+    padding: 1.5rem;
+    background-color: #fff3f3; /* Nền hồng nhạt */
+    border: 1px solid #ffd0d0;
+    border-radius: 0.5rem;
+    margin-bottom: 2rem;
+    color: #b83232;
+}
+
+
+    /* Nội dung khuyến mãi */
+    .product_promotion p {
+        margin-top: 0.8rem;
+        font-size: 1.4rem;
+    }
+
+
+/* Thông tin thuộc tính sản phẩm:
+   Mã sản phẩm, thương hiệu, danh mục, tồn kho */
+.product_attributes p {
+    margin-bottom: 1.2rem;
+    line-height: 1.6;
+}
+
+
+/* Màu đường dẫn trong thông tin sản phẩm */
+.product_attributes a {
+    color: var(--colo-primary);
+}
+
+
+/* Khu vực mô tả sản phẩm */
+.product_description {
+    border-top: 1px solid #ddd; /* Viền phía trên */
+    padding-top: 2rem;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+
+
+    /* Tiêu đề mô tả */
+    .product_description h3 {
+        margin-bottom: 1.2rem;
+    }
+
+
+    /* Nội dung mô tả sản phẩm */
+    .product_description p {
+        line-height: 1.8;
+        /* Giữ các ký tự xuống dòng trong dữ liệu */
+        white-space: pre-line;
+        /* Cho phép ngắt từ dài để không tràn khung */
+        overflow-wrap: anywhere;
+    }
+
+
+/* Khu vực sản phẩm liên quan */
+.product_related {
+    margin-top: 6rem;
+}
+
+
+/* ==================================
+   6. GIAO DIỆN THÍCH ỨNG MÀN HÌNH
+   ================================== */
+
+
+/* Màn hình có chiều rộng từ 1000px trở xuống */
+@media (max-width: 1000px) {
+
+    /* Thu nhỏ cột bộ lọc */
+    .product_catalog {
+        grid-template-columns: 210px minmax(0, 1fr);
+        gap: 2rem;
+    }
+
+    /* Hiển thị 2 sản phẩm trên một hàng */
+    .product_grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* Màn hình có chiều rộng từ 768px trở xuống */
+@media (max-width: 768px) {
+
+    /* Chuyển danh sách và chi tiết
+       sản phẩm thành bố cục một cột */
+    .product_catalog,
+    .product_detail {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Giảm chiều cao ảnh chi tiết */
+    .product_detail_image img {
+        height: auto;
+    }
+
+    /* Giảm cỡ chữ tên sản phẩm */
+    .product_detail_info h1 {
+        font-size: 2.3rem;
+    }
+
+    /* Chiều cao khung ảnh trong danh sách */
+    .product_grid .card_top {
+        height: 18rem;
+    }
+}
+
+
+/* Màn hình có chiều rộng từ 380px trở xuống */
+@media (max-width: 380px) {
+
+    /* Hiển thị 1 sản phẩm trên một hàng */
+    .product_grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+
+/* ==================================
+   7. CĂN CHỈNH THẺ SẢN PHẨM
+   ================================== */
+
+
+/* Các thẻ sản phẩm có chiều cao đồng nhất */
+.products .card {
+    display: flex;
+    /* Sắp xếp các thành phần theo chiều dọc */
+    flex-direction: column;
+    height: 100%;
+    min-width: 0;
+}
+
+
+/* Khung chứa ảnh sản phẩm */
+.products .card_top {
+    position: relative; /* Làm mốc định vị */
+    width: 100%;
+    height: auto;
+    /* Tạo khung ảnh hình vuông */
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    /* Không cho khung ảnh bị co lại */
+    flex-shrink: 0;
+}
+
+
+    /* Liên kết bao quanh ảnh sản phẩm */
+    .products .card_top > a {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+
+    /* Hình ảnh phủ kín khung */
+    .products .card_top .card_img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        /* Phủ kín khung, có thể cắt mép ảnh */
+        object-fit: cover;
+        /* Căn ảnh vào giữa khung */
+        object-position: center;
+    }
+
+
+/* Khu vực nội dung bên dưới ảnh */
+.products .card_body {
+    display: flex;
+    flex-direction: column;
+    /* Chiếm phần không gian còn lại */
+    flex: 1;
+    text-align: left;
+}
+
+
+/* Tên sản phẩm luôn dành đủ chỗ cho 2 dòng */
+.products .card_title {
+    font-size: 1.6rem;
+    line-height: 2.2rem;
+    /* Chiều cao bằng hai dòng chữ */
+    height: 4.4rem;
+    margin-bottom: 0.8rem;
+    /* Giới hạn tên sản phẩm tối đa 2 dòng */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    /* Ẩn phần chữ vượt quá giới hạn */
+    overflow: hidden;
+}
+
+
+/* Căn chỉnh tên thương hiệu */
+.products .product_brand {
+    min-height: 2rem;
+    margin-bottom: 0.8rem;
+}
+
+
+/* Căn chỉnh khu vực giá bán */
+.products .card_price {
+    display: flex;
+    align-items: center;
+    /* Cho phép giá xuống dòng khi không đủ chỗ */
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    min-height: 4.4rem;
+    margin-bottom: 0.8rem;
+}
+
+
+/* Căn chỉnh trạng thái còn hàng và hết hàng */
+.products .product_in_stock,
+.products .product_out_stock {
+    min-height: 2.2rem;
+    margin-bottom: 1.2rem;
+}
+
+
+/* Đẩy nút xem chi tiết xuống cuối thẻ */
+.products .card_body .product_button {
+    display: block;
+    width: 100%;
+    /* Tự động chiếm khoảng trống phía trên,
+       giúp các nút nằm ngang hàng */
+    margin-top: auto;
+    padding: 1.2rem;
+    text-align: center;
+    /* Tính khoảng đệm vào chiều rộng của nút */
+    box-sizing: border-box;
+}
+
+
+/* Khoảng cách giữa các thẻ sản phẩm */
+.product_grid {
+    display: grid;
+    gap: 2.4rem;
+    /* Kéo các thẻ có chiều cao bằng nhau */
+    align-items: stretch;
+}
+
+
+    /* Bỏ khoảng cách dưới thẻ vì đã sử dụng gap */
+    .product_grid .card {
+        margin-bottom: 0;
+    }
+
+
+/* ==================================
+   8. CĂN CHỈNH SẢN PHẨM LIÊN QUAN
+   ================================== */
+
+/* Chia khu vực sản phẩm liên quan thành 4 cột */
+.product_related .products {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2.4rem;
+    align-items: stretch;
+}
+
+/* Căn chỉnh thẻ sản phẩm */
+.product_related .card {
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 0;
+}
+
+/* Màn hình từ 1000px trở xuống: 3 cột */
+@media (max-width: 1000px) {
+    .product_related .products {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Màn hình từ 768px trở xuống: 2 cột */
+@media (max-width: 768px) {
+    .product_related .products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Màn hình từ 380px trở xuống: 1 cột */
+@media (max-width: 380px) {
+    .product_related .products {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* =====================================
+   NÚT THÊM GIỎ HÀNG VÀ MUA NGAY
+   ===================================== */
+
+/* Khung các nút trên thẻ sản phẩm */
+.product_card_actions {
+    display: flex;
+    flex-direction: column;
+    gap: .8rem;
+    margin-top: auto;
+    padding-top: 1rem;
+}
+
+    .product_card_actions form {
+        width: 100%;
+    }
+
+/* Nút thêm vào giỏ hàng */
+.product_add_cart {
+    display: block;
+    width: 100%;
+    padding: 1.2rem;
+    border: 1px solid #DB4444;
+    border-radius: .4rem;
+    background: white;
+    color: #DB4444;
+    font-size: 1.4rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+    .product_add_cart:hover:not(:disabled) {
+        background: #DB4444;
+        color: white;
+    }
+
+/* Nút xem chi tiết */
+.product_card_actions .product_button {
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+    margin-top: 0;
+}
+
+/* Nút bị vô hiệu hóa khi hết hàng */
+.product_add_cart:disabled {
+    background: #eee;
+    border-color: #ddd;
+    color: #999;
+    cursor: not-allowed;
+}
+
+/* Form mua hàng tại trang chi tiết */
+.product_purchase_form {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+
+/* Khung nhập số lượng */
+.product_purchase_quantity {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+    .product_purchase_quantity label {
+        font-weight: 600;
+    }
+
+    .product_purchase_quantity input {
+        width: 85px;
+        padding: 1rem;
+        border: 1px solid #ccc;
+        border-radius: .4rem;
+        font-size: 1.6rem;
+        text-align: center;
+    }
+
+/* Khung chứa hai nút mua hàng */
+.product_purchase_buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+}
+
+/* Nút mua ngay */
+.product_buy_now {
+    width: 100%;
+    padding: 1.2rem;
+    border: 1px solid #DB4444;
+    border-radius: .4rem;
+    background: #DB4444;
+    color: white;
+    font-size: 1.4rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+    .product_buy_now:hover {
+        background: #b83232;
+        border-color: #b83232;
+    }
+
+/* Giao diện điện thoại */
+@media (max-width: 480px) {
+    .product_purchase_buttons {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Hai nút mua hàng trên thẻ sản phẩm */
+.product_card_buy_buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .8rem;
+}
+
+    /* Định dạng kích thước hai nút */
+    .product_card_buy_buttons button {
+        width: 100%;
+        min-width: 0;
+        padding: 1.2rem .5rem;
+        font-size: 1.3rem;
+        box-sizing: border-box;
+    }
+
+/* Định dạng nút xem chi tiết */
+.product_card_actions .product_button {
+    background: white;
+    color: #333;
+    border: 1px solid #ddd;
+}
+
+    /* Hiệu ứng khi rê chuột */
+    .product_card_actions .product_button:hover {
+        background: #f5f5f5;
+        color: #DB4444;
+        border-color: #DB4444;
+    }
+
+/* Điều chỉnh trên điện thoại */
+@media (max-width: 480px) {
+    .product_card_buy_buttons {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,275 @@
+﻿@model DoAnNhom08LTW.Models.ViewModels.ProductDetailViewModel
+
+@{
+    ViewData["Title"] = Model.SanPham.SanPham.TenSanPham;
+    Layout = "~/Views/Shared/_Layout_user.cshtml";
+
+    var item = Model.SanPham;
+    var sp = item.SanPham;
+}
+
+<section class="section product_section">
+
+    <div class="container">
+
+        <!-- Đường dẫn điều hướng -->
+        <div class="product_breadcrumb">
+
+            <a asp-controller="Home"
+               asp-action="Index">
+                Trang chủ
+            </a>
+
+            /
+
+            <a asp-controller="Product"
+               asp-action="Index">
+                Sản phẩm
+            </a>
+
+            / @sp.TenSanPham
+
+        </div>
+
+        <div class="product_detail">
+
+            <!-- Hình ảnh sản phẩm -->
+            <div class="product_detail_image">
+
+                @if (!string.IsNullOrWhiteSpace(sp.HinhAnh))
+                {
+                    <img src="@Url.Content(sp.HinhAnh)"
+                         alt="@sp.TenSanPham" />
+                }
+                else
+                {
+                    <div class="product_no_image">
+                        Chưa có hình ảnh
+                    </div>
+                }
+
+            </div>
+
+            <!-- Thông tin sản phẩm -->
+            <div class="product_detail_info">
+
+                <h1>@sp.TenSanPham</h1>
+
+                <p class="product_detail_price">
+
+                    @item.GiaSauGiam.ToString("N0") đ
+
+                    @if (item.CoKhuyenMai)
+                    {
+                        <del class="product_old_price">
+                            @sp.GiaBan.ToString("N0") đ
+                        </del>
+                    }
+
+                </p>
+
+                @if (item.CoKhuyenMai)
+                {
+                    <div class="product_promotion">
+
+                        <strong>
+                            @sp.KhuyenMai?.TenKhuyenMai
+                        </strong>
+
+                        <p>
+                            Tiết kiệm:
+                            @((sp.GiaBan - item.GiaSauGiam).ToString("N0")) đ
+                        </p>
+
+                        <p>
+                            Áp dụng đến:
+                            @(sp.KhuyenMai?.NgayKetThuc.ToString("dd/MM/yyyy"))
+                        </p>
+
+                    </div>
+                }
+
+                <div class="product_attributes">
+
+                    <p>
+                        <strong>Mã sản phẩm:</strong>
+                        @sp.MaSanPham
+                    </p>
+
+                    <p>
+                        <strong>Thương hiệu:</strong>
+                        @sp.ThuongHieu
+                    </p>
+
+                    <p>
+                        <strong>Danh mục:</strong>
+
+                        <a asp-controller="Product"
+                           asp-action="Index"
+                           asp-route-danhMucId="@sp.MaDanhMucId">
+
+                            @sp.DanhMuc?.TenDanhMuc
+
+                        </a>
+                    </p>
+
+                    <p>
+                        <strong>Tình trạng:</strong>
+
+                        @if (item.ConHang)
+                        {
+                            <span class="product_in_stock">
+                                Còn hàng
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="product_out_stock">
+                                Hết hàng
+                            </span>
+                        }
+                    </p>
+
+                    <p>
+                        <strong>Số lượng còn lại:</strong>
+                        @sp.SoLuongTon
+                    </p>
+
+                </div>
+
+                <div class="product_description">
+
+                    <h3>Mô tả sản phẩm</h3>
+
+                    @if (string.IsNullOrWhiteSpace(sp.MoTa))
+                    {
+                        <p>
+                            Sản phẩm chưa có mô tả.
+                        </p>
+                    }
+                    else
+                    {
+                        <p>@sp.MoTa</p>
+                    }
+
+                </div>
+
+
+                @* ===== CHỨC NĂNG MUA SẢN PHẨM ===== *@
+
+                @if (item.ConHang)
+                {
+                    <form asp-controller="Cart"
+                          asp-action="ThemSanPham"
+                          method="post"
+                          class="product_purchase_form">
+
+                        @* Mã sản phẩm cần mua *@
+                        <input type="hidden"
+                               name="sanPhamId"
+                               value="@sp.Id" />
+
+                        @* Lưu đường dẫn trang chi tiết hiện tại *@
+                        <input type="hidden"
+                               name="returnUrl"
+                               value="@(Context.Request.PathBase.ToString()
+                                             + Context.Request.Path.ToString()
+                                             + Context.Request.QueryString.ToString())" />
+
+                        @* Số lượng khách hàng muốn mua *@
+                        <div class="product_purchase_quantity">
+
+                            <label for="soLuong">
+                                Số lượng:
+                            </label>
+
+                            <input type="number"
+                                   id="soLuong"
+                                   name="soLuong"
+                                   value="1"
+                                   min="1"
+                                   max="@sp.SoLuongTon"
+                                   required />
+
+                        </div>
+
+                        @* Các nút mua hàng *@
+                        <div class="product_purchase_buttons">
+
+                            <button type="submit"
+                                    class="product_add_cart">
+                                Thêm vào giỏ hàng
+                            </button>
+
+                            <button type="submit"
+                                    asp-controller="Cart"
+                                    asp-action="MuaNgay"
+                                    class="product_buy_now">
+                                Mua ngay
+                            </button>
+
+                        </div>
+
+                    </form>
+                }
+                else
+                {
+                    <button type="button"
+                            class="product_add_cart"
+                            disabled>
+                        Sản phẩm đã hết hàng
+                    </button>
+                }
+
+                @* ===== KẾT THÚC CHỨC NĂNG MUA SẢN PHẨM ===== *@
+
+
+                <a asp-controller="Product"
+                   asp-action="Index"
+                   class="product_button">
+
+                    Tiếp tục xem sản phẩm
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Sản phẩm liên quan -->
+        @if (Model.SanPhamLienQuan.Count > 0)
+        {
+            <div class="product_related">
+
+                <div class="section_category">
+
+                    <p class="section_category_p">
+                        Có thể bạn quan tâm
+                    </p>
+
+                </div>
+
+                <div class="section_header">
+
+                    <h2 class="section_title">
+                        Sản phẩm liên quan
+                    </h2>
+
+                </div>
+
+                <div class="products">
+
+                    @foreach (var lienQuan in Model.SanPhamLienQuan)
+                    {
+                        <partial name="_ProductCard"
+                                 model="lienQuan" />
+                    }
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</section>

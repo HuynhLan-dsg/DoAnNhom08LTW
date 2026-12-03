@@ -1,0 +1,149 @@
+﻿@model DoAnNhom08LTW.Models.ViewModels.ProductItemViewModel
+
+@{
+    var sp = Model.SanPham;
+}
+
+<div class="card">
+
+    @* Hình ảnh sản phẩm *@
+    <div class="card_top">
+
+        @if (Model.CoKhuyenMai)
+        {
+            <div class="card_tag">Khuyến mãi</div>
+        }
+
+        <a asp-controller="Product"
+           asp-action="Detail"
+           asp-route-id="@sp.Id">
+
+            @if (!string.IsNullOrEmpty(sp.HinhAnh))
+            {
+                <img src="@Url.Content(sp.HinhAnh)"
+                     alt="@sp.TenSanPham"
+                     class="card_img"
+                     loading="lazy" />
+            }
+            else
+            {
+                <div class="product_no_image">
+                    Chưa có hình ảnh
+                </div>
+            }
+
+        </a>
+
+    </div>
+
+    @* Thông tin sản phẩm *@
+    <div class="card_body">
+
+        <h3 class="card_title">
+            <a asp-controller="Product"
+               asp-action="Detail"
+               asp-route-id="@sp.Id">
+                @sp.TenSanPham
+            </a>
+        </h3>
+
+        <p class="product_brand">
+            @sp.ThuongHieu
+        </p>
+
+        <p class="card_price">
+
+            <strong>
+                @Model.GiaSauGiam.ToString("N0") đ
+            </strong>
+
+            @if (Model.CoKhuyenMai)
+            {
+                <del class="product_old_price">
+                    @sp.GiaBan.ToString("N0") đ
+                </del>
+            }
+
+        </p>
+
+        @* Kiểm tra tình trạng tồn kho *@
+        @if (Model.ConHang)
+        {
+            <p class="product_in_stock">
+                Còn hàng
+            </p>
+        }
+        else
+        {
+            <p class="product_out_stock">
+                Hết hàng
+            </p>
+        }
+
+        @* Các nút chức năng *@
+        <div class="product_card_actions">
+
+            @if (Model.ConHang)
+            {
+                <form asp-controller="Cart"
+                      asp-action="ThemSanPham"
+                      method="post">
+
+                    @* Mã sản phẩm *@
+                    <input type="hidden"
+                           name="sanPhamId"
+                           value="@sp.Id" />
+
+                    @* Số lượng mặc định *@
+                    <input type="hidden"
+                           name="soLuong"
+                           value="1" />
+
+                    @* Lưu đường dẫn trang hiện tại *@
+                    <input type="hidden"
+                           name="returnUrl"
+                           value="@(Context.Request.PathBase.ToString()
+                                                     + Context.Request.Path.ToString()
+                                                     + Context.Request.QueryString.ToString())" />
+
+                <div class="product_card_buy_buttons">
+
+                        <button type="submit"
+                                class="product_add_cart">
+                            Thêm vào giỏ
+                        </button>
+
+                        <button type="submit"
+                                asp-controller="Cart"
+                                asp-action="MuaNgay"
+                                class="product_buy_now">
+                            Mua ngay
+                        </button>
+
+                    </div>
+
+                </form>
+                        }
+            else
+            {
+                <button type="button"
+                        class="product_add_cart"
+                        disabled>
+                    Hết hàng
+                </button>
+            }
+
+            <a asp-controller="Product"
+               asp-action="Detail"
+               asp-route-id="@sp.Id"
+               class="product_button">
+
+                Xem chi tiết
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

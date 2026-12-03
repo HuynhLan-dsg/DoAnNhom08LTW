@@ -1,5 +1,261 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model DoAnNhom08LTW.Models.ViewModels.ProductListViewModel
+
 @{
+    ViewData["Title"] = "Sản phẩm";
+    Layout = "~/Views/Shared/_Layout_user.cshtml";
 }
+
+<section class="section product_section">
+
+    <div class="container">
+
+        <!-- Đường dẫn điều hướng -->
+        <div class="product_breadcrumb">
+            <a asp-controller="Home"
+               asp-action="Index">
+                Trang chủ
+            </a>
+
+            / Sản phẩm
+        </div>
+
+        <div class="section_category">
+            <p class="section_category_p">
+                Phụ kiện điện thoại
+            </p>
+        </div>
+
+        <div class="section_header">
+            <h1 class="section_title">
+                Danh sách sản phẩm
+            </h1>
+        </div>
+
+        <div class="product_catalog">
+
+            <!-- Bộ lọc bên trái -->
+            <aside class="product_sidebar">
+
+                <form asp-controller="Product"
+                      asp-action="Index"
+                      method="get">
+
+                    <h3>Bộ lọc sản phẩm</h3>
+
+                    <!-- Tìm kiếm -->
+                    <div class="product_filter_group">
+
+                        <label for="tuKhoa">
+                            Tìm kiếm
+                        </label>
+
+                        <input type="text"
+                               id="tuKhoa"
+                               name="tuKhoa"
+                               value="@Model.TuKhoa"
+                               placeholder="Nhập tên sản phẩm..." />
+
+                    </div>
+
+                    <!-- Danh mục -->
+                    <div class="product_filter_group">
+
+                        <label for="danhMucId">
+                            Danh mục
+                        </label>
+
+                        <select id="danhMucId"
+                                name="danhMucId">
+
+                            <option value="">
+                                Tất cả danh mục
+                            </option>
+
+                            @foreach (var dm in Model.DanhMucs)
+                            {
+                                <option value="@dm.Id"
+                                        selected="@(Model.DanhMucId == dm.Id)">
+                                    @dm.TenDanhMuc
+                                </option>
+                            }
+
+                        </select>
+
+                    </div>
+
+                    <!-- Thương hiệu -->
+                    <div class="product_filter_group">
+
+                        <label for="thuongHieu">
+                            Thương hiệu
+                        </label>
+
+                        <select id="thuongHieu"
+                                name="thuongHieu">
+
+                            <option value="">
+                                Tất cả thương hiệu
+                            </option>
+
+                            @foreach (var th in Model.ThuongHieus)
+                            {
+                                <option value="@th"
+                                        selected="@(Model.ThuongHieu == th)">
+                                    @th
+                                </option>
+                            }
+
+                        </select>
+
+                    </div>
+
+                    <!-- Khoảng giá -->
+                    <div class="product_filter_group">
+
+                        <label for="giaTu">
+                            Giá từ (VNĐ)
+                        </label>
+
+                        <input type="number"
+                               id="giaTu"
+                               name="giaTu"
+                               min="0"
+                               step="1"
+                               value="@Model.GiaTu"
+                               placeholder="0" />
+
+                    </div>
+
+                    <div class="product_filter_group">
+
+                        <label for="giaDen">
+                            Giá đến (VNĐ)
+                        </label>
+
+                        <input type="number"
+                               id="giaDen"
+                               name="giaDen"
+                               min="0"
+                               step="1"
+                               value="@Model.GiaDen"
+                               placeholder="Không giới hạn" />
+
+                    </div>
+
+                    <!-- Sắp xếp -->
+                    <div class="product_filter_group">
+
+                        <label for="sapXep">
+                            Sắp xếp
+                        </label>
+
+                        <select id="sapXep"
+                                name="sapXep">
+
+                            <option value="moi"
+                                    selected="@(Model.SapXep == "moi")">
+                                Mới nhất
+                            </option>
+
+                            <option value="gia-tang"
+                                    selected="@(Model.SapXep == "gia-tang")">
+                                Giá thấp đến cao
+                            </option>
+
+                            <option value="gia-giam"
+                                    selected="@(Model.SapXep == "gia-giam")">
+                                Giá cao đến thấp
+                            </option>
+
+                            <option value="ten-az"
+                                    selected="@(Model.SapXep == "ten-az")">
+                                Tên A - Z
+                            </option>
+
+                            <option value="ten-za"
+                                    selected="@(Model.SapXep == "ten-za")">
+                                Tên Z - A
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <button type="submit"
+                            class="product_button">
+                        Áp dụng bộ lọc
+                    </button>
+
+                    <a asp-controller="Product"
+                       asp-action="Index"
+                       class="product_reset">
+                        Xóa bộ lọc
+                    </a>
+
+                </form>
+
+            </aside>
+
+            <!-- Danh sách sản phẩm bên phải -->
+            <div class="product_results">
+
+                <div class="product_result_header">
+
+                    <p>
+                        Tìm thấy
+                        <strong>@Model.TongSanPham</strong>
+                        sản phẩm
+                    </p>
+
+                    @if (!string.IsNullOrWhiteSpace(Model.TuKhoa))
+                    {
+                        <p>
+                            Từ khóa:
+                            <strong>@Model.TuKhoa</strong>
+                        </p>
+                    }
+
+                </div>
+
+                @if (Model.SanPhams.Count == 0)
+                {
+                    <div class="product_empty">
+
+                        <h3>Không tìm thấy sản phẩm</h3>
+
+                        <p>
+                            Vui lòng thử từ khóa hoặc
+                            điều kiện lọc khác.
+                        </p>
+
+                        <a asp-controller="Product"
+                           asp-action="Index"
+                           class="product_button">
+                            Xem tất cả sản phẩm
+                        </a>
+
+                    </div>
+                }
+                else
+                {
+                    <div class="products product_grid">
+
+                        @foreach (var item in Model.SanPhams)
+                        {
+                            <partial name="_ProductCard"
+                                     model="item" />
+                        }
+
+                    </div>
+
+                    <partial name="_Pagination"
+                             model="Model" />
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

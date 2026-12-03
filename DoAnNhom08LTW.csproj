@@ -11,6 +11,7 @@
     <Folder Include="Views\Shared\Components\" />
     <Folder Include="wwwroot\images\danhmuc\" />
     <Folder Include="wwwroot\images\sanpham\" />
+    <Folder Include="wwwroot\lib\swiper\" />
     <Folder Include="wwwroot\uploads\" />
   </ItemGroup>
 
