@@ -1,65 +1,65 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "D:\\DoAnNhom08LTW\\",
+  "WorkspaceRootPath": "F:\\ThietKeWeb\\DoAnNhom08LTW\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|d:\\doannhom08ltw\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|solutionrelative:controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|d:\\doannhom08ltw\\wwwroot\\user\\css\\product.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
-      "RelativeMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|solutionrelative:wwwroot\\user\\css\\product.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|d:\\doannhom08ltw\\views\\product\\detail.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|solutionrelative:views\\product\\detail.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|d:\\doannhom08ltw\\views\\shared\\_productcard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|solutionrelative:views\\shared\\_productcard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|d:\\doannhom08ltw\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|f:\\thietkeweb\\doannhom08ltw\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|solutionrelative:controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|d:\\doannhom08ltw\\views\\shared\\_layout_user.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|solutionrelative:views\\shared\\_layout_user.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|f:\\thietkeweb\\doannhom08ltw\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|solutionrelative:controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|d:\\doannhom08ltw\\wwwroot\\user\\css\\home.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
-      "RelativeMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|solutionrelative:wwwroot\\user\\css\\home.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|d:\\doannhom08ltw\\wwwroot\\user\\css\\cart.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
-      "RelativeMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|solutionrelative:wwwroot\\user\\css\\cart.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|d:\\doannhom08ltw\\views\\cart\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|solutionrelative:views\\cart\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|d:\\doannhom08ltw\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|f:\\thietkeweb\\doannhom08ltw\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|d:\\doannhom08ltw\\services\\implementations\\cartservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|f:\\thietkeweb\\doannhom08ltw\\wwwroot\\user\\css\\product.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|solutionrelative:wwwroot\\user\\css\\product.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|f:\\thietkeweb\\doannhom08ltw\\views\\product\\detail.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|solutionrelative:views\\product\\detail.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|f:\\thietkeweb\\doannhom08ltw\\views\\shared\\_productcard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|solutionrelative:views\\shared\\_productcard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|f:\\thietkeweb\\doannhom08ltw\\views\\shared\\_layout_user.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|solutionrelative:views\\shared\\_layout_user.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|f:\\thietkeweb\\doannhom08ltw\\wwwroot\\user\\css\\home.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|solutionrelative:wwwroot\\user\\css\\home.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|f:\\thietkeweb\\doannhom08ltw\\wwwroot\\user\\css\\cart.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|solutionrelative:wwwroot\\user\\css\\cart.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|f:\\thietkeweb\\doannhom08ltw\\views\\cart\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|solutionrelative:views\\cart\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|f:\\thietkeweb\\doannhom08ltw\\services\\implementations\\cartservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|solutionrelative:services\\implementations\\cartservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|d:\\doannhom08ltw\\services\\interfaces\\icartservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|f:\\thietkeweb\\doannhom08ltw\\services\\interfaces\\icartservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|solutionrelative:services\\interfaces\\icartservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|d:\\doannhom08ltw\\models\\viewmodels\\cartviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|f:\\thietkeweb\\doannhom08ltw\\models\\viewmodels\\cartviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|solutionrelative:models\\viewmodels\\cartviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|d:\\doannhom08ltw\\models\\viewmodels\\cartitemviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|f:\\thietkeweb\\doannhom08ltw\\models\\viewmodels\\cartitemviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|solutionrelative:models\\viewmodels\\cartitemviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|d:\\doannhom08ltw\\views\\shared\\_header.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|f:\\thietkeweb\\doannhom08ltw\\views\\shared\\_header.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{4550BDB1-68CB-4576-8C75-18168F33D125}|DoAnNhom08LTW.csproj|solutionrelative:views\\shared\\_header.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     }
   ],
@@ -70,75 +70,15 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 12,
+          "SelectedChildIndex": 7,
           "Children": [
             {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{25f7e850-ffa1-11d0-b63f-00a0c922e851}"
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:1:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
-            },
-            {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "product.css",
-              "DocumentMoniker": "D:\\DoAnNhom08LTW\\wwwroot\\user\\css\\product.css",
-              "RelativeDocumentMoniker": "wwwroot\\user\\css\\product.css",
-              "ToolTip": "D:\\DoAnNhom08LTW\\wwwroot\\user\\css\\product.css",
-              "RelativeToolTip": "wwwroot\\user\\css\\product.css",
-              "ViewState": "AgIAAL8CAAAAAAAAAAAmwAUDAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
-              "WhenOpened": "2026-12-02T09:10:17.307Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Detail.cshtml",
-              "DocumentMoniker": "D:\\DoAnNhom08LTW\\Views\\Product\\Detail.cshtml",
-              "RelativeDocumentMoniker": "Views\\Product\\Detail.cshtml",
-              "ToolTip": "D:\\DoAnNhom08LTW\\Views\\Product\\Detail.cshtml",
-              "RelativeToolTip": "Views\\Product\\Detail.cshtml",
-              "ViewState": "AgIAAIwAAAAAAAAAAAAswJ8AAAAiAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-02T09:02:50.142Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "_ProductCard.cshtml",
-              "DocumentMoniker": "D:\\DoAnNhom08LTW\\Views\\Shared\\_ProductCard.cshtml",
-              "RelativeDocumentMoniker": "Views\\Shared\\_ProductCard.cshtml",
-              "ToolTip": "D:\\DoAnNhom08LTW\\Views\\Shared\\_ProductCard.cshtml",
-              "RelativeToolTip": "Views\\Shared\\_ProductCard.cshtml",
-              "ViewState": "AgIAAF0AAAAAAAAAAAAmwH0AAAAZAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-02T09:01:58.023Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 7,
               "Title": "home.css",
-              "DocumentMoniker": "D:\\DoAnNhom08LTW\\wwwroot\\user\\css\\home.css",
+              "DocumentMoniker": "F:\\ThietKeWeb\\DoAnNhom08LTW\\wwwroot\\user\\css\\home.css",
               "RelativeDocumentMoniker": "wwwroot\\user\\css\\home.css",
-              "ToolTip": "D:\\DoAnNhom08LTW\\wwwroot\\user\\css\\home.css",
+              "ToolTip": "F:\\ThietKeWeb\\DoAnNhom08LTW\\wwwroot\\user\\css\\home.css",
               "RelativeToolTip": "wwwroot\\user\\css\\home.css",
               "ViewState": "AgIAADgBAAAAAAAAAAAAwGwBAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
@@ -146,11 +86,11 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 8,
               "Title": "cart.css",
-              "DocumentMoniker": "D:\\DoAnNhom08LTW\\wwwroot\\user\\css\\cart.css",
+              "DocumentMoniker": "F:\\ThietKeWeb\\DoAnNhom08LTW\\wwwroot\\user\\css\\cart.css",
               "RelativeDocumentMoniker": "wwwroot\\user\\css\\cart.css",
-              "ToolTip": "D:\\DoAnNhom08LTW\\wwwroot\\user\\css\\cart.css",
+              "ToolTip": "F:\\ThietKeWeb\\DoAnNhom08LTW\\wwwroot\\user\\css\\cart.css",
               "RelativeToolTip": "wwwroot\\user\\css\\cart.css",
               "ViewState": "AgIAAAsBAAAAAAAAAAAAwD8BAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
@@ -158,11 +98,11 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 9,
               "Title": "Index.cshtml",
-              "DocumentMoniker": "D:\\DoAnNhom08LTW\\Views\\Cart\\Index.cshtml",
+              "DocumentMoniker": "F:\\ThietKeWeb\\DoAnNhom08LTW\\Views\\Cart\\Index.cshtml",
               "RelativeDocumentMoniker": "Views\\Cart\\Index.cshtml",
-              "ToolTip": "D:\\DoAnNhom08LTW\\Views\\Cart\\Index.cshtml",
+              "ToolTip": "F:\\ThietKeWeb\\DoAnNhom08LTW\\Views\\Cart\\Index.cshtml",
               "RelativeToolTip": "Views\\Cart\\Index.cshtml",
               "ViewState": "AgIAABIBAAAAAAAAAAAmwCsBAAAgAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
@@ -170,13 +110,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "CartController.cs",
-              "DocumentMoniker": "D:\\DoAnNhom08LTW\\Controllers\\CartController.cs",
+              "DocumentMoniker": "F:\\ThietKeWeb\\DoAnNhom08LTW\\Controllers\\CartController.cs",
               "RelativeDocumentMoniker": "Controllers\\CartController.cs",
-              "ToolTip": "D:\\DoAnNhom08LTW\\Controllers\\CartController.cs",
+              "ToolTip": "F:\\ThietKeWeb\\DoAnNhom08LTW\\Controllers\\CartController.cs",
               "RelativeToolTip": "Controllers\\CartController.cs",
-              "ViewState": "AgIAAF8AAAAAAAAAAADwv2sAAAASAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAOAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-02T08:43:49.48Z",
               "EditorCaption": ""
@@ -185,9 +125,9 @@
               "$type": "Document",
               "DocumentIndex": 10,
               "Title": "CartService.cs",
-              "DocumentMoniker": "D:\\DoAnNhom08LTW\\Services\\Implementations\\CartService.cs",
+              "DocumentMoniker": "F:\\ThietKeWeb\\DoAnNhom08LTW\\Services\\Implementations\\CartService.cs",
               "RelativeDocumentMoniker": "Services\\Implementations\\CartService.cs",
-              "ToolTip": "D:\\DoAnNhom08LTW\\Services\\Implementations\\CartService.cs",
+              "ToolTip": "F:\\ThietKeWeb\\DoAnNhom08LTW\\Services\\Implementations\\CartService.cs",
               "RelativeToolTip": "Services\\Implementations\\CartService.cs",
               "ViewState": "AgIAANMAAAAAAAAAAAAmwPgAAAAvAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -197,9 +137,9 @@
               "$type": "Document",
               "DocumentIndex": 11,
               "Title": "ICartService.cs",
-              "DocumentMoniker": "D:\\DoAnNhom08LTW\\Services\\Interfaces\\ICartService.cs",
+              "DocumentMoniker": "F:\\ThietKeWeb\\DoAnNhom08LTW\\Services\\Interfaces\\ICartService.cs",
               "RelativeDocumentMoniker": "Services\\Interfaces\\ICartService.cs",
-              "ToolTip": "D:\\DoAnNhom08LTW\\Services\\Interfaces\\ICartService.cs",
+              "ToolTip": "F:\\ThietKeWeb\\DoAnNhom08LTW\\Services\\Interfaces\\ICartService.cs",
               "RelativeToolTip": "Services\\Interfaces\\ICartService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAB4AAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -207,11 +147,73 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Program.cs",
+              "DocumentMoniker": "F:\\ThietKeWeb\\DoAnNhom08LTW\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "F:\\ThietKeWeb\\DoAnNhom08LTW\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAASwE0AAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T08:28:27.133Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "F:\\ThietKeWeb\\DoAnNhom08LTW\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AccountController.cs",
+              "ToolTip": "F:\\ThietKeWeb\\DoAnNhom08LTW\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "Controllers\\AccountController.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAYwHcAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T07:46:52.77Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "_ProductCard.cshtml",
+              "DocumentMoniker": "F:\\ThietKeWeb\\DoAnNhom08LTW\\Views\\Shared\\_ProductCard.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_ProductCard.cshtml",
+              "ToolTip": "F:\\ThietKeWeb\\DoAnNhom08LTW\\Views\\Shared\\_ProductCard.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_ProductCard.cshtml",
+              "ViewState": "AgIAAF0AAAAAAAAAAAAmwH0AAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-02T09:01:58.023Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Detail.cshtml",
+              "DocumentMoniker": "F:\\ThietKeWeb\\DoAnNhom08LTW\\Views\\Product\\Detail.cshtml",
+              "RelativeDocumentMoniker": "Views\\Product\\Detail.cshtml",
+              "ToolTip": "F:\\ThietKeWeb\\DoAnNhom08LTW\\Views\\Product\\Detail.cshtml",
+              "RelativeToolTip": "Views\\Product\\Detail.cshtml",
+              "ViewState": "AgIAAIwAAAAAAAAAAAAswJ8AAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-02T09:02:50.142Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "product.css",
+              "DocumentMoniker": "F:\\ThietKeWeb\\DoAnNhom08LTW\\wwwroot\\user\\css\\product.css",
+              "RelativeDocumentMoniker": "wwwroot\\user\\css\\product.css",
+              "ToolTip": "F:\\ThietKeWeb\\DoAnNhom08LTW\\wwwroot\\user\\css\\product.css",
+              "RelativeToolTip": "wwwroot\\user\\css\\product.css",
+              "ViewState": "AgIAAL8CAAAAAAAAAAAmwAUDAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-12-02T09:10:17.307Z"
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 12,
               "Title": "CartViewModel.cs",
-              "DocumentMoniker": "D:\\DoAnNhom08LTW\\Models\\ViewModels\\CartViewModel.cs",
+              "DocumentMoniker": "F:\\ThietKeWeb\\DoAnNhom08LTW\\Models\\ViewModels\\CartViewModel.cs",
               "RelativeDocumentMoniker": "Models\\ViewModels\\CartViewModel.cs",
-              "ToolTip": "D:\\DoAnNhom08LTW\\Models\\ViewModels\\CartViewModel.cs",
+              "ToolTip": "F:\\ThietKeWeb\\DoAnNhom08LTW\\Models\\ViewModels\\CartViewModel.cs",
               "RelativeToolTip": "Models\\ViewModels\\CartViewModel.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAtAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -221,9 +223,9 @@
               "$type": "Document",
               "DocumentIndex": 13,
               "Title": "CartItemViewModel.cs",
-              "DocumentMoniker": "D:\\DoAnNhom08LTW\\Models\\ViewModels\\CartItemViewModel.cs",
+              "DocumentMoniker": "F:\\ThietKeWeb\\DoAnNhom08LTW\\Models\\ViewModels\\CartItemViewModel.cs",
               "RelativeDocumentMoniker": "Models\\ViewModels\\CartItemViewModel.cs",
-              "ToolTip": "D:\\DoAnNhom08LTW\\Models\\ViewModels\\CartItemViewModel.cs",
+              "ToolTip": "F:\\ThietKeWeb\\DoAnNhom08LTW\\Models\\ViewModels\\CartItemViewModel.cs",
               "RelativeToolTip": "Models\\ViewModels\\CartItemViewModel.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAArAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -231,23 +233,11 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "Program.cs",
-              "DocumentMoniker": "D:\\DoAnNhom08LTW\\Program.cs",
-              "RelativeDocumentMoniker": "Program.cs",
-              "ToolTip": "D:\\DoAnNhom08LTW\\Program.cs",
-              "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAAAQAAAAAAAAAAAArwBcAAAAjAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T08:28:27.133Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 6,
               "Title": "_Layout_user.cshtml",
-              "DocumentMoniker": "D:\\DoAnNhom08LTW\\Views\\Shared\\_Layout_user.cshtml",
+              "DocumentMoniker": "F:\\ThietKeWeb\\DoAnNhom08LTW\\Views\\Shared\\_Layout_user.cshtml",
               "RelativeDocumentMoniker": "Views\\Shared\\_Layout_user.cshtml",
-              "ToolTip": "D:\\DoAnNhom08LTW\\Views\\Shared\\_Layout_user.cshtml",
+              "ToolTip": "F:\\ThietKeWeb\\DoAnNhom08LTW\\Views\\Shared\\_Layout_user.cshtml",
               "RelativeToolTip": "Views\\Shared\\_Layout_user.cshtml",
               "ViewState": "AgIAAA4AAAAAAAAAAAAmwBsAAAAaAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
@@ -255,23 +245,11 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "AccountController.cs",
-              "DocumentMoniker": "D:\\DoAnNhom08LTW\\Controllers\\AccountController.cs",
-              "RelativeDocumentMoniker": "Controllers\\AccountController.cs",
-              "ToolTip": "D:\\DoAnNhom08LTW\\Controllers\\AccountController.cs",
-              "RelativeToolTip": "Controllers\\AccountController.cs",
-              "ViewState": "AgIAAHIAAAAAAAAAAAAkwHcAAAAnAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T07:46:52.77Z"
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 14,
               "Title": "_Header.cshtml",
-              "DocumentMoniker": "D:\\DoAnNhom08LTW\\Views\\Shared\\_Header.cshtml",
+              "DocumentMoniker": "F:\\ThietKeWeb\\DoAnNhom08LTW\\Views\\Shared\\_Header.cshtml",
               "RelativeDocumentMoniker": "Views\\Shared\\_Header.cshtml",
-              "ToolTip": "D:\\DoAnNhom08LTW\\Views\\Shared\\_Header.cshtml",
+              "ToolTip": "F:\\ThietKeWeb\\DoAnNhom08LTW\\Views\\Shared\\_Header.cshtml",
               "RelativeToolTip": "Views\\Shared\\_Header.cshtml",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAcAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",

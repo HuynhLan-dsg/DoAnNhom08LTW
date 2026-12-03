@@ -1,6 +1,6 @@
-﻿-- SQL Server / SSMS. 6 bảng, 20 dòng mỗi bảng. Không xóa dữ liệu cũ.
--- Tài khoản demo: admin@phonestore.example và khach01@phonestore.example đến khach19@phonestore.example
--- Mật khẩu demo chung: PhoneStore@2026 (chỉ dùng cục bộ).
+﻿-- SQL Server / SSMS. 6 bảng, 31 sản phẩm, các bảng còn lại 20 dòng. Không xóa dữ liệu cũ.
+-- Tài khoản demo: admin@gmail.com và khach01@gmail.com đến khach19@gmail.com
+-- Mật khẩu demo: Admin = admin123; KhachHang = khach123 (chỉ dùng cục bộ).
 -- Tên mẫu sản phẩm tham khảo Apple, Spigen, Anker; giá, tồn kho, giao dịch là mô phỏng.
 -- https://www.apple.com/shop/accessories/all/made-by-apple/airpods-pro-2-iphone-15-pro
 -- https://www.spigen.com/collections/iphone-15-series-collection
@@ -199,6 +199,7 @@ INSERT INTO dbo.KhuyenMai (TenKhuyenMai, LoaiGiam, GiaTriGiam, NgayBatDau, NgayK
 (N'Sale tháng 10', N'PhanTram', 10, N'2026-06-01', N'2026-10-31T23:59:59', 1),
 (N'Tri ân khách hàng', N'Tien', 20000, N'2026-06-01', N'2026-10-31T23:59:59', 0);
 
+-- 20 sản phẩm ban đầu
 INSERT INTO dbo.SanPham (TenSanPham, MaDanhMucId, MaKhuyenMaiId, ThuongHieu, GiaBan, SoLuongTon, HinhAnh, MoTa, DangBan) VALUES
 (N'Spigen Ultra Hybrid Mag Fit iPhone 15', 1, 1, N'Spigen', 590000, 12, N'/images/sanpham/sp0001.jpg', N'Spigen Ultra Hybrid Mag Fit iPhone 15 – phụ kiện thương hiệu Spigen.', 1),
 (N'Apple AirPods Pro 2', 2, 2, N'Apple', 5490000, 14, N'/images/sanpham/sp0002.jpg', N'Apple AirPods Pro 2 – phụ kiện thương hiệu Apple.', 1),
@@ -221,27 +222,97 @@ INSERT INTO dbo.SanPham (TenSanPham, MaDanhMucId, MaKhuyenMaiId, ThuongHieu, Gia
 (N'Apple Lightning to Digital AV Adapter', 15, NULL, N'Apple', 1390000, 0, N'/images/sanpham/sp0019.jpg', N'Apple Lightning to Digital AV Adapter – phụ kiện thương hiệu Apple.', 1),
 (N'Anker MagGo Wireless Charging Station 3-in-1', 8, NULL, N'Anker', 2490000, 50, N'/images/sanpham/sp0020.jpg', N'Anker MagGo Wireless Charging Station 3-in-1 – phụ kiện thương hiệu Anker.', 0);
 
+
+INSERT INTO dbo.SanPham
+(
+    TenSanPham,
+    MaDanhMucId,
+    MaKhuyenMaiId,
+    ThuongHieu,
+    GiaBan,
+    SoLuongTon,
+    HinhAnh,
+    MoTa,
+    DangBan
+)
+VALUES
+
+-- DM0009: Giá đỡ điện thoại
+(N'UGREEN Adjustable Phone Stand', 9, NULL, N'UGREEN', 190000, 30,
+ N'/images/sanpham/sp0021.jpg',
+ N'Giá đỡ điện thoại điều chỉnh góc nhìn.', 1),
+
+-- DM0010: Ví MagSafe
+(N'Apple FineWoven Wallet MagSafe', 10, NULL, N'Apple', 1590000, 15,
+ N'/images/sanpham/sp0022.jpg',
+ N'Ví đựng thẻ gắn mặt lưng điện thoại.', 1),
+
+-- DM0011: Dây đeo điện thoại
+(N'Ringke Hand Strap', 11, NULL, N'Ringke', 150000, 40,
+ N'/images/sanpham/sp0023.jpg',
+ N'Dây đeo điện thoại cổ tay.', 1),
+
+-- DM0012: Gậy selfie
+(N'Xiaomi Mi Selfie Stick Tripod', 12, NULL, N'Xiaomi', 390000, 25,
+ N'/images/sanpham/sp0024.jpg',
+ N'Gậy chụp ảnh selfie kết hợp chân đế.', 1),
+
+-- DM0013: Tripod điện thoại
+(N'Ulanzi MT-44', 13, NULL, N'Ulanzi', 490000, 25,
+ N'/images/sanpham/sp0025.jpg',
+ N'Tripod có thể điều chỉnh chiều cao.', 1),
+
+-- DM0014: Cáp Lightning
+(N'Apple Lightning to USB Cable 1m', 14, NULL, N'Apple', 550000, 30,
+ N'/images/sanpham/sp0026.jpg',
+ N'Cáp sạc Lightning chiều dài 1m.', 1),
+
+-- DM0016: Loa Bluetooth
+(N'JBL Go 4', 16, NULL, N'JBL', 1190000, 20,
+ N'/images/sanpham/sp0027.jpg',
+ N'Loa Bluetooth nhỏ gọn.', 1),
+
+-- DM0017: Thiết bị định vị
+(N'Apple AirTag', 17, NULL, N'Apple', 790000, 30,
+ N'/images/sanpham/sp0028.jpg',
+ N'Thiết bị hỗ trợ tìm kiếm đồ vật cá nhân.', 1),
+
+-- DM0018: Bao da điện thoại
+(N'Dux Ducis Skin Pro iPhone 15', 18, NULL, N'Dux Ducis', 290000, 30,
+ N'/images/sanpham/sp0029.jpg',
+ N'Bao da dạng nắp gập cho iPhone 15.', 1),
+
+-- DM0019: Bút cảm ứng
+(N'Adonit Mini 4', 19, NULL, N'Adonit', 490000, 25,
+ N'/images/sanpham/sp0030.jpg',
+ N'Bút cảm ứng nhỏ gọn cho màn hình tương thích.', 1),
+
+-- DM0020: Túi chống nước
+(N'JOTO Waterproof Phone Pouch', 20, NULL, N'JOTO', 190000, 40,
+ N'/images/sanpham/sp0031.jpg',
+ N'Túi bảo vệ điện thoại khi tiếp xúc với nước.', 1);
+
 INSERT INTO dbo.TaiKhoan (HoTen, Email, MatKhauHash, SoDienThoai, VaiTro, DangHoatDong, NgayTao) VALUES
-(N'Quản trị viên', N'admin@phonestore.example', N'AQAAAAIAAYagAAAAEFCrA7/6elpRT8OntgQoXM6Sg7ZomfVWyJ4reo5a+VfkGfMihNtiZ7n4lNPu3gOQEg==', N'0000000000', N'Admin', 1, N'2026-01-01'),
-(N'Nguyễn Văn An', N'khach01@phonestore.example', N'AQAAAAIAAYagAAAAEL9LGsS0NduqUE2fR+HSNYW/B7mf1GkWEIp5TexdAO4MaUZxRN6LFY4qTRd/8rfbjw==', N'0000000001', N'KhachHang', 1, N'2026-01-01'),
-(N'Trần Thị Mai', N'khach02@phonestore.example', N'AQAAAAIAAYagAAAAEM3I2iTHLo12LYnw52zdlGiKkBw4ruCTvKTleekAgI/bN+tHp8bxt1at6E7dVD3/Pg==', N'0000000002', N'KhachHang', 1, N'2026-01-01'),
-(N'Lê Minh Anh', N'khach03@phonestore.example', N'AQAAAAIAAYagAAAAEFiilwSh5LJVEClT57maAaoUHbJHqWBKd+J9qB63XEoBXviGV2mD8cdpPwsQS6Fohg==', N'0000000003', N'KhachHang', 1, N'2026-01-01'),
-(N'Phạm Ngọc Linh', N'khach04@phonestore.example', N'AQAAAAIAAYagAAAAELLCPB8iNyscZPWJ1LPuSqtKgFQzTkm6cELxaKTM0UdpDwm5yLriewtaw7iAKrZ1nA==', N'0000000004', N'KhachHang', 1, N'2026-01-01'),
-(N'Hoàng Gia Bảo', N'khach05@phonestore.example', N'AQAAAAIAAYagAAAAENziYAhez1abmzQrqSFAq+n+YLLQjPdd5KFR13ahwfPpxo7Mn1plbGKnPt9meBkLlA==', N'0000000005', N'KhachHang', 1, N'2026-01-01'),
-(N'Võ Thanh Tâm', N'khach06@phonestore.example', N'AQAAAAIAAYagAAAAEEXrF1Ocm/hC1uI74HN4MPKnJD2t2Mka887t1QaEFxyHIDg2yb1DDoLq2D1z/W+6MQ==', N'0000000006', N'KhachHang', 1, N'2026-01-01'),
-(N'Đặng Minh Khang', N'khach07@phonestore.example', N'AQAAAAIAAYagAAAAEB0EVUUKH7V7v6x6mEvFlY2K4JwteFX2TtkK/qJdSI0uYlce3BbsO+cfnNzUJKxdng==', N'0000000007', N'KhachHang', 1, N'2026-01-01'),
-(N'Bùi Thu Hà', N'khach08@phonestore.example', N'AQAAAAIAAYagAAAAEBei7MXblMLCkqv1/Z37DRQhM/GDyJ9VV96wc2FHqjXHnaXEDi+ngd3T00YetbEWEA==', N'0000000008', N'KhachHang', 1, N'2026-01-01'),
-(N'Đỗ Quốc Huy', N'khach09@phonestore.example', N'AQAAAAIAAYagAAAAEILchmwFAbCtdog9MISMlHlt3Yc6Hnd5+o3yb7clSPfyBj1gRlU6Q2jIWwe+/ipySQ==', N'0000000009', N'KhachHang', 1, N'2026-01-01'),
-(N'Hồ Ngọc Lan', N'khach10@phonestore.example', N'AQAAAAIAAYagAAAAEE2YyA6WGg7U68x7BTt8CKf22gZX7fHOPyh2DdKvDDjrtHATySG3hk3vTGg9KsHvgA==', N'0000000010', N'KhachHang', 1, N'2026-01-01'),
-(N'Ngô Đức Thành', N'khach11@phonestore.example', N'AQAAAAIAAYagAAAAENh+mVkHrnzXJVkNRtT9jRNX3Dey1xbicAbsOxErmBcMfWDNBu/eZZkHqGst/uMp+g==', N'0000000011', N'KhachHang', 1, N'2026-01-01'),
-(N'Dương Kim Chi', N'khach12@phonestore.example', N'AQAAAAIAAYagAAAAEKUi3Lq8lAEXhcrSosKJ3c/Nm00Pu7itVLrqMyKcXiwCiH+iMOFxQnS1x2UuEJpGhw==', N'0000000012', N'KhachHang', 1, N'2026-01-01'),
-(N'Lý Hải Nam', N'khach13@phonestore.example', N'AQAAAAIAAYagAAAAELJTYqIw2Y9+M4FszkIQH65pOg2WFwvcZwoyGGmbmv1K8O74ATcOVVU/bHpaDlsCjg==', N'0000000013', N'KhachHang', 1, N'2026-01-01'),
-(N'Mai Phương Thảo', N'khach14@phonestore.example', N'AQAAAAIAAYagAAAAECWv/TmzYfWalUSWdjVLGwsXDpbSWgAtwZROY+TAiPAAIYSPNP2VmzsjPuLIXEsDSg==', N'0000000014', N'KhachHang', 1, N'2026-01-01'),
-(N'Trịnh Anh Tuấn', N'khach15@phonestore.example', N'AQAAAAIAAYagAAAAEOadytjG2Bda3l4W4d1ttcp3rj+F7u6CnSZWSJV17babKf3llhHrW/PHj/nzfwegaA==', N'0000000015', N'KhachHang', 1, N'2026-01-01'),
-(N'Phan Khánh Vy', N'khach16@phonestore.example', N'AQAAAAIAAYagAAAAEGz3KTmd5GFxHCFA8v6AlpLRte21blEY67fK6DJq1QWhFleRG3SQxPbOm6IcJjB3NQ==', N'0000000016', N'KhachHang', 1, N'2026-01-01'),
-(N'Vũ Hoàng Long', N'khach17@phonestore.example', N'AQAAAAIAAYagAAAAEOXfwJKWqnBmAFKzlBLjw/cZiNEKjIuNj7OAJNu7nizw+V/haTqQNgszoo57126DVA==', N'0000000017', N'KhachHang', 1, N'2026-01-01'),
-(N'Đinh Mỹ Duyên', N'khach18@phonestore.example', N'AQAAAAIAAYagAAAAEF6dTx4KoVGunY0z7KkwlVP1FA9MKY/fPhOIw75yAcO0ALKwVuw6nIDw3+OSpOqPLg==', N'0000000018', N'KhachHang', 1, N'2026-01-01'),
-(N'Cao Nhật Minh', N'khach19@phonestore.example', N'AQAAAAIAAYagAAAAEBVoLL2E2sQn44S4IGBQrqmjJoZB7bDTtC4so5hwDoPL2+JZz4PcJHrYUJrDcO4z2Q==', N'0000000019', N'KhachHang', 1, N'2026-01-01');
+(N'Quản trị viên', N'admin@gmail.com', N'AQAAAAIAAYagAAAAEDAKh7uXKiBZqzJHy5i51aPrcfrPFEZwE6wPnsG/ropC982+Lg+cuQVvgmIp9PPETw==', N'0000000000', N'Admin', 1, N'2026-01-01'),
+(N'Nguyễn Văn An', N'khach01@gmail.com', N'AQAAAAIAAYagAAAAEGKTl1vW4wUUp2pcAg8tMizkY+lp20aJSos6CFXLYKgT2A+6HPKTS3MPqUnK5K3l3A==', N'0000000001', N'KhachHang', 1, N'2026-01-01'),
+(N'Trần Thị Mai', N'khach02@gmail.com', N'AQAAAAIAAYagAAAAEJo73EZtMHkAKnxOsjv3varo4wM+x4RHaYkkZ/RoG6rhPDTy4+AdTTSvwsaSVr/TrA==', N'0000000002', N'KhachHang', 1, N'2026-01-01'),
+(N'Lê Minh Anh', N'khach03@gmail.com', N'AQAAAAIAAYagAAAAEGMzPVkmSGy9pFnK2ZdTKtv+X/k7Ru06W/0svNvNNTMXegvVZr462I9k+9YkRqYO4A==', N'0000000003', N'KhachHang', 1, N'2026-01-01'),
+(N'Phạm Ngọc Linh', N'khach04@gmail.com', N'AQAAAAIAAYagAAAAEAbUmcOuxPyNPIuMeX6CyMSI5Fy84WXA3cNp1TtTlMP/+A3GxiUcoEOg1k48Gr0ICQ==', N'0000000004', N'KhachHang', 1, N'2026-01-01'),
+(N'Hoàng Gia Bảo', N'khach05@gmail.com', N'AQAAAAIAAYagAAAAEAkYzAskjZkvagsCUCHHfi0da0YbDvpURcSZcdZ9A2fmhJuq4PsypJbD9T1Xbq+Q7A==', N'0000000005', N'KhachHang', 1, N'2026-01-01'),
+(N'Võ Thanh Tâm', N'khach06@gmail.com', N'AQAAAAIAAYagAAAAEI1OcMJx84Z0hIUKDH/PyoUEH43H8tJN8xDjxY3xkcoUEJl3vl4wOyrjon5hDJm3fQ==', N'0000000006', N'KhachHang', 1, N'2026-01-01'),
+(N'Đặng Minh Khang', N'khach07@gmail.com', N'AQAAAAIAAYagAAAAECT6LlZ9ZUp1OPFKPNceU+YpdFDouROV0xjs/mWAIHxwMyGpE03T6sLdSfwf8mNMyQ==', N'0000000007', N'KhachHang', 1, N'2026-01-01'),
+(N'Bùi Thu Hà', N'khach08@gmail.com', N'AQAAAAIAAYagAAAAEMq4fOSP72ifzJDXYUpIuhnaYraSpToolePC6LIq5JeK79QwGfw2FAiuiuToYuBwFA==', N'0000000008', N'KhachHang', 1, N'2026-01-01'),
+(N'Đỗ Quốc Huy', N'khach09@gmail.com', N'AQAAAAIAAYagAAAAEIhO4266HhRATX3qHk6UE/TwF6LtWSRaPBSvApWLn893LexD1Oz9p4C4t3NdLhX7+g==', N'0000000009', N'KhachHang', 1, N'2026-01-01'),
+(N'Hồ Ngọc Lan', N'khach10@gmail.com', N'AQAAAAIAAYagAAAAEMKoBlnnQDis1UJiXSIrdXbeNj77rGugZmVqozI3KDlV3bmw9XlWMMdwO58xPMpYuw==', N'0000000010', N'KhachHang', 1, N'2026-01-01'),
+(N'Ngô Đức Thành', N'khach11@gmail.com', N'AQAAAAIAAYagAAAAEMbPpE5F2RoB7L6ZF7N/SxxRYT6NFLO6bYtsRB01Sf4w8hhLFBASuYMXrwg3O7VfNw==', N'0000000011', N'KhachHang', 1, N'2026-01-01'),
+(N'Dương Kim Chi', N'khach12@gmail.com', N'AQAAAAIAAYagAAAAEI0xUsKPXxvau0J3Doeha0Nlx3i5Sy1BhdwjR7mo6feMCdhRlapi5X76ykUHhgTTlA==', N'0000000012', N'KhachHang', 1, N'2026-01-01'),
+(N'Lý Hải Nam', N'khach13@gmail.com', N'AQAAAAIAAYagAAAAEFx2RbcklGjFVqueAHVD/n0ggUXOijP3fNGuVg1nPzbQo+FzEFQUTBZjGnrWLcOhSQ==', N'0000000013', N'KhachHang', 1, N'2026-01-01'),
+(N'Mai Phương Thảo', N'khach14@gmail.com', N'AQAAAAIAAYagAAAAEO8I9P6bZpvO2j5pBJHcwfUsHx8mV9IwpF17E4NyDhXSrZCcDfg5vPurSo6nHvV6kg==', N'0000000014', N'KhachHang', 1, N'2026-01-01'),
+(N'Trịnh Anh Tuấn', N'khach15@gmail.com', N'AQAAAAIAAYagAAAAEAq4GdzFlZfgFZ/nNtWpsmbQTG9jVBT6acWPuGpfxxBfNQZISYw2qo4t+uRXO140tA==', N'0000000015', N'KhachHang', 1, N'2026-01-01'),
+(N'Phan Khánh Vy', N'khach16@gmail.com', N'AQAAAAIAAYagAAAAEOsEm3vMp0bOxt57KNZG4JiOupeRvfbWLJ10wDY+imedanmSfT8J57AGowCXVQcKGQ==', N'0000000016', N'KhachHang', 1, N'2026-01-01'),
+(N'Vũ Hoàng Long', N'khach17@gmail.com', N'AQAAAAIAAYagAAAAEHZPwJULbejyfSkqZiRX21lTW3enMFTQqq69tAIhSnp+SCgWWgooclntekY4IdXw5g==', N'0000000017', N'KhachHang', 1, N'2026-01-01'),
+(N'Đinh Mỹ Duyên', N'khach18@gmail.com', N'AQAAAAIAAYagAAAAENjgzg/7TrFWADoTzHI8UNp7nDkjolUK/evHXiJMSzx7ucc4kvEbfbiMTSycGpEE/g==', N'0000000018', N'KhachHang', 1, N'2026-01-01'),
+(N'Cao Nhật Minh', N'khach19@gmail.com', N'AQAAAAIAAYagAAAAELwtswVbTUwk6ZyV904l/Zn47HD6quTxsDujsa/5kuWgpIUm70PXYpJpEbP4q2+jNw==', N'0000000019', N'KhachHang', 1, N'2026-01-01');
 
 INSERT INTO dbo.DonHang (MaTaiKhoanId, NgayDat, TenNguoiNhan, SoDienThoai, DiaChiGiao, TongTien, TrangThai, GhiChu, PhuongThucThanhToan) VALUES
 (2, N'2026-09-01T09:00:00', N'Nguyễn Văn An', N'0000000001', N'Địa chỉ demo 1, Hà Nội', 1062000, N'DaGiao', NULL, N'COD'),
@@ -296,14 +367,62 @@ BEGIN CATCH
     IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
     THROW;
 END CATCH;
-GO
+
 SELECT N'TaiKhoan' AS TenBang, COUNT(*) AS SoDong FROM dbo.TaiKhoan
 UNION ALL SELECT N'DanhMuc',COUNT(*) FROM dbo.DanhMuc
 UNION ALL SELECT N'KhuyenMai',COUNT(*) FROM dbo.KhuyenMai
 UNION ALL SELECT N'SanPham',COUNT(*) FROM dbo.SanPham
 UNION ALL SELECT N'DonHang',COUNT(*) FROM dbo.DonHang
 UNION ALL SELECT N'ChiTietDonHang',COUNT(*) FROM dbo.ChiTietDonHang;
-GO
+
 -- Doanh thu theo tháng đặt hàng, chỉ tính đơn đã giao.
 SELECT YEAR(NgayDat) AS Nam, MONTH(NgayDat) AS Thang, SUM(TongTien) AS DoanhThu
 FROM dbo.DonHang WHERE TrangThai='DaGiao' GROUP BY YEAR(NgayDat),MONTH(NgayDat);
+
+
+SELECT Id, TenSanPham, HinhAnh
+FROM SanPham;
+
+SELECT Id, TenSanPham, HinhAnh
+FROM SanPham
+ORDER BY Id;
+
+SELECT Id, TenDanhMuc, HinhAnh
+FROM DanhMuc
+ORDER BY Id;
+
+SELECT 
+    sp.Id,
+    sp.TenSanPham,
+    sp.DangBan,
+    sp.SoLuongTon,
+    dm.TenDanhMuc,
+    dm.DangHoatDong
+FROM SanPham sp
+LEFT JOIN DanhMuc dm ON sp.MaDanhMucId = dm.Id
+WHERE sp.DangBan = 0
+   OR dm.DangHoatDong = 0
+   OR dm.Id IS NULL;
+
+USE QuanLyPhuKienDienThoai;
+
+-- Kiểm tra danh mục nào chưa có sản phẩm
+SELECT
+    dm.Id,
+    dm.MaDanhMuc,
+    dm.TenDanhMuc,
+    COUNT(sp.Id) AS SoLuongSanPham
+FROM DanhMuc dm
+LEFT JOIN SanPham sp
+    ON dm.Id = sp.MaDanhMucId
+    AND sp.DangBan = 1
+WHERE dm.DangHoatDong = 1
+GROUP BY
+    dm.Id,
+    dm.MaDanhMuc,
+    dm.TenDanhMuc
+ORDER BY SoLuongSanPham ASC;
+
+SELECT MaSanPham, TenSanPham, HinhAnh
+FROM SanPham
+ORDER BY Id DESC;
