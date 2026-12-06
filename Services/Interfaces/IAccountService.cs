@@ -14,6 +14,8 @@ namespace DoAnNhom08LTW.Services.Interfaces
         Task<(bool success, string text)> ToggleAccountStatusAsync(int id, int currentAdminId);
         Task<(bool success, string text)> ChangeAccountRoleAsync(int id, string newRole, int currentAdminId);
         Task<TaiKhoan?> GetByIdAsync(int id);
+        Task<TaiKhoan?> GetEmailAsync(string email);
         Task<bool> IsEmailExistsAsync(string email);
+        Task<bool> ResetPasswordAsync(string Email, string NewPassword);
     }
 }

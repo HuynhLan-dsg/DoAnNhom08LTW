@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
+// using Microsoft.AspNetCore.Authentication.Google;
 
 namespace DoAnNhom08LTW.Controllers
 {
@@ -299,6 +300,98 @@ namespace DoAnNhom08LTW.Controllers
         public IActionResult AccessDenied()
         {
             return View();
+        }
+
+        //Trang quên mật khẩu
+        [HttpGet]
+        public IActionResult ForgotPassword()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ForgotPassword(ForgotPasswordViewModel model)
+        {
+            if (!ModelState.IsValid)
+                return View(model);
+
+            var user = await _accountService.GetEmailAsync(model.Email);
+
+            if (user == null)
+            {
+                ModelState.AddModelError(
+                    "",
+                    "Email không tồn tại");
+
+                return View(model);
+            }
+
+            string otp = new Random()
+                .Next(100000, 999999)
+                .ToString();
+
+            HttpContext.Session.SetString(
+                "ForgotOTP",
+                otp);
+
+            HttpContext.Session.SetString(
+                "ForgotEmail",
+                model.Email);
+
+            await _emailservice.SendOtpEmail(
+                model.Email,
+                otp);
+
+            return RedirectToAction(
+                "ResetPassword");
+        }
+
+        // Reset Password - Xác thực OTP và đặt mật khẩu mới
+        [HttpGet]
+        public IActionResult ResetPassword()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult>ResetPassword( ResetPasswordViewModel model)
+        {
+            string? sessionOtp =
+                HttpContext.Session.GetString(
+                    "ForgotOTP");
+
+            string? email =
+                HttpContext.Session.GetString(
+                    "ForgotEmail");
+
+            if (sessionOtp != model.OTP)
+            {
+                ModelState.AddModelError( "", "OTP không chính xác");
+
+                return View(model);
+            }
+
+            bool result =
+                await _accountService.ResetPasswordAsync(email, model.NewPassword);
+
+            if (!result)
+            {
+                ModelState.AddModelError(
+                    "",
+                    "Có lỗi xảy ra");
+
+                return View(model);
+            }
+
+            HttpContext.Session.Remove("ForgotOTP");
+            HttpContext.Session.Remove("ForgotEmail");
+
+            TempData["SuccessMessage"] =
+                "Đổi mật khẩu thành công";
+
+            return RedirectToAction("Login");
         }
     }
 }

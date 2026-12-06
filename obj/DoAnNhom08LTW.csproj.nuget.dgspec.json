@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "F:\\ThietKeWeb\\DoAnNhom08LTW\\DoAnNhom08LTW.csproj": {}
+    "F:\\LaptrinhWeb-2026\\DoAnNhom08LTW\\DoAnNhom08LTW.csproj": {}
   },
   "projects": {
-    "F:\\ThietKeWeb\\DoAnNhom08LTW\\DoAnNhom08LTW.csproj": {
+    "F:\\LaptrinhWeb-2026\\DoAnNhom08LTW\\DoAnNhom08LTW.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "F:\\ThietKeWeb\\DoAnNhom08LTW\\DoAnNhom08LTW.csproj",
+        "projectUniqueName": "F:\\LaptrinhWeb-2026\\DoAnNhom08LTW\\DoAnNhom08LTW.csproj",
         "projectName": "DoAnNhom08LTW",
-        "projectPath": "F:\\ThietKeWeb\\DoAnNhom08LTW\\DoAnNhom08LTW.csproj",
+        "projectPath": "F:\\LaptrinhWeb-2026\\DoAnNhom08LTW\\DoAnNhom08LTW.csproj",
         "packagesPath": "C:\\Users\\Mộng\\.nuget\\packages\\",
-        "outputPath": "F:\\ThietKeWeb\\DoAnNhom08LTW\\obj\\",
+        "outputPath": "F:\\LaptrinhWeb-2026\\DoAnNhom08LTW\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -30,7 +30,6 @@
         },
         "frameworks": {
           "net8.0": {
-            "framework": "net8.0",
             "targetAlias": "net8.0",
             "projectReferences": {}
           }
@@ -45,11 +44,10 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "10.0.400"
+        "SdkAnalysisLevel": "9.0.300"
       },
       "frameworks": {
         "net8.0": {
-          "framework": "net8.0",
           "targetAlias": "net8.0",
           "dependencies": {
             "MailKit": {
@@ -72,24 +70,6 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
-          "downloadDependencies": [
-            {
-              "name": "Microsoft.AspNetCore.App.Ref",
-              "version": "[8.0.34, 8.0.34]"
-            },
-            {
-              "name": "Microsoft.NETCore.App.Host.win-x64",
-              "version": "[8.0.34, 8.0.34]"
-            },
-            {
-              "name": "Microsoft.NETCore.App.Ref",
-              "version": "[8.0.34, 8.0.34]"
-            },
-            {
-              "name": "Microsoft.WindowsDesktop.App.Ref",
-              "version": "[8.0.34, 8.0.34]"
-            }
-          ],
           "frameworkReferences": {
             "Microsoft.AspNetCore.App": {
               "privateAssets": "none"
@@ -98,7 +78,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.314/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

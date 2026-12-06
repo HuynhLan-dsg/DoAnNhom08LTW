@@ -60,6 +60,12 @@
                     <span asp-validation-for="Password" class="text-danger"></span>
                 </div>
                 <div class="form_group">
+                    <a asp-action="ForgotPassword"
+                       asp-controller="Account">
+                        Quên mật khẩu?
+                    </a>
+                </div>
+                <div class="form_group">
                     <button type="submit"
                             class="form_btn">
                         Login
