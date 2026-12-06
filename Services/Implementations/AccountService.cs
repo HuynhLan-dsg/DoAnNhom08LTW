@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace DoAnNhom08LTW.Services.Implementations
 {
-    public class AccountService: IAccountService
+    public class AccountService : IAccountService
     {
         private readonly IAccountRepository _repository;
         private readonly PasswordHasher<TaiKhoan> _passwordHasher;
@@ -159,10 +159,31 @@ namespace DoAnNhom08LTW.Services.Implementations
 
             return (true, $"Đã cập nhật quyền của {user.Email} thành {newRole}!");
         }
+        public async Task<TaiKhoan?> GetEmailAsync(string email)
+        {
+            return await _repository.GetByEmailAsync(email);
+        }
         public async Task<bool> IsEmailExistsAsync(string email)
         {
             var existingUser = await _repository.GetByEmailAsync(email);
             return existingUser != null;
+        }
+        public async Task<bool> ResetPasswordAsync(string email, string newPassword)
+        {
+            var user =
+                await _repository.GetByEmailAsync(email);
+
+            if (user == null)
+                return false;
+
+            user.MatKhauHash =
+                _passwordHasher.HashPassword(
+                    user,
+                    newPassword);
+
+            await _repository.UpdateAsync(user);
+
+            return true;
         }
     }
 }
