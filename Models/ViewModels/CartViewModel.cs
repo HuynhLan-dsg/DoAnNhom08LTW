@@ -36,5 +36,36 @@ namespace DoAnNhom08LTW.Models.ViewModels
             SanPhams.Any(sp => sp.DuocChon) &&
             SanPhams.Where(sp => sp.DuocChon)
                     .All(sp => sp.HopLe);
+
+        // ===== VOUCHER GIỎ HÀNG =====
+        // Danh sách voucher
+        public List<VoucherViewModel> DanhSachVoucher { get; set; }
+            = new();
+
+        // Voucher đang được chọn
+        public int? VoucherId { get; set; }
+
+        public string? MaVoucher { get; set; }
+
+        // Số tiền được giảm từ voucher
+        public decimal TienGiamVoucher { get; set; }
+
+        // Tổng tiền sau khi áp dụng voucher
+        public decimal TongThanhToan
+        {
+            get
+            {
+                decimal tong = TongTien - TienGiamVoucher;
+
+                if (tong < 0)
+                {
+                    return 0;
+                }
+
+                return tong;
+            }
+        }
+
+        
     }
 }

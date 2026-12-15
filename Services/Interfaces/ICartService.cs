@@ -27,5 +27,10 @@ namespace DoAnNhom08LTW.Services.Interfaces
 
         // Xóa các sản phẩm đã được chọn
         void XoaSanPhamDaChon();
+
+        // ===== CHỌN VOUCHER =====
+        string ChonVoucher(int voucherId);
+        void BoVoucher();
+
     }
 }

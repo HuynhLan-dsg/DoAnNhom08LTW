@@ -4,15 +4,15 @@
     ViewData["Title"] = Model.SanPham.SanPham.TenSanPham;
     Layout = "~/Views/Shared/_Layout_user.cshtml";
 
-    var item = Model.SanPham;
-    var sp = item.SanPham;
+    var thongTin = Model.SanPham;
+    var sanPham = thongTin.SanPham;
 }
 
 <section class="section product_section">
 
     <div class="container">
 
-        <!-- Đường dẫn điều hướng -->
+        @* Đường dẫn điều hướng *@
         <div class="product_breadcrumb">
 
             <a asp-controller="Home"
@@ -27,19 +27,19 @@
                 Sản phẩm
             </a>
 
-            / @sp.TenSanPham
+            / @sanPham.TenSanPham
 
         </div>
 
         <div class="product_detail">
 
-            <!-- Hình ảnh sản phẩm -->
+            @* Hình ảnh sản phẩm *@
             <div class="product_detail_image">
 
-                @if (!string.IsNullOrWhiteSpace(sp.HinhAnh))
+                @if (!string.IsNullOrWhiteSpace(sanPham.HinhAnh))
                 {
-                    <img src="@Url.Content(sp.HinhAnh)"
-                         alt="@sp.TenSanPham" />
+                    <img src="@Url.Content(sanPham.HinhAnh)"
+                         alt="@sanPham.TenSanPham" />
                 }
                 else
                 {
@@ -50,55 +50,57 @@
 
             </div>
 
-            <!-- Thông tin sản phẩm -->
+            @* Thông tin sản phẩm *@
             <div class="product_detail_info">
 
-                <h1>@sp.TenSanPham</h1>
+                <h1>@sanPham.TenSanPham</h1>
 
                 <p class="product_detail_price">
 
-                    @item.GiaSauGiam.ToString("N0") đ
+                    @thongTin.GiaSauGiam.ToString("N0") đ
 
-                    @if (item.CoKhuyenMai)
+                    @if (thongTin.CoKhuyenMai)
                     {
                         <del class="product_old_price">
-                            @sp.GiaBan.ToString("N0") đ
+                            @sanPham.GiaBan.ToString("N0") đ
                         </del>
                     }
 
                 </p>
 
-                @if (item.CoKhuyenMai)
+                @* Thông tin khuyến mãi *@
+                @if (thongTin.CoKhuyenMai)
                 {
                     <div class="product_promotion">
 
                         <strong>
-                            @sp.KhuyenMai?.TenKhuyenMai
+                            @sanPham.KhuyenMai?.TenKhuyenMai
                         </strong>
 
                         <p>
                             Tiết kiệm:
-                            @((sp.GiaBan - item.GiaSauGiam).ToString("N0")) đ
+                            @((sanPham.GiaBan - thongTin.GiaSauGiam).ToString("N0")) đ
                         </p>
 
                         <p>
                             Áp dụng đến:
-                            @(sp.KhuyenMai?.NgayKetThuc.ToString("dd/MM/yyyy"))
+                            @(sanPham.KhuyenMai?.NgayKetThuc.ToString("dd/MM/yyyy"))
                         </p>
 
                     </div>
                 }
 
+                @* Thuộc tính sản phẩm *@
                 <div class="product_attributes">
 
                     <p>
                         <strong>Mã sản phẩm:</strong>
-                        @sp.MaSanPham
+                        @sanPham.MaSanPham
                     </p>
 
                     <p>
                         <strong>Thương hiệu:</strong>
-                        @sp.ThuongHieu
+                        @sanPham.ThuongHieu
                     </p>
 
                     <p>
@@ -106,9 +108,9 @@
 
                         <a asp-controller="Product"
                            asp-action="Index"
-                           asp-route-danhMucId="@sp.MaDanhMucId">
+                           asp-route-danhMucId="@sanPham.MaDanhMucId">
 
-                            @sp.DanhMuc?.TenDanhMuc
+                            @sanPham.DanhMuc?.TenDanhMuc
 
                         </a>
                     </p>
@@ -116,7 +118,7 @@
                     <p>
                         <strong>Tình trạng:</strong>
 
-                        @if (item.ConHang)
+                        @if (thongTin.ConHang)
                         {
                             <span class="product_in_stock">
                                 Còn hàng
@@ -132,16 +134,17 @@
 
                     <p>
                         <strong>Số lượng còn lại:</strong>
-                        @sp.SoLuongTon
+                        @sanPham.SoLuongTon
                     </p>
 
                 </div>
 
+                @* Mô tả sản phẩm *@
                 <div class="product_description">
 
                     <h3>Mô tả sản phẩm</h3>
 
-                    @if (string.IsNullOrWhiteSpace(sp.MoTa))
+                    @if (string.IsNullOrWhiteSpace(sanPham.MoTa))
                     {
                         <p>
                             Sản phẩm chưa có mô tả.
@@ -149,35 +152,36 @@
                     }
                     else
                     {
-                        <p>@sp.MoTa</p>
+                        <p>@sanPham.MoTa</p>
                     }
 
                 </div>
 
 
-                @* ===== CHỨC NĂNG MUA SẢN PHẨM ===== *@
+                @* ===== PHẦN THƯ: MUA SẢN PHẨM ===== *@
 
-                @if (item.ConHang)
+                @if (thongTin.ConHang)
                 {
                     <form asp-controller="Cart"
                           asp-action="ThemSanPham"
                           method="post"
+                          data-gio-hang="true"
                           class="product_purchase_form">
 
                         @* Mã sản phẩm cần mua *@
                         <input type="hidden"
                                name="sanPhamId"
-                               value="@sp.Id" />
+                               value="@sanPham.Id" />
 
-                        @* Lưu đường dẫn trang chi tiết hiện tại *@
+                        @* Lưu đường dẫn trang hiện tại *@
                         <input type="hidden"
                                name="returnUrl"
                                value="@(Context.Request.PathBase.ToString()
-                                             + Context.Request.Path.ToString()
-                                             + Context.Request.QueryString.ToString())" />
+                                                                     + Context.Request.Path.ToString()
+                                                                     + Context.Request.QueryString.ToString())" />
 
-                        @* Số lượng khách hàng muốn mua *@
-                        <div class="product_purchase_quantity">
+                    @* Số lượng khách hàng muốn mua *@
+                    <div class="product_purchase_quantity">
 
                             <label for="soLuong">
                                 Số lượng:
@@ -188,7 +192,7 @@
                                    name="soLuong"
                                    value="1"
                                    min="1"
-                                   max="@sp.SoLuongTon"
+                                   max="@sanPham.SoLuongTon"
                                    required />
 
                         </div>
@@ -211,7 +215,7 @@
                         </div>
 
                     </form>
-                }
+                                }
                 else
                 {
                     <button type="button"
@@ -221,8 +225,7 @@
                     </button>
                 }
 
-                @* ===== KẾT THÚC CHỨC NĂNG MUA SẢN PHẨM ===== *@
-
+                @* ==================================== *@
 
                 <a asp-controller="Product"
                    asp-action="Index"
@@ -236,7 +239,7 @@
 
         </div>
 
-        <!-- Sản phẩm liên quan -->
+        @* Sản phẩm liên quan *@
         @if (Model.SanPhamLienQuan.Count > 0)
         {
             <div class="product_related">
@@ -259,10 +262,10 @@
 
                 <div class="products">
 
-                    @foreach (var lienQuan in Model.SanPhamLienQuan)
+                    @foreach (var sanPhamLienQuan in Model.SanPhamLienQuan)
                     {
                         <partial name="_ProductCard"
-                                 model="lienQuan" />
+                                 model="sanPhamLienQuan" />
                     }
 
                 </div>

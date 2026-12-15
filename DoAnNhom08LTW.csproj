@@ -4,6 +4,7 @@
     <TargetFramework>net8.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>7e93be0b-2cc2-468d-8158-024fb1ed7bb8</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
@@ -13,6 +14,7 @@
     <Folder Include="wwwroot\images\sanpham\" />
     <Folder Include="wwwroot\lib\swiper\" />
     <Folder Include="wwwroot\uploads\" />
+    <Folder Include="wwwroot\user\data\" />
   </ItemGroup>
 
   <ItemGroup>

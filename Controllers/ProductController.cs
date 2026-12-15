@@ -32,6 +32,21 @@ namespace DoAnNhom08LTW.Controllers
                 sapXep,
                 trang);
 
+            // ===== DANH SÁCH SẢN PHẨM AJAX =====
+
+            Response.Headers["Vary"] = "X-Requested-With";
+            Response.Headers["Cache-Control"] = "no-store";
+
+            // Nếu yêu cầu được gửi bằng AJAX
+            if (Request.Headers["X-Requested-With"]
+                == "XMLHttpRequest")
+            {
+                return PartialView(
+                    "_DanhSachSanPham", model);
+            }
+
+
+            // Nếu truy cập trang bình thường
             return View(model);
         }
 

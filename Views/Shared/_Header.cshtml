@@ -6,9 +6,9 @@
         overflow: visible !important;
     }
 
-    /* Định dạng tên thương hiệu TLTStore */
+    /* Định dạng tên thương hiệu */
     .nav_logo {
-        font-size: 4.0rem;
+        font-size: 4rem;
         font-weight: 800;
         white-space: nowrap;
     }
@@ -17,11 +17,7 @@
             color: #DB4444;
         }
 
-        .nav_logo span {
-            color: #DB4444;
-        }
-
-    /* Định dạng nút tìm kiếm */
+    /* Nút tìm kiếm */
     .nav_search_button {
         border: none;
         background: transparent;
@@ -46,7 +42,7 @@
         padding: 5px 0;
     }
 
-    /* Ảnh đại diện tài khoản */
+    /* Ảnh đại diện */
     .user_avatar {
         width: 45px;
         height: 45px;
@@ -80,7 +76,7 @@
         transform: translateY(0);
     }
 
-    /* Định dạng các mục trong menu tài khoản */
+    /* Các mục trong menu tài khoản */
     .dropdown_item {
         display: block;
         padding: 12px 16px;
@@ -92,7 +88,7 @@
             background: #f5f5f5;
         }
 
-    /* Màu chữ của chức năng đăng xuất */
+    /* Màu chữ đăng xuất */
     .logout {
         color: #DB4444;
     }
@@ -101,7 +97,9 @@
 
 @* Thanh thông tin phía trên website *@
 <div class="top_nav">
+
     <div class="container top_nav_container">
+
         <div class="top_nav_wrapper">
 
             <p class="tap_nav_p">
@@ -112,16 +110,21 @@
                asp-controller="Product"
                asp-action="Index"
                class="top_nav_link">
+
                 MUA SẮM NGAY
+
             </a>
 
         </div>
+
     </div>
+
 </div>
 
 
 @* Thanh điều hướng chính *@
 <nav class="nav">
+
     <div class="container nav_container">
 
         @* Logo liên kết về trang chủ *@
@@ -129,7 +132,9 @@
            asp-controller="Home"
            asp-action="Index"
            class="nav_logo">
+
             TLT<span>Store</span>
+
         </a>
 
 
@@ -137,21 +142,29 @@
         <ul class="nav_list">
 
             <li class="nav_item">
+
                 <a asp-area=""
                    asp-controller="Home"
                    asp-action="Index"
                    class="nav_link">
+
                     Trang chủ
+
                 </a>
+
             </li>
 
             <li class="nav_item">
+
                 <a asp-area=""
                    asp-controller="Product"
                    asp-action="Index"
                    class="nav_link">
+
                     Sản phẩm
+
                 </a>
+
             </li>
 
         </ul>
@@ -159,7 +172,7 @@
 
         <div class="nav_items">
 
-            @* Form tìm kiếm sản phẩm theo tên *@
+            @* Form tìm kiếm sản phẩm *@
             <form asp-area=""
                   asp-controller="Product"
                   asp-action="Index"
@@ -186,24 +199,20 @@
             </form>
 
 
-            @* Liên kết đến trang giỏ hàng *@
-            <a asp-area=""
-               asp-controller="Cart"
-               asp-action="Index">
+            @* =====  HIỂN THỊ SỐ GIỎ HÀNG ===== *@
 
-                <img src="~/user/image/cart.png"
-                     alt="Giỏ hàng"
-                     class="nav_cart" />
+            @await Component.InvokeAsync("CartSummary")
 
-            </a>
+            <partial name="_ChuongThongBao" />
+            @* ==================================== *@
 
 
-            @* Kiểm tra người dùng đã đăng nhập hay chưa *@
+            @* Kiểm tra trạng thái đăng nhập *@
             @if (User.Identity?.IsAuthenticated == true)
             {
                 <div class="user_dropdown">
 
-                    @* Hiển thị ảnh đại diện và tên tài khoản *@
+                    @* Ảnh đại diện và tên tài khoản *@
                     <div class="user_dropdown_toggle"
                          tabindex="0">
 
@@ -218,24 +227,28 @@
                     </div>
 
 
-                    @* Menu chức năng của tài khoản *@
+                    @* Menu chức năng tài khoản *@
                     <div class="user_dropdown_menu">
 
                         <a asp-area=""
                            asp-controller="Account"
                            asp-action="Profile"
                            class="dropdown_item">
+
                             Hồ sơ cá nhân
+
                         </a>
 
                         <a asp-area=""
                            asp-controller="Order"
                            asp-action="Index"
                            class="dropdown_item">
+
                             Đơn hàng của tôi
+
                         </a>
 
-                        @* Chỉ tài khoản Admin mới thấy trang quản trị *@
+                        @* Chỉ Admin được thấy trang quản trị *@
                         @if (User.IsInRole("Admin"))
                         {
                             <a asp-area="Admin"
@@ -243,7 +256,9 @@
                                asp-action="Index"
                                class="dropdown_item"
                                style="font-weight: 600; color: #DB4444;">
+
                                 Trang quản trị
+
                             </a>
                         }
 
@@ -251,7 +266,9 @@
                            asp-controller="Account"
                            asp-action="Logout"
                            class="dropdown_item logout">
+
                             Đăng xuất
+
                         </a>
 
                     </div>
@@ -260,19 +277,21 @@
             }
             else
             {
-                @* Chưa đăng nhập thì hiển thị liên kết đăng nhập *@
+                @* Hiển thị đăng nhập nếu chưa đăng nhập *@
                 <a asp-area=""
                    asp-controller="Account"
                    asp-action="Login"
                    class="nav_link">
+
                     Đăng nhập
+
                 </a>
             }
 
         </div>
 
 
-        @* Biểu tượng mở menu trên thiết bị di động *@
+        @* Biểu tượng menu trên điện thoại *@
         <span class="hamburger">
 
             <svg xmlns="http://www.w3.org/2000/svg"
@@ -291,4 +310,5 @@
         </span>
 
     </div>
+
 </nav>

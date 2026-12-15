@@ -1,0 +1,65 @@
+﻿@model DoAnNhom08LTW.Models.ViewModels.ProductListViewModel
+
+@* ===== HIỂN THỊ DANH SÁCH SẢN PHẨM ===== *@
+
+<!-- Thông tin kết quả tìm kiếm -->
+<div class="product_result_header">
+
+    <p>
+        Tìm thấy
+        <strong>@Model.TongSanPham</strong>
+        sản phẩm
+    </p>
+
+    @if (!string.IsNullOrWhiteSpace(Model.TuKhoa))
+    {
+        <p>
+            Từ khóa:
+            <strong>@Model.TuKhoa</strong>
+        </p>
+    }
+
+</div>
+
+<!-- Kiểm tra có sản phẩm phù hợp không -->
+@if (Model.SanPhams.Count == 0)
+{
+    <div class="product_empty">
+
+        <h3>Không tìm thấy sản phẩm</h3>
+
+        <p>
+            Vui lòng thử từ khóa hoặc
+            điều kiện lọc khác.
+        </p>
+
+        <a asp-controller="Product"
+           asp-action="Index"
+           class="product_button"
+           data-xoa-bo-loc="true">
+
+            Xem tất cả sản phẩm
+
+        </a>
+
+    </div>
+}
+else
+{
+    <!-- Hiển thị danh sách sản phẩm -->
+    <div class="products product_grid">
+
+        @foreach (var item in Model.SanPhams)
+        {
+            <partial name="_ProductCard"
+                     model="item" />
+        }
+
+    </div>
+
+    <!-- Hiển thị phân trang -->
+    <partial name="_Pagination"
+             model="Model" />
+}
+
+@* ==================================== *@

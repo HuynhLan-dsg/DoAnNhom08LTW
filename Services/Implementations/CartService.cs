@@ -1,4 +1,5 @@
 ﻿using System.Text.Json;
+using System.Security.Claims;
 using Microsoft.AspNetCore.Http;
 using DoAnNhom08LTW.Models.ViewModels;
 using DoAnNhom08LTW.Repositories.Interfaces;
@@ -8,26 +9,60 @@ namespace DoAnNhom08LTW.Services.Implementations
 {
     public class CartService : ICartService
     {
-        private readonly IHttpContextAccessor _httpContextAccessor;
-        private readonly IProductRepository _repository;
-        private readonly IProductService _productService;
-
-        // Tên khóa dùng để lưu giỏ hàng trong Session
-        private const string KhoaGioHang = "GioHang";
+        private readonly IHttpContextAccessor _nguCanhHttp;
+        private readonly IProductRepository _khoSanPham;
+        private readonly IProductService _dichVuSanPham;
+        private readonly IVoucherService _dichVuVoucher;
 
         public CartService(
-            IHttpContextAccessor httpContextAccessor,
-            IProductRepository repository,
-            IProductService productService)
+            IHttpContextAccessor nguCanhHttp,
+            IProductRepository khoSanPham,
+            IProductService dichVuSanPham,
+            IVoucherService dichVuVoucher)
         {
-            _httpContextAccessor = httpContextAccessor;
-            _repository = repository;
-            _productService = productService;
+            _nguCanhHttp = nguCanhHttp;
+            _khoSanPham = khoSanPham;
+            _dichVuSanPham = dichVuSanPham;
+            _dichVuVoucher = dichVuVoucher;
         }
 
-        // Lấy Session của người dùng hiện tại
-        private ISession Session =>
-            _httpContextAccessor.HttpContext!.Session;
+        // ===== GIỎ HÀNG THEO TÀI KHOẢN =====
+
+        // Lấy mã tài khoản đang đăng nhập
+        private string? LayMaTaiKhoan()
+        {
+            return _nguCanhHttp.HttpContext!
+                .User.FindFirstValue(ClaimTypes.NameIdentifier);
+        }
+
+        // Lấy khóa giỏ hàng riêng của từng tài khoản
+        private string LayKhoaGioHang()
+        {
+            return "GioHang_" + LayMaTaiKhoan();
+        }
+
+        // Lấy Session hiện tại
+        private ISession LaySession()
+        {
+            return _nguCanhHttp.HttpContext!.Session;
+        }
+
+        // Kiểm tra khách hàng đã đăng nhập chưa
+        private bool DaDangNhap()
+        {
+            if (_nguCanhHttp.HttpContext!
+                .User.Identity?.IsAuthenticated == true
+                && !string.IsNullOrEmpty(LayMaTaiKhoan()))
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+
+        // ====================================
 
 
         // 1. Dữ liệu cần lưu trong Session
@@ -41,28 +76,48 @@ namespace DoAnNhom08LTW.Services.Implementations
         }
 
 
-        // 2. Đọc danh sách giỏ hàng từ Session
+        // 2. Đọc giỏ hàng từ Session
         private List<DuLieuGioHang> DocGioHang()
         {
-            string? json = Session.GetString(KhoaGioHang);
-
-            if (string.IsNullOrEmpty(json))
+            if (!DaDangNhap())
             {
                 return new List<DuLieuGioHang>();
             }
 
-            return JsonSerializer
-                .Deserialize<List<DuLieuGioHang>>(json)
-                ?? new List<DuLieuGioHang>();
+            string? duLieu = LaySession()
+                .GetString(LayKhoaGioHang());
+
+            if (string.IsNullOrEmpty(duLieu))
+            {
+                return new List<DuLieuGioHang>();
+            }
+
+            var gioHang = JsonSerializer
+                .Deserialize<List<DuLieuGioHang>>(duLieu);
+
+            if (gioHang == null)
+            {
+                return new List<DuLieuGioHang>();
+            }
+            else
+            {
+                return gioHang;
+            }
         }
 
 
-        // 3. Lưu danh sách giỏ hàng vào Session
-        private void LuuGioHang(List<DuLieuGioHang> gioHang)
+        // 3. Lưu giỏ hàng vào Session
+        private void LuuGioHang(
+            List<DuLieuGioHang> gioHang)
         {
-            string json = JsonSerializer.Serialize(gioHang);
+            if (DaDangNhap())
+            {
+                string duLieu =
+                    JsonSerializer.Serialize(gioHang);
 
-            Session.SetString(KhoaGioHang, json);
+                LaySession().SetString(
+                    LayKhoaGioHang(), duLieu);
+            }
         }
 
 
@@ -71,87 +126,113 @@ namespace DoAnNhom08LTW.Services.Implementations
         {
             var gioHang = DocGioHang();
 
-            var model = new CartViewModel();
+            var moHinh = new CartViewModel();
 
-            foreach (var item in gioHang)
+            foreach (var matHang in gioHang)
             {
-                // Lấy thông tin sản phẩm mới nhất từ database
-                var sp = _repository.LayTheoId(item.SanPhamId);
+                // Lấy thông tin mới nhất từ database
+                var sanPham = _khoSanPham
+                    .LayTheoId(matHang.SanPhamId);
 
-                // Sản phẩm không còn được bán
-                if (sp == null)
+                // Kiểm tra sản phẩm còn được bán không
+                if (sanPham == null)
                 {
-                    model.SanPhams.Add(new CartItemViewModel
-                    {
-                        SanPhamId = item.SanPhamId,
-                        TenSanPham = "Sản phẩm không còn được bán",
-                        SoLuong = item.SoLuong,
-                        SoLuongTon = 0,
-                        DuocChon = item.DuocChon
-                    });
-
-                    continue;
+                    moHinh.SanPhams.Add(
+                        new CartItemViewModel
+                        {
+                            SanPhamId = matHang.SanPhamId,
+                            TenSanPham =
+                                "Sản phẩm không còn được bán",
+                            SoLuong = matHang.SoLuong,
+                            SoLuongTon = 0,
+                            DuocChon = matHang.DuocChon
+                        });
                 }
-
-                // Chuyển dữ liệu sang ViewModel
-                model.SanPhams.Add(new CartItemViewModel
+                else
                 {
-                    SanPhamId = sp.Id,
-                    TenSanPham = sp.TenSanPham,
-                    HinhAnh = sp.HinhAnh,
-                    GiaBan = sp.GiaBan,
+                    moHinh.SanPhams.Add(
+                        new CartItemViewModel
+                        {
+                            SanPhamId = sanPham.Id,
+                            TenSanPham = sanPham.TenSanPham,
+                            HinhAnh = sanPham.HinhAnh,
+                            GiaBan = sanPham.GiaBan,
 
-                    // Tính lại giá sau khuyến mãi
-                    DonGia = _productService.TinhGiaSauGiam(sp),
+                            // Tính giá sau khuyến mãi
+                            DonGia = _dichVuSanPham
+                                .TinhGiaSauGiam(sanPham),
 
-                    SoLuong = item.SoLuong,
-                    SoLuongTon = sp.SoLuongTon,
-                    DuocChon = item.DuocChon
-                });
+                            SoLuong = matHang.SoLuong,
+                            SoLuongTon = sanPham.SoLuongTon,
+                            DuocChon = matHang.DuocChon
+                        });
+                }
             }
 
-            return model;
+            // ===== PHẦN THƯ: CẬP NHẬT VOUCHER =====
+
+            CapNhatVoucher(moHinh);
+
+            // ====================================
+
+            return moHinh;
         }
 
 
         // 5. Thêm sản phẩm vào giỏ hàng
-        public bool ThemSanPham(int sanPhamId, int soLuong)
+        public bool ThemSanPham(
+            int sanPhamId, int soLuong)
         {
-            var sp = _repository.LayTheoId(sanPhamId);
+            // Kiểm tra đăng nhập
+            if (!DaDangNhap())
+            {
+                return false;
+            }
 
-            // Kiểm tra sản phẩm và số lượng
-            if (sp == null || soLuong <= 0)
+            var sanPham = _khoSanPham
+                .LayTheoId(sanPhamId);
+
+            // Kiểm tra sản phẩm có tồn tại không
+            if (sanPham == null)
+            {
+                return false;
+            }
+
+            // Kiểm tra số lượng mua
+            if (soLuong <= 0)
             {
                 return false;
             }
 
             var gioHang = DocGioHang();
 
-            // Tìm sản phẩm trong giỏ hàng
-            var item = gioHang.FirstOrDefault(
-                x => x.SanPhamId == sanPhamId);
+            // Tìm sản phẩm đã có trong giỏ hàng
+            var matHang = gioHang.FirstOrDefault(
+                sp => sp.SanPhamId == sanPhamId);
 
-            if (item != null)
+            if (matHang != null)
             {
-                // Kiểm tra tổng số lượng sau khi cộng dồn
-                if (soLuong > sp.SoLuongTon - item.SoLuong)
+                // Kiểm tra số lượng sau khi cộng dồn
+                if (soLuong >
+                    sanPham.SoLuongTon - matHang.SoLuong)
                 {
                     return false;
                 }
 
-                // Sản phẩm đã có thì cộng dồn số lượng
-                item.SoLuong += soLuong;
-                item.DuocChon = true;
+                // Cộng thêm số lượng
+                matHang.SoLuong += soLuong;
+
+                matHang.DuocChon = true;
             }
             else
             {
                 // Kiểm tra số lượng tồn kho
-                if (soLuong > sp.SoLuongTon)
+                if (soLuong > sanPham.SoLuongTon)
                 {
                     return false;
                 }
 
-                // Sản phẩm chưa có thì thêm mới
+                // Thêm sản phẩm mới vào giỏ hàng
                 gioHang.Add(new DuLieuGioHang
                 {
                     SanPhamId = sanPhamId,
@@ -167,34 +248,53 @@ namespace DoAnNhom08LTW.Services.Implementations
 
 
         // 6. Cập nhật số lượng sản phẩm
-        public bool CapNhatSoLuong(int sanPhamId, int soLuong)
+        public bool CapNhatSoLuong(
+            int sanPhamId, int soLuong)
         {
-            var sp = _repository.LayTheoId(sanPhamId);
+            if (!DaDangNhap())
+            {
+                return false;
+            }
 
-            // Kiểm tra sản phẩm và số lượng tồn kho
-            if (sp == null ||
-                soLuong <= 0 ||
-                soLuong > sp.SoLuongTon)
+            var sanPham = _khoSanPham
+                .LayTheoId(sanPhamId);
+
+            // Kiểm tra sản phẩm
+            if (sanPham == null)
+            {
+                return false;
+            }
+
+            // Kiểm tra số lượng
+            if (soLuong <= 0)
+            {
+                return false;
+            }
+
+            // Không cho mua vượt quá tồn kho
+            if (soLuong > sanPham.SoLuongTon)
             {
                 return false;
             }
 
             var gioHang = DocGioHang();
 
-            var item = gioHang.FirstOrDefault(
-                x => x.SanPhamId == sanPhamId);
+            var matHang = gioHang.FirstOrDefault(
+                sp => sp.SanPhamId == sanPhamId);
 
-            if (item == null)
+            if (matHang == null)
             {
                 return false;
             }
+            else
+            {
+                // Thay số lượng cũ bằng số lượng mới
+                matHang.SoLuong = soLuong;
 
-            // Thay thế số lượng cũ bằng số lượng mới
-            item.SoLuong = soLuong;
+                LuuGioHang(gioHang);
 
-            LuuGioHang(gioHang);
-
-            return true;
+                return true;
+            }
         }
 
 
@@ -204,23 +304,24 @@ namespace DoAnNhom08LTW.Services.Implementations
             var gioHang = DocGioHang();
 
             gioHang.RemoveAll(
-                x => x.SanPhamId == sanPhamId);
+                sp => sp.SanPhamId == sanPhamId);
 
             LuuGioHang(gioHang);
         }
 
 
         // 8. Chọn hoặc bỏ chọn một sản phẩm
-        public void ChonSanPham(int sanPhamId, bool duocChon)
+        public void ChonSanPham(
+            int sanPhamId, bool duocChon)
         {
             var gioHang = DocGioHang();
 
-            var item = gioHang.FirstOrDefault(
-                x => x.SanPhamId == sanPhamId);
+            var matHang = gioHang.FirstOrDefault(
+                sp => sp.SanPhamId == sanPhamId);
 
-            if (item != null)
+            if (matHang != null)
             {
-                item.DuocChon = duocChon;
+                matHang.DuocChon = duocChon;
 
                 LuuGioHang(gioHang);
             }
@@ -232,21 +333,28 @@ namespace DoAnNhom08LTW.Services.Implementations
         {
             var gioHang = DocGioHang();
 
-            foreach (var item in gioHang)
+            foreach (var matHang in gioHang)
             {
-                item.DuocChon = duocChon;
+                matHang.DuocChon = duocChon;
             }
 
             LuuGioHang(gioHang);
         }
 
 
-        // 10. Lấy tổng số lượng sản phẩm trong giỏ
+        // 10. Tính tổng số lượng sản phẩm
         public int LayTongSoLuong()
         {
             var gioHang = DocGioHang();
 
-            return gioHang.Sum(x => x.SoLuong);
+            int tongSoLuong = 0;
+
+            foreach (var matHang in gioHang)
+            {
+                tongSoLuong += matHang.SoLuong;
+            }
+
+            return tongSoLuong;
         }
 
 
@@ -255,9 +363,122 @@ namespace DoAnNhom08LTW.Services.Implementations
         {
             var gioHang = DocGioHang();
 
-            gioHang.RemoveAll(x => x.DuocChon);
+            gioHang.RemoveAll(
+                sp => sp.DuocChon == true);
 
             LuuGioHang(gioHang);
         }
+
+
+        // ===== PHẦN THƯ: XỬ LÝ VOUCHER GIỎ HÀNG =====
+
+        // 12. Lấy khóa voucher riêng của từng tài khoản
+        private string LayKhoaVoucher()
+        {
+            return "Voucher_" + LayMaTaiKhoan();
+        }
+
+
+        // 13. Chọn voucher
+        public string ChonVoucher(int voucherId)
+        {
+            if (!DaDangNhap())
+            {
+                return "Vui lòng đăng nhập";
+            }
+
+            var gioHang = LayGioHang();
+
+            if (!gioHang.CoTheThanhToan)
+            {
+                return "Vui lòng chọn sản phẩm hợp lệ";
+            }
+
+            var voucher = _dichVuVoucher
+                .LayTheoId(voucherId);
+
+            if (voucher == null)
+            {
+                return "Voucher không tồn tại";
+            }
+
+            string lyDo = _dichVuVoucher
+                .KiemTraVoucher(voucher, gioHang.TongTien);
+
+            if (lyDo != "")
+            {
+                return lyDo;
+            }
+
+            // Lưu voucher đang chọn vào Session
+            LaySession().SetInt32(
+                LayKhoaVoucher(), voucherId);
+
+            return "";
+        }
+
+
+        // 14. Bỏ voucher đang sử dụng
+        public void BoVoucher()
+        {
+            if (DaDangNhap())
+            {
+                LaySession().Remove(LayKhoaVoucher());
+            }
+        }
+
+
+        // 15. Cập nhật voucher theo sản phẩm đang chọn
+        private void CapNhatVoucher(CartViewModel gioHang)
+        {
+            if (!DaDangNhap())
+            {
+                return;
+            }
+
+            // Lấy danh sách voucher từ database
+            gioHang.DanhSachVoucher =
+                _dichVuVoucher.LayDanhSach(gioHang.TongTien);
+
+            // Lấy voucher khách hàng đang chọn
+            int? voucherId =
+                LaySession().GetInt32(LayKhoaVoucher());
+
+            if (voucherId == null)
+            {
+                return;
+            }
+
+            var voucher =
+                _dichVuVoucher.LayTheoId(voucherId.Value);
+
+            // Bỏ voucher nếu giỏ hàng không hợp lệ
+            if (voucher == null || !gioHang.CoTheThanhToan)
+            {
+                BoVoucher();
+                return;
+            }
+
+            // Kiểm tra lại điều kiện sử dụng voucher
+            string lyDo = _dichVuVoucher.KiemTraVoucher(
+                voucher, gioHang.TongTien);
+
+            if (lyDo != "")
+            {
+                BoVoucher();
+                return;
+            }
+
+            // Lưu thông tin voucher vào ViewModel
+            gioHang.VoucherId = voucher.Id;
+            gioHang.MaVoucher = voucher.MaVoucher;
+
+            // Tính số tiền được giảm
+            gioHang.TienGiamVoucher =
+                _dichVuVoucher.TinhTienGiam(
+                    voucher, gioHang.TongTien);
+        }
+
+        // ====================================
     }
 }

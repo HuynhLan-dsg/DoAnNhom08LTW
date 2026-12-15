@@ -1,5 +1,169 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model IEnumerable<DoAnNhom08LTW.Models.DonHang>
+@using DoAnNhom08LTW.Models.ViewModels.Admin
+
 @{
+    ViewData["Title"] = "Đơn hàng của tôi";
+
+    var danhSach = Model.ToList();
+
+    var trangThais = new[]
+    {
+        "TatCa",
+        "ChoXacNhan",
+        "DaXacNhan",
+        "DangGiao",
+        "DaGiao",
+        "DaHuy"
+    };
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/user/css/don_hang.css"
+          asp-append-version="true" />
+}
+
+<section class="container khu-vuc-don-hang">
+
+    <div class="tieu-de-don-hang">
+        <h1>Đơn hàng của tôi</h1>
+        <p>Theo dõi và quản lý các đơn hàng đã đặt.</p>
+    </div>
+
+    <div class="bo-loc-don-hang">
+
+        @foreach (var trangThai in trangThais)
+        {
+            int soLuong = danhSach.Count(dh =>
+            trangThai == "TatCa"
+            || dh.TrangThai == trangThai);
+
+            <button type="button"
+                    class="nut-loc-don @(trangThai == "TatCa" ? "dang-chon" : "")"
+                    data-trang-thai="@trangThai">
+
+                @(trangThai == "TatCa"
+                            ? "Tất cả"
+                            : OrderStatusHelper.GetDisplayName(trangThai))
+
+            <span>(@soLuong)</span>
+
+            </button>
+                }
+
+    </div>
+
+    <div id="danh-sach-don-hang">
+
+        @foreach (var donHang in danhSach)
+        {
+            <article class="the-don-hang"
+                     data-trang-thai="@donHang.TrangThai">
+
+                <div class="dau-don-hang">
+
+                    <div>
+                        <strong>@donHang.MaDonHang</strong>
+
+                        <p class="ngay-dat-hang">
+                            @donHang.NgayDat.ToString("dd/MM/yyyy HH:mm")
+                        </p>
+                    </div>
+
+                    <span class="trang-thai-don @donHang.TrangThai">
+                        @OrderStatusHelper.GetDisplayName(donHang.TrangThai)
+                    </span>
+
+                </div>
+
+                @if (donHang.ChiTietDonHangs != null)
+                {
+                    @foreach (var chiTiet in donHang.ChiTietDonHangs)
+                    {
+                        <div class="san-pham-don-hang">
+
+                            <img src="@chiTiet.SanPham?.HinhAnh"
+                                 alt="@chiTiet.SanPham?.TenSanPham" />
+
+                            <div class="thong-tin-san-pham-don">
+
+                                <h3>@chiTiet.SanPham?.TenSanPham</h3>
+
+                                <p>Số lượng: @chiTiet.SoLuong</p>
+
+                                <p>
+                                    Đơn giá:
+                                    @chiTiet.DonGia.ToString("N0") đ
+                                </p>
+
+                            </div>
+
+                            <strong class="gia-don-hang">
+                                @chiTiet.ThanhTien.ToString("N0") đ
+                            </strong>
+
+                        </div>
+                    }
+                }
+
+                <div class="cuoi-don-hang">
+
+                    <div class="tong-tien-don">
+                        Tổng tiền:
+                        <strong>
+                            @donHang.TongTien.ToString("N0") đ
+                        </strong>
+                    </div>
+
+                    <div class="thao-tac-don-hang">
+
+                        @if (donHang.TrangThai == "ChoXacNhan")
+                        {
+                            <button type="button"
+                                    class="nut-huy-don"
+                                    data-id="@donHang.Id"
+                                    data-ma-don="@donHang.MaDonHang">
+                                Hủy đơn hàng
+                            </button>
+                        }
+
+                        <a asp-controller="Order"
+                           asp-action="ChiTiet"
+                           asp-route-id="@donHang.Id"
+                           class="nut-chi-tiet-don">
+                            Xem chi tiết
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+        }
+
+    </div>
+
+    <div id="don-hang-trong"
+         class="don-hang-trong"
+         hidden="@(danhSach.Count > 0)">
+
+        <h3>Chưa có đơn hàng</h3>
+
+        <p>Không có đơn hàng thuộc trạng thái này.</p>
+
+        <a asp-controller="Product"
+           asp-action="Index"
+           class="nut-chi-tiet-don">
+            Tiếp tục mua sắm
+        </a>
+
+    </div>
+
+</section>
+
+<partial name="_HopThoaiHuyDon" />
+
+@section Scripts {
+    <script src="~/user/js/don_hang.js"
+            asp-append-version="true"></script>
 }

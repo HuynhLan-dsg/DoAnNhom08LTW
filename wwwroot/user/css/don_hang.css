@@ -1,0 +1,422 @@
+﻿.khu-vuc-don-hang {
+    max-width: 1100px;
+    margin: 40px auto 70px;
+    padding: 0 15px;
+    color: #252525;
+    font-size: 15px;
+}
+
+    .khu-vuc-don-hang *,
+    .hop-thoai-huy * {
+        box-sizing: border-box;
+    }
+
+.tieu-de-don-hang {
+    margin-bottom: 25px;
+}
+
+    .tieu-de-don-hang h1 {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .tieu-de-don-hang p {
+        color: #777;
+    }
+
+.bo-loc-don-hang {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #fff;
+    border: 1px solid #eee;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.nut-loc-don {
+    flex: 1;
+    white-space: nowrap;
+    padding: 12px 15px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: #f7f7f7;
+    color: #555;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+    .nut-loc-don.dang-chon {
+        color: #db4444;
+        background: #fff0f0;
+        border-color: #db4444;
+        font-weight: 600;
+    }
+
+.the-don-hang {
+    border: 1px solid #e6e6e6;
+    background: #fff;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .04);
+}
+
+.dau-don-hang {
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+    .dau-don-hang h3 {
+        font-size: 18px;
+        margin: 0;
+    }
+
+.ngay-dat-hang {
+    font-size: 13px;
+    color: #888;
+    margin-top: 5px;
+}
+
+.trang-thai-don {
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+    .trang-thai-don.ChoXacNhan {
+        background: #fff4d9;
+        color: #a86b00;
+    }
+
+    .trang-thai-don.DaXacNhan {
+        background: #e9f2ff;
+        color: #2563eb;
+    }
+
+    .trang-thai-don.DangGiao {
+        background: #e9e9ff;
+        color: #5145cd;
+    }
+
+    .trang-thai-don.DaGiao {
+        background: #e5f8eb;
+        color: #16803d;
+    }
+
+    .trang-thai-don.DaHuy {
+        background: #ffe8e8;
+        color: #db4444;
+    }
+
+.san-pham-don-hang {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 22px;
+    border-bottom: 1px solid #eee;
+}
+
+    .san-pham-don-hang img {
+        width: 90px;
+        height: 90px;
+        object-fit: contain;
+        background: #f8f8f8;
+        border-radius: 6px;
+    }
+
+.thong-tin-san-pham-don {
+    flex: 1;
+    min-width: 0;
+}
+
+    .thong-tin-san-pham-don h3 {
+        font-size: 16px;
+        margin-bottom: 8px;
+    }
+
+    .thong-tin-san-pham-don p {
+        color: #777;
+        font-size: 14px;
+        margin: 5px 0;
+    }
+
+.gia-don-hang {
+    color: #db4444;
+    white-space: nowrap;
+}
+
+.cuoi-don-hang {
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 15px;
+    background: #fafafa;
+}
+
+.tong-tien-don strong {
+    color: #db4444;
+    font-size: 22px;
+    margin-left: 10px;
+}
+
+.thao-tac-don-hang {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.nut-chi-tiet-don,
+.nut-huy-don {
+    display: inline-block;
+    padding: 12px 20px;
+    border: 1px solid #db4444;
+    border-radius: 5px;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.nut-chi-tiet-don {
+    color: #fff;
+    background: #db4444;
+}
+
+    .nut-chi-tiet-don:hover {
+        color: #fff;
+        background: #c43838;
+    }
+
+.nut-huy-don {
+    color: #db4444;
+    background: #fff;
+}
+
+    .nut-huy-don:hover {
+        background: #fff0f0;
+    }
+
+.don-hang-trong {
+    padding: 60px 20px;
+    text-align: center;
+    background: #fafafa;
+    border-radius: 10px;
+}
+
+    .don-hang-trong p {
+        color: #888;
+        margin: 15px 0 25px;
+    }
+
+.quay-lai-don-hang {
+    display: inline-block;
+    color: #db4444;
+    margin-bottom: 20px;
+}
+
+.tien-trinh-don-hang {
+    display: flex;
+    padding: 35px 15px;
+    gap: 10px;
+}
+
+.buoc-don-hang {
+    flex: 1;
+    text-align: center;
+    color: #999;
+    position: relative;
+}
+
+.vong-tron-tien-trinh {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #eee;
+    margin: 0 auto 12px;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+}
+
+.buoc-don-hang.da-hoan-thanh {
+    color: #16803d;
+}
+
+.da-hoan-thanh .vong-tron-tien-trinh {
+    background: #16803d;
+    color: #fff;
+}
+
+.luoi-chi-tiet-don {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.khoi-thong-tin {
+    padding: 22px;
+}
+
+    .khoi-thong-tin h3 {
+        font-size: 18px;
+        margin-bottom: 15px;
+    }
+
+    .khoi-thong-tin p {
+        margin-bottom: 12px;
+        line-height: 1.6;
+    }
+
+.bang-tong-tien-don {
+    max-width: 420px;
+    margin-left: auto;
+    padding: 22px;
+}
+
+    .bang-tong-tien-don > div {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 15px;
+    }
+
+.tong-thanh-toan-don {
+    border-top: 1px solid #ddd;
+    padding-top: 15px;
+    font-size: 18px;
+    color: #db4444;
+}
+
+.thong-tin-huy-don {
+    background: #fff1f1;
+    color: #a82828;
+    padding: 22px;
+    line-height: 1.8;
+}
+
+.nen-hop-thoai-huy {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .5);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.hop-thoai-huy {
+    background: #fff;
+    width: 480px;
+    max-width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 25px;
+    border-radius: 12px;
+    font-size: 15px;
+}
+
+.dau-hop-thoai-huy {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+    .dau-hop-thoai-huy h2 {
+        font-size: 22px;
+    }
+
+.nut-dong-hop-thoai {
+    border: 0;
+    background: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.danh-sach-ly-do-huy {
+    display: grid;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+    .danh-sach-ly-do-huy label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+    }
+
+    .danh-sach-ly-do-huy input {
+        accent-color: #db4444;
+    }
+
+#ly-do-huy-khac {
+    width: 100%;
+    min-height: 90px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 12px;
+    font-size: 14px;
+}
+
+.chan-hop-thoai-huy {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.loi-huy-don {
+    color: #db4444;
+    margin-top: 10px;
+}
+
+.khu-vuc-don-hang [hidden],
+.nen-hop-thoai-huy[hidden],
+.hop-thoai-huy [hidden] {
+    display: none !important;
+}
+
+@media (max-width: 650px) {
+    .luoi-chi-tiet-don {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .san-pham-don-hang {
+        padding: 15px;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+        .san-pham-don-hang img {
+            width: 65px;
+            height: 65px;
+        }
+
+    .thong-tin-san-pham-don {
+        min-width: 140px;
+    }
+
+    .tieu-de-don-hang h1 {
+        font-size: 23px;
+    }
+
+    .buoc-don-hang p {
+        font-size: 12px;
+    }
+
+    .nut-loc-don {
+        flex: auto;
+    }
+}
