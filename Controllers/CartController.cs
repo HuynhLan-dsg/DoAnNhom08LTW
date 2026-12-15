@@ -1,147 +1,287 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using DoAnNhom08LTW.Services.Interfaces;
-using Microsoft.AspNetCore.Authentication;
-
 using Microsoft.AspNetCore.Authorization;
+using DoAnNhom08LTW.Services.Interfaces;
+
 namespace DoAnNhom08LTW.Controllers
 {
     [Authorize]
     public class CartController : Controller
     {
-        private readonly ICartService _cartService;
+        private readonly ICartService _dichVuGioHang;
 
-        public CartController(ICartService cartService)
+        public CartController(ICartService dichVuGioHang)
         {
-            _cartService = cartService;
+            _dichVuGioHang = dichVuGioHang;
         }
 
 
-        // 1. Hiển thị giỏ hàng
+        // 1. Hiển thị trang giỏ hàng
         [HttpGet]
         public IActionResult Index()
         {
-            var model = _cartService.LayGioHang();
+            var moHinh = _dichVuGioHang.LayGioHang();
 
-            return View(model);
+            return View(moHinh);
         }
 
 
-        // 2. Thêm sản phẩm vào giỏ hàng
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public IActionResult ThemSanPham(
-            int sanPhamId, int soLuong = 1,
+        // ===== PHẦN THƯ: XỬ LÝ AJAX =====
+
+        // 2. Trả kết quả sau khi thao tác giỏ hàng
+        private IActionResult TraKetQua(
+            bool thanhCong,
+            string thongBao,
             string? returnUrl = null)
         {
-            bool ketQua = _cartService.ThemSanPham(
-                sanPhamId, soLuong);
-
-            if (ketQua)
+            // Kiểm tra yêu cầu có phải AJAX không
+            if (Request.Headers["X-Requested-With"]
+                == "XMLHttpRequest")
             {
-                TempData["ThanhCong"] =
-                    "Đã thêm sản phẩm vào giỏ hàng.";
+                return Json(new
+                {
+                    thanhCong = thanhCong,
+                    thongBao = thongBao,
+                    tongSoLuong = _dichVuGioHang
+                        .LayTongSoLuong()
+                });
+            }
+
+            // Xử lý khi gửi form thông thường
+            if (thanhCong)
+            {
+                TempData["ThanhCong"] = thongBao;
             }
             else
             {
-                TempData["Loi"] =
-                    "Sản phẩm hoặc số lượng mua không hợp lệ.";
+                TempData["Loi"] = thongBao;
             }
 
-            // Quay lại trang khách hàng đang xem
+            // Quay về trang trước đó nếu đường dẫn hợp lệ
             if (!string.IsNullOrEmpty(returnUrl)
                 && Url.IsLocalUrl(returnUrl))
             {
                 return LocalRedirect(returnUrl);
             }
-
-            return RedirectToAction("Index");
+            else
+            {
+                return RedirectToAction("Index");
+            }
         }
 
-        // Mua ngay sản phẩm
+
+        // 3. Lấy nội dung giỏ hàng để cập nhật giao diện
+        [HttpGet]
+        [ResponseCache(
+            NoStore = true,
+            Location = ResponseCacheLocation.None)]
+        public IActionResult NoiDung()
+        {
+            var moHinh = _dichVuGioHang.LayGioHang();
+
+            return PartialView(
+                "_NoiDungGioHang", moHinh);
+        }
+
+
+        // 4. Thêm sản phẩm vào giỏ hàng
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult ThemSanPham(
+            int sanPhamId,
+            int soLuong = 1,
+            string? returnUrl = null)
+        {
+            // Kiểm tra dữ liệu gửi lên
+            if (!ModelState.IsValid)
+            {
+                return TraKetQua(
+                    false,
+                    "Dữ liệu sản phẩm không hợp lệ.",
+                    returnUrl);
+            }
+
+            // Gọi Service để thêm sản phẩm
+            bool ketQua = _dichVuGioHang
+                .ThemSanPham(sanPhamId, soLuong);
+
+            if (ketQua)
+            {
+                return TraKetQua(
+                    true,
+                    "Đã thêm sản phẩm vào giỏ hàng.",
+                    returnUrl);
+            }
+            else
+            {
+                return TraKetQua(
+                    false,
+                    "Sản phẩm không hợp lệ hoặc số lượng vượt quá tồn kho.",
+                    returnUrl);
+            }
+        }
+
+
+        // 5. Mua ngay sản phẩm
         [HttpPost]
         [ValidateAntiForgeryToken]
         public IActionResult MuaNgay(
             int sanPhamId, int soLuong = 1)
         {
-            // Thêm sản phẩm vào giỏ hàng
-            bool ketQua = _cartService.ThemSanPham(
-                sanPhamId, soLuong);
-
-            // Kiểm tra kết quả thêm sản phẩm
-            if (!ketQua)
+            if (!ModelState.IsValid)
             {
                 TempData["Loi"] =
-                    "Sản phẩm hoặc số lượng mua không hợp lệ.";
+                    "Dữ liệu sản phẩm không hợp lệ.";
 
                 return RedirectToAction("Index");
             }
 
-            // Bỏ chọn tất cả sản phẩm trong giỏ
-            _cartService.ChonTatCa(false);
+            bool ketQua = _dichVuGioHang
+                .ThemSanPham(sanPhamId, soLuong);
 
-            // Chỉ chọn sản phẩm muốn mua ngay
-            _cartService.ChonSanPham(sanPhamId, true);
+            if (ketQua)
+            {
+                // Bỏ chọn tất cả sản phẩm trong giỏ
+                _dichVuGioHang.ChonTatCa(false);
 
-            // Tạm thời chuyển đến giỏ hàng
-            return RedirectToAction("Index");
+                // Chỉ chọn sản phẩm vừa mua ngay
+                _dichVuGioHang.ChonSanPham(
+                    sanPhamId, true);
+
+                return RedirectToAction("Index");
+            }
+            else
+            {
+                TempData["Loi"] =
+                    "Sản phẩm không hợp lệ hoặc vượt quá tồn kho.";
+
+                return RedirectToAction("Index");
+            }
         }
 
-        // 3. Cập nhật số lượng sản phẩm
 
-
+        // 6. Tăng hoặc giảm số lượng sản phẩm
         [HttpPost]
         [ValidateAntiForgeryToken]
         public IActionResult CapNhatSoLuong(
             int sanPhamId, int soLuong)
         {
-            bool ketQua = _cartService.CapNhatSoLuong(
-                sanPhamId, soLuong);
-
-            if (!ketQua)
+            if (!ModelState.IsValid)
             {
-                TempData["Loi"] =
-                    "Số lượng mua không hợp lệ hoặc vượt quá tồn kho.";
+                return TraKetQua(
+                    false,
+                    "Số lượng sản phẩm không hợp lệ.");
             }
 
-            return RedirectToAction("Index");
+            bool ketQua = _dichVuGioHang
+                .CapNhatSoLuong(sanPhamId, soLuong);
+
+            if (ketQua)
+            {
+                return TraKetQua(
+                    true,
+                    "Đã cập nhật số lượng.");
+            }
+            else
+            {
+                return TraKetQua(
+                    false,
+                    "Số lượng không hợp lệ hoặc vượt quá tồn kho.");
+            }
         }
 
 
-        // 4. Xóa sản phẩm khỏi giỏ hàng
+        // 7. Xóa sản phẩm khỏi giỏ hàng
         [HttpPost]
         [ValidateAntiForgeryToken]
         public IActionResult XoaSanPham(int sanPhamId)
         {
-            _cartService.XoaSanPham(sanPhamId);
+            if (!ModelState.IsValid || sanPhamId <= 0)
+            {
+                return TraKetQua(
+                    false,
+                    "Sản phẩm không hợp lệ.");
+            }
 
-            TempData["ThanhCong"] =
-                "Đã xóa sản phẩm khỏi giỏ hàng.";
+            _dichVuGioHang.XoaSanPham(sanPhamId);
 
-            return RedirectToAction("Index");
+            return TraKetQua(
+                true,
+                "Đã xóa sản phẩm khỏi giỏ hàng.");
         }
 
 
-        // 5. Chọn hoặc bỏ chọn một sản phẩm
+        // 8. Chọn hoặc bỏ chọn từng sản phẩm
         [HttpPost]
         [ValidateAntiForgeryToken]
         public IActionResult ChonSanPham(
             int sanPhamId, bool duocChon)
         {
-            _cartService.ChonSanPham(
+            if (!ModelState.IsValid || sanPhamId <= 0)
+            {
+                return TraKetQua(
+                    false,
+                    "Dữ liệu sản phẩm không hợp lệ.");
+            }
+
+            _dichVuGioHang.ChonSanPham(
                 sanPhamId, duocChon);
 
-            return RedirectToAction("Index");
+            return TraKetQua(
+                true,
+                "Đã cập nhật lựa chọn.");
         }
 
 
-        // 6. Chọn hoặc bỏ chọn tất cả sản phẩm
+        // 9. Chọn hoặc bỏ chọn tất cả sản phẩm
         [HttpPost]
         [ValidateAntiForgeryToken]
         public IActionResult ChonTatCa(bool duocChon)
         {
-            _cartService.ChonTatCa(duocChon);
+            if (!ModelState.IsValid)
+            {
+                return TraKetQua(
+                    false,
+                    "Dữ liệu lựa chọn không hợp lệ.");
+            }
 
-            return RedirectToAction("Index");
+            _dichVuGioHang.ChonTatCa(duocChon);
+
+            return TraKetQua(
+                true,
+                "Đã cập nhật lựa chọn.");
         }
+
+        // ===== ÁP DỤNG VOUCHER =====
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult ChonVoucher(int voucherId)
+        {
+            if (!ModelState.IsValid || voucherId <= 0)
+            {
+                return TraKetQua(false, "Voucher không hợp lệ");
+            }
+
+            string lyDo =
+                _dichVuGioHang.ChonVoucher(voucherId);
+
+            if (lyDo != "")
+            {
+                return TraKetQua(false, lyDo);
+            }
+
+            return TraKetQua(true, "Áp dụng voucher thành công");
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult BoVoucher()
+        {
+            _dichVuGioHang.BoVoucher();
+
+            return TraKetQua(true, "Đã bỏ voucher");
+        }
+
+        
     }
 }

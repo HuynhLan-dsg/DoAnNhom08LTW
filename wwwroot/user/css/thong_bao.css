@@ -1,0 +1,253 @@
+﻿.khu-vuc-thong-bao {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.nut-chuong-thong-bao {
+    position: relative;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: #222;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+}
+
+    .nut-chuong-thong-bao:hover {
+        color: #db4444;
+    }
+
+.so-thong-bao {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #db4444;
+    color: #fff;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 4px;
+    border-radius: 20px;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bang-thong-bao {
+    position: absolute;
+    top: calc(100% + 15px);
+    right: -30px;
+    width: 410px;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, .15);
+    z-index: 999999;
+    overflow: hidden;
+    font-size: 14px;
+}
+
+.dau-bang-thong-bao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    border-bottom: 1px solid #eee;
+}
+
+    .dau-bang-thong-bao h3 {
+        margin: 0;
+        font-size: 18px;
+    }
+
+.nut-doc-tat-ca {
+    background: transparent;
+    border: none;
+    color: #db4444;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+    .nut-doc-tat-ca:hover {
+        text-decoration: underline;
+    }
+
+.danh-sach-thong-bao {
+    max-height: 460px;
+    overflow-y: auto;
+}
+
+.muc-thong-bao {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    text-align: left;
+    border: 0;
+    border-bottom: 1px solid #eee;
+    background: #fff;
+    color: #333;
+    cursor: pointer;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+    .muc-thong-bao:hover {
+        background: #f7f7f7;
+    }
+
+    .muc-thong-bao.chua-doc {
+        background: #fff2f2;
+    }
+
+.tieu-de-thong-bao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.cham-chua-doc {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #db4444;
+    flex-shrink: 0;
+}
+
+.noi-dung-thong-bao {
+    color: #555;
+    line-height: 1.5;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+.san-pham-thong-bao {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border: 1px solid #eee;
+    background: #fff;
+    border-radius: 6px;
+    margin: 10px 0;
+}
+
+    .san-pham-thong-bao img {
+        width: 60px;
+        height: 60px;
+        object-fit: contain;
+        flex-shrink: 0;
+    }
+
+.thong-tin-san-pham-thong-bao {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.ten-san-pham-thong-bao {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.so-luong-thong-bao {
+    font-size: 12px;
+    color: #777;
+    margin-bottom: 5px;
+}
+
+.tien-thong-bao {
+    color: #db4444;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.chan-muc-thong-bao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #888;
+}
+
+.chi-tiet-thong-bao {
+    color: #db4444;
+}
+
+.xem-tat-ca-thong-bao {
+    display: block;
+    text-align: center;
+    padding: 15px;
+    color: #db4444;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.thong-bao-trong {
+    text-align: center;
+    padding: 35px 15px;
+    color: #888;
+    font-size: 14px;
+}
+
+.trang-thong-bao {
+    max-width: 950px;
+    margin: 40px auto 70px;
+}
+
+.tieu-de-trang-thong-bao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+    .tieu-de-trang-thong-bao h1 {
+        font-size: 28px;
+        margin-bottom: 10px;
+    }
+
+    .tieu-de-trang-thong-bao p {
+        font-size: 14px;
+        color: #777;
+    }
+
+.danh-sach-tat-ca-thong-bao {
+    border: 1px solid #eee;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+    .danh-sach-tat-ca-thong-bao .muc-thong-bao {
+        padding: 22px;
+    }
+
+    .danh-sach-tat-ca-thong-bao .san-pham-thong-bao {
+        max-width: 500px;
+    }
+
+.khu-vuc-thong-bao [hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    .bang-thong-bao {
+        position: fixed;
+        top: 100px;
+        right: 10px;
+        left: 10px;
+        width: auto;
+    }
+
+    .tieu-de-trang-thong-bao {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

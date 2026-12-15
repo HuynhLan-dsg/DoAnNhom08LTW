@@ -1,0 +1,86 @@
+﻿@if (User.Identity?.IsAuthenticated == true)
+{
+    <link rel="stylesheet"
+          href="~/user/css/thong_bao.css"
+          asp-append-version="true" />
+
+    <div id="khu-vuc-thong-bao"
+         class="khu-vuc-thong-bao"
+         data-danh-sach="@Url.Action("LayDanhSach", "ThongBao", new { area = "" })"
+         data-da-doc="@Url.Action("DanhDauDaDoc", "ThongBao", new { area = "" })"
+         data-doc-tat-ca="@Url.Action("DocTatCa", "ThongBao", new { area = "" })"
+         data-chi-tiet="@Url.Action("ChiTiet", "Order", new { area = "" })">
+
+        @Html.AntiForgeryToken()
+
+        <button type="button"
+                id="nut-chuong-thong-bao"
+                class="nut-chuong-thong-bao"
+                aria-label="Thông báo"
+                aria-expanded="false">
+
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 width="27"
+                 height="27"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+
+                <path d="M10 21h4" />
+
+            </svg>
+
+            <span id="so-thong-bao"
+                  class="so-thong-bao"
+                  hidden>
+                0
+            </span>
+
+        </button>
+
+        <div id="bang-thong-bao"
+             class="bang-thong-bao"
+             hidden>
+
+            <div class="dau-bang-thong-bao">
+
+                <h3>Thông báo</h3>
+
+                <button type="button"
+                        class="nut-doc-tat-ca">
+                    Đọc tất cả
+                </button>
+
+            </div>
+
+            <div id="danh-sach-thong-bao"
+                 class="danh-sach-thong-bao">
+
+                <p class="thong-bao-trong">
+                    Đang tải thông báo...
+                </p>
+
+            </div>
+
+            <a asp-area=""
+               asp-controller="ThongBao"
+               asp-action="Index"
+               class="xem-tat-ca-thong-bao">
+
+                Xem tất cả thông báo
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <script src="~/user/js/thong_bao.js"
+            asp-append-version="true"
+            defer></script>
+}

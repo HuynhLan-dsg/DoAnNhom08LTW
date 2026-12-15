@@ -1,0 +1,289 @@
+﻿@model DoAnNhom08LTW.Models.DonHang
+@using DoAnNhom08LTW.Models.ViewModels.Admin
+
+@{
+    ViewData["Title"] = "Chi tiết đơn hàng";
+
+    decimal tamTinh = Model.ChiTietDonHangs?
+        .Sum(ct => ct.ThanhTien) ?? 0;
+
+    var cacBuoc = new[]
+    {
+        "ChoXacNhan",
+        "DaXacNhan",
+        "DangGiao",
+        "DaGiao"
+    };
+
+    int buocHienTai = Array.IndexOf(
+        cacBuoc, Model.TrangThai);
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/user/css/don_hang.css"
+          asp-append-version="true" />
+}
+
+<section class="container khu-vuc-don-hang">
+
+    <a asp-controller="Order"
+       asp-action="Index"
+       class="quay-lai-don-hang">
+        ← Quay lại đơn hàng của tôi
+    </a>
+
+    <div class="tieu-de-don-hang">
+        <h1>Chi tiết đơn hàng @Model.MaDonHang</h1>
+
+        <p>
+            Ngày đặt:
+            @Model.NgayDat.ToString("dd/MM/yyyy HH:mm")
+        </p>
+    </div>
+
+    <div class="the-don-hang">
+
+        <div class="dau-don-hang">
+
+            <h3>Trạng thái đơn hàng</h3>
+
+            <span class="trang-thai-don @Model.TrangThai">
+                @OrderStatusHelper.GetDisplayName(Model.TrangThai)
+            </span>
+
+        </div>
+
+        @if (Model.TrangThai == "DaHuy")
+        {
+            <div class="thong-tin-huy-don">
+
+                <h3>Đơn hàng đã bị hủy</h3>
+
+                <p>
+                    Lý do:
+                    @(Model.LyDoHuy ?? "Không có thông tin")
+                </p>
+
+                <p>
+                    Người hủy:
+
+                    @if (Model.NguoiHuy == "Admin")
+                    {
+                        <span>Cửa hàng</span>
+                    }
+                    else if (Model.NguoiHuy == "KhachHang")
+                    {
+                        <span>Khách hàng</span>
+                    }
+                    else
+                    {
+                        <span>Không có thông tin</span>
+                    }
+                </p>
+
+                @if (Model.NgayHuy.HasValue)
+                {
+                    <p>
+                        Thời gian hủy:
+                        @Model.NgayHuy.Value.ToString("dd/MM/yyyy HH:mm")
+                    </p>
+                }
+
+            </div>
+        }
+        else
+        {
+            <div class="tien-trinh-don-hang">
+
+                @for (int i = 0; i < cacBuoc.Length; i++)
+                {
+                    <div class="buoc-don-hang @(i <= buocHienTai ? "da-hoan-thanh" : "")">
+
+                        <div class="vong-tron-tien-trinh">
+                            @(i <= buocHienTai ? "✓" : (i + 1).ToString())
+                        </div>
+
+                        <p>
+                            @OrderStatusHelper.GetDisplayName(cacBuoc[i])
+                        </p>
+
+                    </div>
+                }
+
+            </div>
+        }
+
+    </div>
+
+    <div class="luoi-chi-tiet-don">
+
+        <div class="the-don-hang khoi-thong-tin">
+
+            <h3>Thông tin người nhận</h3>
+
+            <p>
+                <strong>Họ tên:</strong>
+                @Model.TenNguoiNhan
+            </p>
+
+            <p>
+                <strong>Số điện thoại:</strong>
+                @Model.SoDienThoai
+            </p>
+
+            <p>
+                <strong>Địa chỉ:</strong>
+                @Model.DiaChiGiao
+            </p>
+
+            <p>
+                <strong>Ghi chú:</strong>
+                @(Model.GhiChu ?? "Không có")
+            </p>
+
+        </div>
+
+        <div class="the-don-hang khoi-thong-tin">
+
+            <h3>Thông tin thanh toán</h3>
+
+            <p>
+                <strong>Phương thức:</strong>
+
+                @if (Model.PhuongThucThanhToan == "COD")
+                {
+                    <span>Thanh toán khi nhận hàng (COD)</span>
+                }
+                else
+                {
+                    <span>Chuyển khoản</span>
+                }
+            </p>
+
+            <p>
+                <strong>Trạng thái:</strong>
+
+                @if (Model.TrangThaiThanhToan == "DaThanhToan")
+                {
+                    <span>Đã thanh toán</span>
+                }
+                else if (Model.TrangThaiThanhToan == "DaHoanTien")
+                {
+                    <span>Đã hoàn tiền</span>
+                }
+                else
+                {
+                    <span>Chưa thanh toán</span>
+                }
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="the-don-hang">
+
+        <div class="dau-don-hang">
+            <h3>Sản phẩm trong đơn hàng</h3>
+        </div>
+
+        @if (Model.ChiTietDonHangs != null)
+        {
+            @foreach (var chiTiet in Model.ChiTietDonHangs)
+            {
+                <div class="san-pham-don-hang">
+
+                    <img src="@chiTiet.SanPham?.HinhAnh"
+                         alt="@chiTiet.SanPham?.TenSanPham" />
+
+                    <div class="thong-tin-san-pham-don">
+
+                        <h3>@chiTiet.SanPham?.TenSanPham</h3>
+
+                        <p>Số lượng: @chiTiet.SoLuong</p>
+
+                        <p>
+                            Đơn giá:
+                            @chiTiet.DonGia.ToString("N0") đ
+                        </p>
+
+                    </div>
+
+                    <strong class="gia-don-hang">
+                        @chiTiet.ThanhTien.ToString("N0") đ
+                    </strong>
+
+                </div>
+            }
+        }
+
+        <div class="bang-tong-tien-don">
+
+            <div>
+                <span>Tạm tính</span>
+                <span>@tamTinh.ToString("N0") đ</span>
+            </div>
+
+            <div>
+                <span>
+                    Voucher
+
+                    @if (Model.Voucher != null)
+                    {
+                        <small>(@Model.Voucher.MaVoucher)</small>
+                    }
+                </span>
+
+                <span>
+                    -@Model.TienGiamVoucher.ToString("N0") đ
+                </span>
+            </div>
+
+            <div>
+                <span>Phí vận chuyển</span>
+                <span>@Model.PhiVanChuyen.ToString("N0") đ</span>
+            </div>
+
+            <div class="tong-thanh-toan-don">
+
+                <strong>Tổng thanh toán</strong>
+
+                <strong>
+                    @Model.TongTien.ToString("N0") đ
+                </strong>
+
+            </div>
+
+        </div>
+
+        <div class="cuoi-don-hang">
+
+            @if (Model.TrangThai == "ChoXacNhan")
+            {
+                <button type="button"
+                        class="nut-huy-don"
+                        data-id="@Model.Id"
+                        data-ma-don="@Model.MaDonHang">
+                    Hủy đơn hàng
+                </button>
+            }
+
+            <a asp-controller="Product"
+               asp-action="Index"
+               class="nut-chi-tiet-don">
+                Tiếp tục mua sắm
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<partial name="_HopThoaiHuyDon" />
+
+@section Scripts {
+    <script src="~/user/js/don_hang.js"
+            asp-append-version="true"></script>
+}

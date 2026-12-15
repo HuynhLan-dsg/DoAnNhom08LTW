@@ -1,7 +1,7 @@
 ﻿@model DoAnNhom08LTW.Models.ViewModels.ProductItemViewModel
 
 @{
-    var sp = Model.SanPham;
+    var sanPham = Model.SanPham;
 }
 
 <div class="card">
@@ -16,12 +16,12 @@
 
         <a asp-controller="Product"
            asp-action="Detail"
-           asp-route-id="@sp.Id">
+           asp-route-id="@sanPham.Id">
 
-            @if (!string.IsNullOrEmpty(sp.HinhAnh))
+            @if (!string.IsNullOrEmpty(sanPham.HinhAnh))
             {
-                <img src="@Url.Content(sp.HinhAnh)"
-                     alt="@sp.TenSanPham"
+                <img src="@Url.Content(sanPham.HinhAnh)"
+                     alt="@sanPham.TenSanPham"
                      class="card_img"
                      loading="lazy" />
             }
@@ -42,13 +42,15 @@
         <h3 class="card_title">
             <a asp-controller="Product"
                asp-action="Detail"
-               asp-route-id="@sp.Id">
-                @sp.TenSanPham
+               asp-route-id="@sanPham.Id">
+
+                @sanPham.TenSanPham
+
             </a>
         </h3>
 
         <p class="product_brand">
-            @sp.ThuongHieu
+            @sanPham.ThuongHieu
         </p>
 
         <p class="card_price">
@@ -60,7 +62,7 @@
             @if (Model.CoKhuyenMai)
             {
                 <del class="product_old_price">
-                    @sp.GiaBan.ToString("N0") đ
+                    @sanPham.GiaBan.ToString("N0") đ
                 </del>
             }
 
@@ -80,19 +82,21 @@
             </p>
         }
 
-        @* Các nút chức năng *@
+        @* ===== PHẦN THƯ: THÊM GIỎ HÀNG AJAX ===== *@
+
         <div class="product_card_actions">
 
             @if (Model.ConHang)
             {
                 <form asp-controller="Cart"
                       asp-action="ThemSanPham"
-                      method="post">
+                      method="post"
+                      data-gio-hang="true">
 
                     @* Mã sản phẩm *@
                     <input type="hidden"
                            name="sanPhamId"
-                           value="@sp.Id" />
+                           value="@sanPham.Id" />
 
                     @* Số lượng mặc định *@
                     <input type="hidden"
@@ -103,8 +107,8 @@
                     <input type="hidden"
                            name="returnUrl"
                            value="@(Context.Request.PathBase.ToString()
-                                                     + Context.Request.Path.ToString()
-                                                     + Context.Request.QueryString.ToString())" />
+                                                             + Context.Request.Path.ToString()
+                                                             + Context.Request.QueryString.ToString())" />
 
                 <div class="product_card_buy_buttons">
 
@@ -135,7 +139,7 @@
 
             <a asp-controller="Product"
                asp-action="Detail"
-               asp-route-id="@sp.Id"
+               asp-route-id="@sanPham.Id"
                class="product_button">
 
                 Xem chi tiết
@@ -143,6 +147,8 @@
             </a>
 
         </div>
+
+        @* ==================================== *@
 
     </div>
 

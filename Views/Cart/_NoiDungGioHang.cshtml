@@ -1,0 +1,458 @@
+﻿@model DoAnNhom08LTW.Models.ViewModels.CartViewModel
+
+@* ===== PHẦN THƯ: NỘI DUNG GIỎ HÀNG ===== *@
+
+@* 1. Kiểm tra giỏ hàng có trống không *@
+@if (Model.GioHangTrong)
+{
+    <div class="cart_empty">
+
+        <img src="~/user/image/cart.png"
+             alt="Giỏ hàng trống" />
+
+        <h2>Giỏ hàng đang trống</h2>
+
+        <p>Chưa có sản phẩm nào trong giỏ hàng.</p>
+
+        <a asp-controller="Product"
+           asp-action="Index"
+           class="product_button">
+            Tiếp tục mua sắm
+        </a>
+
+    </div>
+}
+else
+{
+    <div class="cart_table_wrapper">
+
+        <table class="cart_table">
+
+            <thead>
+                <tr>
+                    <th>
+
+                        @* 2. Chọn hoặc bỏ chọn tất cả *@
+                        <form asp-controller="Cart"
+                              asp-action="ChonTatCa"
+                              method="post"
+                              data-gio-hang="true">
+
+                            <input type="checkbox"
+                                   name="duocChon"
+                                   value="true"
+                                   checked="@Model.ChonTatCa"
+                                   onchange="this.form.requestSubmit()"
+                                   aria-label="Chọn tất cả" />
+
+                            <input type="hidden"
+                                   name="duocChon"
+                                   value="false" />
+
+                        </form>
+
+                    </th>
+
+                    <th>Sản phẩm</th>
+                    <th>Đơn giá</th>
+                    <th>Số lượng</th>
+                    <th>Thành tiền</th>
+                    <th>Thao tác</th>
+
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @* 3. Hiển thị danh sách sản phẩm *@
+                @foreach (var sanPham in Model.SanPhams)
+                {
+                    <tr>
+
+                        @* Chọn từng sản phẩm *@
+                        <td>
+                            <form asp-controller="Cart"
+                                  asp-action="ChonSanPham"
+                                  method="post"
+                                  data-gio-hang="true">
+
+                                <input type="hidden"
+                                       name="sanPhamId"
+                                       value="@sanPham.SanPhamId" />
+
+                                <input type="checkbox"
+                                       name="duocChon"
+                                       value="true"
+                                       checked="@sanPham.DuocChon"
+                                       onchange="this.form.requestSubmit()"
+                                       aria-label="Chọn sản phẩm" />
+
+                                <input type="hidden"
+                                       name="duocChon"
+                                       value="false" />
+
+                            </form>
+                        </td>
+
+
+                        @* 4. Hình ảnh và tên sản phẩm *@
+                        <td>
+                            <div class="cart_product">
+
+                                @if (!string.IsNullOrEmpty(sanPham.HinhAnh))
+                                {
+                                    <img src="@Url.Content(sanPham.HinhAnh)"
+                                         alt="@sanPham.TenSanPham" />
+                                }
+
+                                <div>
+
+                                    @if (sanPham.SoLuongTon > 0)
+                                    {
+                                        <a asp-controller="Product"
+                                           asp-action="Detail"
+                                           asp-route-id="@sanPham.SanPhamId">
+
+                                            @sanPham.TenSanPham
+
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <span>
+                                            @sanPham.TenSanPham
+                                        </span>
+                                    }
+
+                                    <p class="cart_stock">
+                                        Còn @sanPham.SoLuongTon sản phẩm
+                                    </p>
+
+                                    @if (!sanPham.HopLe)
+                                    {
+                                        <p class="cart_invalid">
+                                            Số lượng không hợp lệ
+                                            hoặc sản phẩm hết hàng.
+                                        </p>
+                                    }
+
+                                </div>
+
+                            </div>
+                        </td>
+
+
+                        @* 5. Hiển thị đơn giá *@
+                        <td>
+
+                            <span class="cart_price">
+                                @sanPham.DonGia.ToString("N0") đ
+                            </span>
+
+                            @if (sanPham.CoKhuyenMai)
+                            {
+                                <del class="cart_old_price">
+                                    @sanPham.GiaBan.ToString("N0") đ
+                                </del>
+                            }
+
+                        </td>
+
+
+                        @* 6. Tăng giảm số lượng sản phẩm *@
+                        <td>
+
+                            @if (sanPham.SoLuongTon > 0)
+                            {
+                                <form asp-controller="Cart"
+                                      asp-action="CapNhatSoLuong"
+                                      method="post"
+                                      data-gio-hang="true"
+                                      class="cart_quantity">
+
+                                    <input type="hidden"
+                                           name="sanPhamId"
+                                           value="@sanPham.SanPhamId" />
+
+                                    @* Nút giảm số lượng *@
+                                    <button type="submit"
+                                            name="soLuong"
+                                            value="@(sanPham.SoLuong - 1)"
+                                            disabled="@(sanPham.SoLuong <= 1 || sanPham.SoLuong - 1 > sanPham.SoLuongTon)">
+                                        -
+                                    </button>
+
+                                    @* Số lượng hiện tại *@
+                                    <span>
+                                        @sanPham.SoLuong
+                                    </span>
+
+                                    @* Nút tăng số lượng *@
+                                    <button type="submit"
+                                            name="soLuong"
+                                            value="@(sanPham.SoLuong + 1)"
+                                            disabled="@(sanPham.SoLuong >= sanPham.SoLuongTon)">
+                                        +
+                                    </button>
+
+                                </form>
+
+
+                                @* Xử lý khi tồn kho bị giảm *@
+                                @if (sanPham.SoLuong > sanPham.SoLuongTon)
+                                {
+                                    <form asp-controller="Cart"
+                                          asp-action="CapNhatSoLuong"
+                                          method="post"
+                                          data-gio-hang="true">
+
+                                        <input type="hidden"
+                                               name="sanPhamId"
+                                               value="@sanPham.SanPhamId" />
+
+                                        <button type="submit"
+                                                name="soLuong"
+                                                value="@sanPham.SoLuongTon"
+                                                class="cart_fix_button">
+
+                                            Giảm về @sanPham.SoLuongTon
+
+                                        </button>
+
+                                    </form>
+                                }
+                            }
+                            else
+                            {
+                                <span>
+                                    @sanPham.SoLuong
+                                </span>
+                            }
+
+                        </td>
+
+
+                        @* 7. Thành tiền của từng sản phẩm *@
+                        <td>
+
+                            <strong class="cart_price">
+                                @sanPham.ThanhTien.ToString("N0") đ
+                            </strong>
+
+                        </td>
+
+
+                        @* 8. Xóa sản phẩm khỏi giỏ hàng *@
+                        <td>
+
+                            <form asp-controller="Cart"
+                                  asp-action="XoaSanPham"
+                                  method="post"
+                                  data-gio-hang="true"
+                                  onsubmit="return confirm('Xóa sản phẩm này khỏi giỏ hàng?');">
+
+                                <input type="hidden"
+                                       name="sanPhamId"
+                                       value="@sanPham.SanPhamId" />
+
+                                <button type="submit"
+                                        class="cart_remove">
+                                    Xóa
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    @* 9. Khu vực tổng kết giỏ hàng *@
+    <div class="cart_bottom">
+
+        <div>
+
+            <a asp-controller="Product"
+               asp-action="Index"
+               class="cart_continue">
+                Tiếp tục mua sắm
+            </a>
+
+        </div>
+
+
+        <div class="cart_summary">
+
+            <h2>Tổng đơn hàng</h2>
+
+            @* ===== PHẦN THƯ: GIAO DIỆN VOUCHER ===== *@
+
+            <div class="cart_summary_row">
+                <span>Tạm tính</span>
+                <strong>@Model.TongTien.ToString("N0") đ</strong>
+            </div>
+
+            <details class="cart_voucher">
+
+                <summary>
+                    <span>Voucher</span>
+
+                    @if (Model.VoucherId.HasValue)
+                    {
+                        <strong>@Model.MaVoucher</strong>
+                    }
+                    else
+                    {
+                        <span>Chọn voucher ›</span>
+                    }
+                </summary>
+
+                <div class="voucher_list">
+
+                    @foreach (var voucher in Model.DanhSachVoucher)
+                    {
+                        <div class="voucher_item
+                            @(!voucher.CoTheSuDung ? "voucher_disabled" : "")
+                            @(Model.VoucherId == voucher.Id ? "voucher_selected" : "")">
+
+                            <div class="voucher_info">
+
+                                <strong>@voucher.MaVoucher</strong>
+
+                                <p>@voucher.TenVoucher</p>
+
+                                <p>
+                                    Đơn tối thiểu:
+                                    @voucher.DonHangToiThieu.ToString("N0") đ
+                                </p>
+
+                                @if (voucher.GiamToiDa.HasValue)
+                                {
+                                    <p>
+                                        Giảm tối đa:
+                                        @voucher.GiamToiDa.Value.ToString("N0") đ
+                                    </p>
+                                }
+
+                                <p>
+                                    HSD: @voucher.NgayKetThuc.ToString("dd/MM/yyyy")
+                                </p>
+
+                                @if (!voucher.CoTheSuDung)
+                                {
+                                    <p class="voucher_reason">
+                                        @voucher.LyDo
+                                    </p>
+                                }
+
+                            </div>
+
+                            <form asp-controller="Cart"
+                                  asp-action="ChonVoucher"
+                                  method="post"
+                                  data-gio-hang="true">
+
+                                <input type="hidden"
+                                       name="voucherId"
+                                       value="@voucher.Id" />
+
+                                @if (Model.VoucherId == voucher.Id)
+                                {
+                                    <button type="button" disabled>
+                                        Đã chọn
+                                    </button>
+                                }
+                                else
+                                {
+                                    <button type="submit"
+                                            disabled="@(!voucher.CoTheSuDung || !Model.CoTheThanhToan)">
+                                        Chọn
+                                    </button>
+                                }
+
+                            </form>
+
+                        </div>
+                    }
+
+                </div>
+
+            </details>
+
+            @if (Model.VoucherId.HasValue)
+            {
+                <form asp-controller="Cart"
+                      asp-action="BoVoucher"
+                      method="post"
+                      data-gio-hang="true">
+
+                    <button type="submit" class="voucher_remove">
+                        Bỏ voucher @Model.MaVoucher
+                    </button>
+
+                </form>
+            }
+
+            <div class="cart_summary_row">
+                <span>Giảm giá voucher</span>
+
+                <strong class="voucher_discount">
+                    -@Model.TienGiamVoucher.ToString("N0") đ
+                </strong>
+            </div>
+
+            <div class="cart_summary_row cart_total">
+                <span>Tổng thanh toán</span>
+                <strong>
+                    @Model.TongThanhToan.ToString("N0") đ
+                </strong>
+            </div>
+
+            @* ==================================== *@
+
+            @if (!Model.CoTheThanhToan)
+            {
+                <p class="cart_invalid">
+                    Vui lòng chọn sản phẩm hợp lệ để thanh toán.
+                </p>
+            }
+
+            @if (Model.CoTheThanhToan)
+            {
+                <form asp-controller="DatHang"
+                      asp-action="Index"
+                      method="get">
+
+                    <button type="submit"
+                            class="cart_checkout">
+
+                        TIẾN HÀNH THANH TOÁN
+
+                    </button>
+
+                </form>
+            }
+            else
+            {
+                <button type="button"
+                        class="cart_checkout"
+                        disabled>
+
+                    TIẾN HÀNH THANH TOÁN
+
+                </button>
+            }
+
+        </div>
+
+    </div>
+}
+
+@* ==================================== *@

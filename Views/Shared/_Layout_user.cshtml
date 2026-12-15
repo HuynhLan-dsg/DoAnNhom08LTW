@@ -1,16 +1,18 @@
 ﻿<!DOCTYPE html>
 <html lang="vi">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    @* Tiêu đề hiển thị trên tab trình duyệt *@
+<head>
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    @* Tiêu đề trang *@
     <title>@(ViewData["Title"] ?? "Trang chủ") - TLTStore</title>
 
-    @* Thư viện tạo hiệu ứng khi cuộn trang *@
-    <script src="https://unpkg.com/scrollreveal"></script>
-
-    @* CSS thư viện chuyển ảnh Swiper *@
+   
+    @* CSS thư viện Swiper *@
     <link rel="stylesheet"
           href="~/lib/swiper/swiper-bundle.min.css" />
 
@@ -19,24 +21,25 @@
           href="~/user/css/styles.css"
           asp-append-version="true" />
 
-    @* CSS giao diện sản phẩm *@
+    @* CSS sản phẩm *@
     <link rel="stylesheet"
           href="~/user/css/product.css"
           asp-append-version="true" />
 
-    @* CSS giao diện trang chủ *@
+    @* CSS trang chủ *@
     <link rel="stylesheet"
           href="~/user/css/home.css"
           asp-append-version="true" />
 
-    @* CSS giao diện giỏ hàng *@
+    @* CSS giỏ hàng *@
     <link rel="stylesheet"
           href="~/user/css/cart.css"
           asp-append-version="true" />
 
     @* CSS bổ sung cho Footer *@
     <style>
-        /* Định dạng tên thương hiệu ở chân trang */
+
+        /* Tên thương hiệu */
         .footer_logo {
             font-size: 3.6rem;
             font-weight: 800;
@@ -47,21 +50,18 @@
                 color: #DB4444;
             }
 
-     
-
-        /* Định dạng nội dung mô tả cửa hàng */
+        /* Nội dung mô tả cửa hàng */
         .footer_p {
             line-height: 1.8;
         }
 
-        /* Định dạng liên kết trong Footer */
+        /* Liên kết trong Footer */
         .footer_list_item a {
             color: white;
             text-decoration: none;
             transition: 0.2s;
         }
 
-            /* Đổi màu khi rê chuột vào liên kết */
             .footer_list_item a:hover {
                 color: #DB4444;
             }
@@ -69,24 +69,38 @@
         .footer_list_item {
             line-height: 1.8;
         }
+
     </style>
 
-    @* Cho phép từng trang khai báo CSS riêng nếu cần *@
     @await RenderSectionAsync("Styles", required: false)
 
 </head>
 
+
 <body>
 
-    @* Hiển thị Header dùng chung *@
+    @* Header dùng chung *@
     <partial name="_Header" />
 
 
-    @* Hiển thị nội dung của từng trang *@
+    @* Nội dung của từng trang *@
     @RenderBody()
 
 
+    @* ===== PHẦN THƯ: THÔNG BÁO GIỎ HÀNG ===== *@
+
+    <div id="thong-bao-gio-hang"
+         class="cart_toast"
+         role="status"
+         aria-live="polite"
+         hidden>
+    </div>
+
+    @* ==================================== *@
+
+
     @* ==================== FOOTER ==================== *@
+
     <footer class="footer">
 
         <div class="container footer_container">
@@ -98,14 +112,17 @@
                    asp-controller="Home"
                    asp-action="Index"
                    class="footer_logo">
+
                     TLT<span>Store</span>
+
                 </a>
 
-               
                 <div class="footer_p">
+
                     Cửa hàng phụ kiện điện thoại với đa dạng sản phẩm,
                     giúp khách hàng dễ dàng tìm kiếm và lựa chọn
                     phụ kiện phù hợp với nhu cầu sử dụng.
+
                 </div>
 
             </div>
@@ -150,42 +167,57 @@
 
                 <ul class="footer_list">
 
-                    @* Hiển thị chức năng theo trạng thái đăng nhập *@
                     @if (User.Identity?.IsAuthenticated == true)
                     {
                         <li class="li footer_list_item">
+
                             <a asp-area=""
                                asp-controller="Account"
                                asp-action="Profile">
+
                                 Hồ sơ cá nhân
+
                             </a>
+
                         </li>
 
                         <li class="li footer_list_item">
+
                             <a asp-area=""
                                asp-controller="Order"
                                asp-action="Index">
+
                                 Đơn hàng của tôi
+
                             </a>
+
                         </li>
                     }
                     else
                     {
                         <li class="li footer_list_item">
+
                             <a asp-area=""
                                asp-controller="Account"
                                asp-action="Login">
+
                                 Đăng nhập
+
                             </a>
+
                         </li>
                     }
 
                     <li class="li footer_list_item">
+
                         <a asp-area=""
                            asp-controller="Cart"
                            asp-action="Index">
+
                             Giỏ hàng
+
                         </a>
+
                     </li>
 
                 </ul>
@@ -203,19 +235,27 @@
                 <ul class="footer_list">
 
                     <li class="li footer_list_item">
+
                         <a asp-area=""
                            asp-controller="Home"
                            asp-action="Index">
+
                             Trang chủ
+
                         </a>
+
                     </li>
 
                     <li class="li footer_list_item">
+
                         <a asp-area=""
                            asp-controller="Product"
                            asp-action="Index">
+
                             Sản phẩm
+
                         </a>
+
                     </li>
 
                 </ul>
@@ -225,14 +265,16 @@
         </div>
 
 
-        @* Thông tin bản quyền ở cuối trang *@
+        @* Thông tin bản quyền *@
         <div class="footer_bottom">
 
             <div class="container footer_bottom_container">
 
                 <p class="footer_copy">
+
                     &copy; @DateTime.Now.Year TLTStore.
                     Đồ án môn học lập trình web - Nhóm 8.
+
                 </p>
 
             </div>
@@ -244,19 +286,30 @@
 
     @* ==================== JAVASCRIPT ==================== *@
 
-    @* Thư viện hỗ trợ chuyển ảnh *@
+    @* Thông báo Toast dùng chung *@
+    <script src="~/user/js/toast.js"
+            asp-append-version="true"></script>
+
+    @* Thư viện chuyển ảnh *@
     <script src="~/lib/swiper/swiper-bundle.min.js"></script>
 
-    @* JavaScript của giao diện mẫu *@
+    @* JavaScript giao diện mẫu *@
     <script src="~/user/js/app.js"
             asp-append-version="true"></script>
 
-    @* JavaScript của trang chủ *@
+    @* JavaScript trang chủ *@
     <script src="~/user/js/home.js"
             asp-append-version="true"></script>
 
-    @* Cho phép từng trang khai báo JavaScript riêng nếu cần *@
+    @* ===== PHẦN THƯ: JAVASCRIPT GIỎ HÀNG ===== *@
+
+    <script src="~/user/js/cart.js"
+            asp-append-version="true"></script>
+
+    @* ==================================== *@
+
     @await RenderSectionAsync("Scripts", required: false)
 
 </body>
+
 </html>

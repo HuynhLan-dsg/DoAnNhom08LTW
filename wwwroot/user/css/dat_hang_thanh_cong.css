@@ -1,0 +1,173 @@
+﻿/* Khung trang đặt hàng thành công */
+
+.dat_hang_thanh_cong {
+    max-width: 780px;
+    margin: 30px auto;
+}
+
+/* Tiêu đề thành công */
+
+.dat_hang_thanh_cong_header {
+    text-align: center;
+    padding: 30px 20px;
+    margin-bottom: 25px;
+    border: 1px solid #d8eadf;
+    border-radius: 10px;
+    background: #f5fbf7;
+}
+
+.dat_hang_bieu_tuong {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #198754;
+    color: white;
+    font-size: 4rem;
+    font-weight: bold;
+}
+
+.dat_hang_thanh_cong_header h1 {
+    font-size: 2.8rem;
+    color: #198754;
+    margin-bottom: 15px;
+}
+
+.dat_hang_thanh_cong_header p {
+    line-height: 1.7;
+    color: #555;
+}
+
+/* Các khung thông tin */
+
+.dat_hang_thanh_cong_khung {
+    padding: 25px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: white;
+}
+
+    .dat_hang_thanh_cong_khung h2 {
+        font-size: 2rem;
+        padding-bottom: 15px;
+        margin-bottom: 20px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .dat_hang_thanh_cong_khung .dat_hang_dong {
+        line-height: 1.6;
+    }
+
+.dat_hang_ma_don {
+    color: #DB4444;
+}
+
+/* Trạng thái đơn hàng */
+
+.dat_hang_cho_xac_nhan {
+    padding: 6px 12px;
+    background: #fff3cd;
+    color: #856404;
+    border-radius: 5px;
+    font-size: 1.4rem;
+}
+
+.dat_hang_da_thanh_toan {
+    color: #198754;
+}
+
+.dat_hang_chua_thanh_toan {
+    color: #c77700;
+}
+
+/* Thông tin địa chỉ */
+
+.dat_hang_thanh_cong_dia_chi {
+    padding: 15px;
+    margin-top: 12px;
+    background: #f7f7f7;
+    border-radius: 5px;
+    overflow-wrap: anywhere;
+}
+
+    .dat_hang_thanh_cong_dia_chi p {
+        line-height: 1.7;
+        margin-top: 8px;
+    }
+
+/* Thông báo thanh toán COD */
+
+.dat_hang_luu_y_cod {
+    padding: 15px;
+    background: #fff8ed;
+    color: #79551b;
+    border: 1px solid #f3dfba;
+    border-radius: 6px;
+    line-height: 1.7;
+}
+
+/* Các nút điều hướng */
+
+.dat_hang_thanh_cong_nut {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.dat_hang_tiep_tuc,
+.dat_hang_ve_trang_chu {
+    display: block;
+    flex: 1;
+    padding: 15px 20px;
+    border-radius: 5px;
+    text-align: center;
+    font-weight: 500;
+    transition: background-color 0.15s ease;
+}
+
+.dat_hang_tiep_tuc {
+    background: #DB4444;
+    color: white;
+    border: 1px solid #DB4444;
+}
+
+    .dat_hang_tiep_tuc:hover {
+        background: #c73535;
+        color: white;
+    }
+
+.dat_hang_ve_trang_chu {
+    background: white;
+    color: #333;
+    border: 1px solid #ccc;
+}
+
+    .dat_hang_ve_trang_chu:hover {
+        background: #f5f5f5;
+    }
+
+/* Giao diện điện thoại */
+
+@media (max-width: 768px) {
+
+    .dat_hang_thanh_cong_khung {
+        padding: 18px;
+    }
+
+    .dat_hang_thanh_cong_header h1 {
+        font-size: 2.3rem;
+    }
+
+    .dat_hang_thanh_cong_nut {
+        flex-direction: column;
+    }
+
+    .dat_hang_thanh_cong_khung .dat_hang_dong {
+        gap: 10px;
+    }
+}

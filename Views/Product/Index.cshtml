@@ -38,7 +38,8 @@
 
                 <form asp-controller="Product"
                       asp-action="Index"
-                      method="get">
+                      method="get"
+                      id="bo-loc-san-pham">
 
                     <h3>Bộ lọc sản phẩm</h3>
 
@@ -188,7 +189,8 @@
 
                     <a asp-controller="Product"
                        asp-action="Index"
-                       class="product_reset">
+                       class="product_reset"
+                       id="xoa-bo-loc">
                         Xóa bộ lọc
                     </a>
 
@@ -196,66 +198,42 @@
 
             </aside>
 
-            <!-- Danh sách sản phẩm bên phải -->
+            @* ===== DANH SÁCH SẢN PHẨM AJAX ===== *@
+
             <div class="product_results">
 
-                <div class="product_result_header">
+                <!-- Thông báo khi đang tải dữ liệu -->
+                <p id="thong-bao-san-pham"
+                   role="status"
+                   aria-live="polite"
+                   style="margin-bottom: 15px;"
+                   hidden>
+                </p>
 
-                    <p>
-                        Tìm thấy
-                        <strong>@Model.TongSanPham</strong>
-                        sản phẩm
-                    </p>
+                <!-- Nội dung được cập nhật bằng AJAX -->
+                <div id="danh-sach-san-pham">
 
-                    @if (!string.IsNullOrWhiteSpace(Model.TuKhoa))
-                    {
-                        <p>
-                            Từ khóa:
-                            <strong>@Model.TuKhoa</strong>
-                        </p>
-                    }
+                    <partial name="_DanhSachSanPham"
+                             model="Model" />
 
                 </div>
 
-                @if (Model.SanPhams.Count == 0)
-                {
-                    <div class="product_empty">
-
-                        <h3>Không tìm thấy sản phẩm</h3>
-
-                        <p>
-                            Vui lòng thử từ khóa hoặc
-                            điều kiện lọc khác.
-                        </p>
-
-                        <a asp-controller="Product"
-                           asp-action="Index"
-                           class="product_button">
-                            Xem tất cả sản phẩm
-                        </a>
-
-                    </div>
-                }
-                else
-                {
-                    <div class="products product_grid">
-
-                        @foreach (var item in Model.SanPhams)
-                        {
-                            <partial name="_ProductCard"
-                                     model="item" />
-                        }
-
-                    </div>
-
-                    <partial name="_Pagination"
-                             model="Model" />
-                }
-
             </div>
+
+            @* ==================================== *@
 
         </div>
 
     </div>
 
 </section>
+
+@section Scripts {
+
+    @* ===== JAVASCRIPT SẢN PHẨM ===== *@
+
+    <script src="~/user/js/product.js"
+            asp-append-version="true"></script>
+
+    @* ==================================== *@
+}

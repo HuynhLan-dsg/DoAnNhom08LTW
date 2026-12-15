@@ -1,0 +1,479 @@
+﻿@model DoAnNhom08LTW.Models.ViewModels.DatHangViewModel
+
+@{
+    ViewData["Title"] = "Đặt hàng";
+    Layout = "~/Views/Shared/_Layout_user.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/user/css/dat_hang.css"
+          asp-append-version="true" />
+}
+
+<section class="section dat_hang_section">
+
+    <div class="container">
+
+        <div class="cart_breadcrumb">
+            <a asp-controller="Home" asp-action="Index">
+                Trang chủ
+            </a>
+            /
+            <a asp-controller="Cart" asp-action="Index">
+                Giỏ hàng
+            </a>
+            / Đặt hàng
+        </div>
+
+        <h1 class="dat_hang_title">
+            Thông tin đặt hàng
+        </h1>
+
+        <div class="dat_hang_tien_trinh">
+            <span>Giỏ hàng</span>
+            <span>›</span>
+            <strong>Đặt hàng</strong>
+            <span>›</span>
+            <span>Hoàn tất</span>
+        </div>
+
+        <form id="form-dat-hang"
+              asp-controller="DatHang"
+              asp-action="KiemTraThongTin"
+              method="post"
+              novalidate
+              data-dia-chi="@Url.Content("~/user/data/dia_chi.json")"
+              data-tien-sau-giam="@Model.TienSauGiam.ToString(System.Globalization.CultureInfo.InvariantCulture)">
+
+            <div class="dat_hang_grid">
+
+                <!-- Thông tin giao hàng -->
+                <div class="dat_hang_khung">
+
+                    <h2>Thông tin giao hàng</h2>
+
+                    <div class="dat_hang_nhom">
+
+                        <label asp-for="TenNguoiNhan">
+                            Họ tên người nhận *
+                        </label>
+
+                        <input asp-for="TenNguoiNhan"
+                               placeholder="Nhập họ tên người nhận"
+                               maxlength="100"
+                               aria-describedby="loi-TenNguoiNhan" />
+
+                        <span id="loi-TenNguoiNhan"
+                              class="dat_hang_loi_nhap"></span>
+
+                    </div>
+
+                    <div class="dat_hang_nhom">
+
+                        <label asp-for="SoDienThoai">
+                            Số điện thoại *
+                        </label>
+
+                        <input asp-for="SoDienThoai"
+                               type="tel"
+                               inputmode="numeric"
+                               autocomplete="off"
+                               placeholder="Nhập số điện thoại người nhận"
+                               aria-describedby="loi-SoDienThoai" />
+
+                        <span id="loi-SoDienThoai"
+                              class="dat_hang_loi_nhap"></span>
+
+                    </div>
+
+                    <div class="dat_hang_nhom">
+
+                        <label for="ma-tinh">
+                            Tỉnh/Thành phố *
+                        </label>
+
+                        <select id="ma-tinh"
+                                name="MaTinh"
+                                aria-describedby="loi-MaTinh">
+
+                            <option value="">
+                                Đang tải tỉnh/thành phố...
+                            </option>
+
+                        </select>
+
+                        <span id="loi-MaTinh"
+                              class="dat_hang_loi_nhap"></span>
+
+                    </div>
+
+                    <div class="dat_hang_nhom">
+
+                        <label for="ma-xa">
+                            Phường/Xã *
+                        </label>
+
+                        <select id="ma-xa"
+                                name="MaXa"
+                                disabled
+                                aria-describedby="loi-MaXa">
+
+                            <option value="">
+                                Chọn phường/xã
+                            </option>
+
+                        </select>
+
+                        <span id="loi-MaXa"
+                              class="dat_hang_loi_nhap"></span>
+
+                    </div>
+
+                    <div class="dat_hang_nhom">
+
+                        <label asp-for="DiaChiCuThe">
+                            Địa chỉ cụ thể *
+                        </label>
+
+                        <input asp-for="DiaChiCuThe"
+                               maxlength="150"
+                               placeholder="Số nhà, tên đường..."
+                               aria-describedby="loi-DiaChiCuThe" />
+
+                        <span id="loi-DiaChiCuThe"
+                              class="dat_hang_loi_nhap"></span>
+
+                    </div>
+
+                    <div id="khung-dia-chi"
+                         class="dat_hang_dia_chi"
+                         hidden>
+
+                        <strong>Địa chỉ giao hàng</strong>
+
+                        <p id="dia-chi-day-du"></p>
+
+                    </div>
+
+                    <div class="dat_hang_nhom">
+
+                        <label asp-for="GhiChu">
+                            Ghi chú (không bắt buộc)
+                        </label>
+
+                        <textarea asp-for="GhiChu"
+                                  rows="3"
+                                  maxlength="200"
+                                  placeholder="Ghi chú cho người giao hàng"
+                                  aria-describedby="loi-GhiChu"></textarea>
+
+                        <span id="loi-GhiChu"
+                              class="dat_hang_loi_nhap"></span>
+
+                    </div>
+
+                    <h2 class="dat_hang_tieu_de_thanh_toan">
+                        Phương thức thanh toán
+                    </h2>
+
+                    <!-- Thanh toán khi nhận hàng -->
+                    <label class="dat_hang_phuong_thuc">
+
+                        <input type="radio"
+                               name="PhuongThucThanhToan"
+                               value="COD"
+                               checked />
+
+                        <div>
+                            <strong>
+                                Thanh toán khi nhận hàng
+                            </strong>
+
+                            <p>Thanh toán tiền mặt (COD)</p>
+                        </div>
+
+                    </label>
+
+                    <span id="loi-PhuongThucThanhToan"
+                          class="dat_hang_loi_nhap"></span>
+
+                </div>
+
+                <!-- Thông tin đơn hàng -->
+                <div class="dat_hang_khung">
+
+                    <h2>Đơn hàng của bạn</h2>
+
+                    <div class="dat_hang_danh_sach">
+
+                        @foreach (var sanPham in Model.SanPhams)
+                        {
+                            <div class="dat_hang_san_pham">
+
+                                @if (!string.IsNullOrEmpty(sanPham.HinhAnh))
+                                {
+                                    <img src="@Url.Content(sanPham.HinhAnh)"
+                                         alt="@sanPham.TenSanPham"
+                                         width="75"
+                                         height="75" />
+                                }
+
+                                <div class="dat_hang_san_pham_info">
+
+                                    <strong>
+                                        @sanPham.TenSanPham
+                                    </strong>
+
+                                    <p>
+                                        Số lượng: @sanPham.SoLuong
+                                    </p>
+
+                                    <p>
+                                        @sanPham.DonGia.ToString("N0") đ/sp
+                                    </p>
+
+                                    <div class="dat_hang_thanh_tien">
+                                        @sanPham.ThanhTien.ToString("N0") đ
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        }
+
+                    </div>
+
+                    <div class="dat_hang_tong_ket">
+
+                        <div class="dat_hang_dong">
+
+                            <span>Tạm tính</span>
+
+                            <strong>
+                                @Model.TamTinh.ToString("N0") đ
+                            </strong>
+
+                        </div>
+
+                        <div class="dat_hang_dong">
+
+                            <span>Voucher</span>
+
+                            <strong class="dat_hang_voucher">
+                                @(Model.MaVoucher ?? "Không áp dụng")
+                            </strong>
+
+                        </div>
+
+                        <div class="dat_hang_dong">
+
+                            <span>Giảm giá</span>
+
+                            <strong>
+                                -@Model.TienGiamVoucher.ToString("N0") đ
+                            </strong>
+
+                        </div>
+
+                        <div class="dat_hang_dong">
+
+                            <span>Phí vận chuyển</span>
+
+                            <strong id="phi-van-chuyen">
+                                Chưa xác định
+                            </strong>
+
+                        </div>
+
+                        <p id="thong-bao-van-chuyen"
+                           class="dat_hang_thong_bao_ship">
+                        </p>
+
+                        <div class="dat_hang_dong dat_hang_tong_tien">
+
+                            <strong>Tổng thanh toán</strong>
+
+                            <strong id="tong-thanh-toan">
+                                Chưa xác định
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <p id="loi-dat-hang"
+                       class="dat_hang_loi"
+                       role="alert"
+                       hidden>
+                    </p>
+
+                    <button type="submit"
+                            id="nut-dat-hang"
+                            class="cart_checkout"
+                            disabled>
+
+                        ĐẶT HÀNG
+
+                    </button>
+
+                    <a asp-controller="Cart"
+                       asp-action="Index"
+                       class="dat_hang_quay_lai">
+
+                        ← Quay lại giỏ hàng
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- Hộp thoại xác nhận đặt hàng -->
+<dialog id="hop-thoai-xac-nhan"
+        class="dat_hang_hop_thoai"
+        aria-labelledby="tieu-de-xac-nhan">
+
+    <div class="dat_hang_hop_thoai_header">
+
+        <h2 id="tieu-de-xac-nhan">
+            Xác nhận thông tin đặt hàng
+        </h2>
+
+        <button type="button"
+                id="dong-hop-thoai"
+                aria-label="Đóng">
+            ×
+        </button>
+
+    </div>
+
+    <div class="dat_hang_hop_thoai_body">
+
+        <p class="dat_hang_huong_dan">
+            Vui lòng kiểm tra lại thông tin trước khi xác nhận.
+        </p>
+
+        <h3>Thông tin giao hàng</h3>
+
+        <div class="dat_hang_xac_nhan_dia_chi">
+
+            <p>
+                <strong>Người nhận:</strong>
+                <span id="xac-nhan-ten"></span>
+            </p>
+
+            <p>
+                <strong>Số điện thoại:</strong>
+                <span id="xac-nhan-sdt"></span>
+            </p>
+
+            <p>
+                <strong>Địa chỉ:</strong>
+                <span id="xac-nhan-dia-chi"></span>
+            </p>
+
+            <p>
+                <strong>Ghi chú:</strong>
+                <span id="xac-nhan-ghi-chu"></span>
+            </p>
+
+        </div>
+
+        <h3>Sản phẩm đặt mua</h3>
+
+        <div id="xac-nhan-san-pham"
+             class="dat_hang_xac_nhan_san_pham">
+        </div>
+
+        <div class="dat_hang_tong_ket">
+
+            <div class="dat_hang_dong">
+
+                <span>Phương thức thanh toán</span>
+
+                <strong id="xac-nhan-phuong-thuc"></strong>
+
+            </div>
+
+            <div class="dat_hang_dong">
+
+                <span>Tạm tính</span>
+
+                <strong id="xac-nhan-tam-tinh"></strong>
+
+            </div>
+
+            <div class="dat_hang_dong">
+
+                <span>Voucher</span>
+
+                <strong id="xac-nhan-voucher"></strong>
+
+            </div>
+
+            <div class="dat_hang_dong">
+
+                <span>Giảm giá</span>
+
+                <strong id="xac-nhan-giam-gia"></strong>
+
+            </div>
+
+            <div class="dat_hang_dong">
+
+                <span>Phí vận chuyển</span>
+
+                <strong id="xac-nhan-phi-ship"></strong>
+
+            </div>
+
+            <div class="dat_hang_dong dat_hang_tong_tien">
+
+                <strong>Tổng thanh toán</strong>
+
+                <strong id="xac-nhan-tong-tien"></strong>
+
+            </div>
+
+        </div>
+
+        <p id="thong-bao-xac-nhan"
+           class="dat_hang_huong_dan"
+           role="status">
+        </p>
+
+    </div>
+
+    <div class="dat_hang_hop_thoai_footer">
+
+        <button type="button"
+                id="nut-chinh-sua"
+                class="dat_hang_nut_chinh_sua">
+
+            Chỉnh sửa thông tin
+
+        </button>
+
+        <button type="button"
+                id="nut-xac-nhan"
+                class="dat_hang_nut_xac_nhan">
+
+            Xác nhận đặt hàng
+
+        </button>
+
+    </div>
+
+</dialog>
+
+@section Scripts {
+    <script src="~/user/js/dat_hang.js"
+            asp-append-version="true"></script>
+}

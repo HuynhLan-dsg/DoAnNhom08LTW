@@ -1,0 +1,85 @@
+﻿<div id="hop-thoai-huy-don"
+     class="nen-hop-thoai-huy"
+     hidden>
+
+    <div class="hop-thoai-huy">
+
+        <div class="dau-hop-thoai-huy">
+
+            <h2>Hủy đơn hàng</h2>
+
+            <button type="button"
+                    id="dong-hop-thoai-huy"
+                    class="nut-dong-hop-thoai">
+                ×
+            </button>
+
+        </div>
+
+        <p id="ma-don-can-huy"></p>
+
+        <p>Vui lòng chọn lý do hủy đơn hàng.</p>
+
+        <form id="form-huy-don"
+              asp-controller="Order"
+              asp-action="HuyDonHang"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden"
+                   name="id"
+                   id="id-don-can-huy" />
+
+            <div class="danh-sach-ly-do-huy">
+
+                @foreach (var lyDo in new[]
+                                {
+                                "Đặt nhầm sản phẩm",
+                                "Muốn thay đổi sản phẩm",
+                                "Muốn thay đổi địa chỉ giao hàng",
+                                "Không còn nhu cầu",
+                                "Muốn sử dụng voucher khác",
+                                "Lý do khác"
+                                })
+                {
+                    <label>
+                        <input type="radio"
+                               name="chonLyDo"
+                               value="@lyDo" />
+
+                        @lyDo
+                    </label>
+                }
+
+            </div>
+
+            <textarea id="ly-do-huy-khac"
+                      placeholder="Nhập lý do hủy đơn hàng"
+                      maxlength="500"
+                      hidden></textarea>
+
+            <p id="loi-huy-don"
+               class="loi-huy-don"></p>
+
+            <div class="chan-hop-thoai-huy">
+
+                <button type="button"
+                        id="khong-huy-don"
+                        class="nut-huy-don">
+                    Quay lại
+                </button>
+
+                <button type="submit"
+                        id="xac-nhan-huy-don"
+                        class="nut-chi-tiet-don">
+                    Xác nhận hủy
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
