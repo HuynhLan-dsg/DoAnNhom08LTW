@@ -4,13 +4,24 @@
         position: relative;
         z-index: 9999;
         overflow: visible !important;
+        background: #fff;
+        border-bottom: 1px solid #eee;
+    }
+
+    .nav_container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: relative;
     }
 
     /* Định dạng tên thương hiệu */
     .nav_logo {
-        font-size: 4rem;
+        font-size: 3.2rem;
         font-weight: 800;
         white-space: nowrap;
+        text-decoration: none;
+        color: #111;
     }
 
         .nav_logo span {
@@ -44,8 +55,8 @@
 
     /* Ảnh đại diện */
     .user_avatar {
-        width: 45px;
-        height: 45px;
+        width: 40px;
+        height: 40px;
         border-radius: 50%;
         object-fit: cover;
         border: 2px solid #DB4444;
@@ -92,39 +103,130 @@
     .logout {
         color: #DB4444;
     }
-</style>
 
+    /* Nút 3 gạch mặc định ẩn trên desktop */
+    .hamburger {
+        display: none;
+        cursor: pointer;
+        width: 34px;
+        height: 34px;
+        align-items: center;
+        justify-content: center;
+        color: #111;
+    }
+
+    /* ================= GIAO DIỆN RESPONSIVE TRÊN ĐIỆN THOẠI ================= */
+    @@media (max-width: 992px) {
+        .nav_logo
+
+    {
+        font-size: 2.4rem;
+    }
+
+    .hamburger {
+        display: flex !important;
+    }
+
+    /* Gộp và ẩn menu desktop để bung dạng dropdown dọc khi bấm 3 gạch */
+    .nav_mobile_drawer {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #ffffff;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+        padding: 16px 20px 22px;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.14);
+        border-top: 1px solid #f0f0f0;
+        z-index: 99999;
+    }
+
+        .nav_mobile_drawer.is-open {
+            display: flex !important;
+        }
+
+        .nav_mobile_drawer .nav_list {
+            display: flex !important;
+            flex-direction: column;
+            gap: 12px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .nav_mobile_drawer .nav_items {
+            display: flex !important;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 14px;
+        }
+
+        .nav_mobile_drawer .nav_form {
+            width: 100%;
+            display: flex;
+        }
+
+        .nav_mobile_drawer .nav_input {
+            width: 100%;
+        }
+
+        /* Trên mobile hiển thị thẳng các mục tài khoản thay vì bắt hover */
+        .nav_mobile_drawer .user_dropdown {
+            flex-direction: column;
+            align-items: stretch;
+            border-top: 1px solid #eee;
+            padding-top: 12px;
+        }
+
+        .nav_mobile_drawer .user_dropdown_menu {
+            position: static;
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+            box-shadow: none;
+            width: 100%;
+            margin-top: 6px;
+            background: #fafafa;
+        }
+
+    }
+
+    @@media (min-width: 993px) {
+        .nav_mobile_drawer
+
+    {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex: 1;
+        margin-left: 36px;
+    }
+
+    }
+</style>
 
 @* Thanh thông tin phía trên website *@
 <div class="top_nav">
-
     <div class="container top_nav_container">
-
         <div class="top_nav_wrapper">
-
             <p class="tap_nav_p">
                 TLTStore - Phụ kiện điện thoại, mua sắm tiện lợi!
             </p>
-
             <a asp-area=""
                asp-controller="Product"
                asp-action="Index"
                class="top_nav_link">
-
                 MUA SẮM NGAY
-
             </a>
-
         </div>
-
     </div>
-
 </div>
-
 
 @* Thanh điều hướng chính *@
 <nav class="nav">
-
     <div class="container nav_container">
 
         @* Logo liên kết về trang chủ *@
@@ -132,183 +234,158 @@
            asp-controller="Home"
            asp-action="Index"
            class="nav_logo">
-
             TLT<span>Store</span>
-
         </a>
 
+        @* Khối gom menu điều hướng & tiện ích để bung gọn trên mobile *@
+        <div class="nav_mobile_drawer" id="navMobileDrawer">
 
-        @* Danh sách menu điều hướng *@
-        <ul class="nav_list">
+            @* Danh sách menu điều hướng *@
+            <ul class="nav_list">
+                <li class="nav_item">
+                    <a asp-area=""
+                       asp-controller="Home"
+                       asp-action="Index"
+                       class="nav_link">
+                        Trang chủ
+                    </a>
+                </li>
+                <li class="nav_item">
+                    <a asp-area=""
+                       asp-controller="Product"
+                       asp-action="Index"
+                       class="nav_link">
+                        Sản phẩm
+                    </a>
+                </li>
+            </ul>
 
-            <li class="nav_item">
+            <div class="nav_items">
+                @* Form tìm kiếm sản phẩm *@
+                <form asp-area=""
+                      asp-controller="Product"
+                      asp-action="Index"
+                      method="get"
+                      class="nav_form">
+                    <input type="text"
+                           name="tuKhoa"
+                           class="nav_input"
+                           placeholder="Tìm kiếm sản phẩm..."
+                           value="@Context.Request.Query["tuKhoa"]"
+                           aria-label="Tìm kiếm sản phẩm" />
+                    <button type="submit"
+                            class="nav_search_button"
+                            aria-label="Tìm kiếm">
+                        <img src="~/user/image/search.png"
+                             alt="Tìm kiếm"
+                             class="nav_search" />
+                    </button>
+                </form>
 
-                <a asp-area=""
-                   asp-controller="Home"
-                   asp-action="Index"
-                   class="nav_link">
-
-                    Trang chủ
-
-                </a>
-
-            </li>
-
-            <li class="nav_item">
-
-                <a asp-area=""
-                   asp-controller="Product"
-                   asp-action="Index"
-                   class="nav_link">
-
-                    Sản phẩm
-
-                </a>
-
-            </li>
-
-        </ul>
-
-
-        <div class="nav_items">
-
-            @* Form tìm kiếm sản phẩm *@
-            <form asp-area=""
-                  asp-controller="Product"
-                  asp-action="Index"
-                  method="get"
-                  class="nav_form">
-
-                <input type="text"
-                       name="tuKhoa"
-                       class="nav_input"
-                       placeholder="Tìm kiếm sản phẩm..."
-                       value="@Context.Request.Query["tuKhoa"]"
-                       aria-label="Tìm kiếm sản phẩm" />
-
-                <button type="submit"
-                        class="nav_search_button"
-                        aria-label="Tìm kiếm">
-
-                    <img src="~/user/image/search.png"
-                         alt="Tìm kiếm"
-                         class="nav_search" />
-
-                </button>
-
-            </form>
-
-
-            @* =====  HIỂN THỊ SỐ GIỎ HÀNG ===== *@
-
-            @await Component.InvokeAsync("CartSummary")
-
-            <partial name="_ChuongThongBao" />
-            @* ==================================== *@
-
-
-            @* Kiểm tra trạng thái đăng nhập *@
-            @if (User.Identity?.IsAuthenticated == true)
-            {
-                <div class="user_dropdown">
-
-                    @* Ảnh đại diện và tên tài khoản *@
-                    <div class="user_dropdown_toggle"
-                         tabindex="0">
-
-                        <img src="~/user/image/icons/avatar.jpg"
-                             alt="Ảnh đại diện"
-                             class="user_avatar" />
-
-                        <span class="user_name">
-                            @User.Identity.Name
-                        </span>
-
-                    </div>
-
-
-                    @* Menu chức năng tài khoản *@
-                    <div class="user_dropdown_menu">
-
-                        <a asp-area=""
-                           asp-controller="Account"
-                           asp-action="Profile"
-                           class="dropdown_item">
-
-                            Hồ sơ cá nhân
-
-                        </a>
-
-                        <a asp-area=""
-                           asp-controller="Order"
-                           asp-action="Index"
-                           class="dropdown_item">
-
-                            Đơn hàng của tôi
-
-                        </a>
-
-                        @* Chỉ Admin được thấy trang quản trị *@
-                        @if (User.IsInRole("Admin"))
-                        {
-                            <a asp-area="Admin"
-                               asp-controller="Dashboard"
-                               asp-action="Index"
-                               class="dropdown_item"
-                               style="font-weight: 600; color: #DB4444;">
-
-                                Trang quản trị
-
-                            </a>
-                        }
-
-                        <a asp-area=""
-                           asp-controller="Account"
-                           asp-action="Logout"
-                           class="dropdown_item logout">
-
-                            Đăng xuất
-
-                        </a>
-
-                    </div>
-
+                @* ===== HIỂN THỊ SỐ GIỎ HÀNG & THÔNG BÁO ===== *@
+                <div style="display: flex; align-items: center; gap: 16px;">
+                    @await Component.InvokeAsync("CartSummary")
+                    <partial name="_ChuongThongBao" />
                 </div>
-            }
-            else
-            {
-                @* Hiển thị đăng nhập nếu chưa đăng nhập *@
-                <a asp-area=""
-                   asp-controller="Account"
-                   asp-action="Login"
-                   class="nav_link">
 
-                    Đăng nhập
+                @* Kiểm tra trạng thái đăng nhập *@
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <div class="user_dropdown">
+                        <div class="user_dropdown_toggle" tabindex="0">
+                            <img src="~/user/image/icons/avatar.jpg"
+                                 alt="Ảnh đại diện"
+                                 class="user_avatar" />
+                            <span class="user_name">
+                                @User.Identity.Name
+                            </span>
+                        </div>
 
-                </a>
-            }
-
+                        <div class="user_dropdown_menu">
+                            <a asp-area=""
+                               asp-controller="Account"
+                               asp-action="Profile"
+                               class="dropdown_item">
+                                Hồ sơ cá nhân
+                            </a>
+                            <a asp-area=""
+                               asp-controller="Order"
+                               asp-action="Index"
+                               class="dropdown_item">
+                                Đơn hàng của tôi
+                            </a>
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <a asp-area="Admin"
+                                   asp-controller="Dashboard"
+                                   asp-action="Index"
+                                   class="dropdown_item"
+                                   style="font-weight: 600; color: #DB4444;">
+                                    Trang quản trị
+                                </a>
+                            }
+                            <a asp-area=""
+                               asp-controller="Account"
+                               asp-action="Logout"
+                               class="dropdown_item logout">
+                                Đăng xuất
+                            </a>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <a asp-area=""
+                       asp-controller="Account"
+                       asp-action="Login"
+                       class="nav_link">
+                        Đăng nhập
+                    </a>
+                }
+            </div>
         </div>
 
-
-        @* Biểu tượng menu trên điện thoại *@
-        <span class="hamburger">
-
+        @* Biểu tượng menu 3 gạch trên điện thoại *@
+        <button type="button"
+                class="hamburger"
+                id="navHamburgerBtn"
+                aria-label="Mở menu"
+                aria-expanded="false"
+                style="border: none; background: transparent;">
             <svg xmlns="http://www.w3.org/2000/svg"
                  fill="none"
                  viewBox="0 0 24 24"
-                 stroke-width="1.5"
+                 stroke-width="1.8"
                  stroke="currentColor"
-                 class="w-6 h-6">
-
+                 style="width: 28px; height: 28px;">
                 <path stroke-linecap="round"
                       stroke-linejoin="round"
                       d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-
             </svg>
-
-        </span>
+        </button>
 
     </div>
-
 </nav>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const hamburgerBtn = document.getElementById("navHamburgerBtn");
+        const mobileDrawer = document.getElementById("navMobileDrawer");
+
+        if (hamburgerBtn && mobileDrawer) {
+            hamburgerBtn.addEventListener("click", function (e) {
+                e.stopPropagation();
+                const isOpen = mobileDrawer.classList.toggle("is-open");
+                hamburgerBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+            });
+
+            // Tự đóng menu khi bấm ra ngoài thanh điều hướng
+            document.addEventListener("click", function (e) {
+                if (!mobileDrawer.contains(e.target) && !hamburgerBtn.contains(e.target)) {
+                    mobileDrawer.classList.remove("is-open");
+                    hamburgerBtn.setAttribute("aria-expanded", "false");
+                }
+            });
+        }
+    });
+</script>

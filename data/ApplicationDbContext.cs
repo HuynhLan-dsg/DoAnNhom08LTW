@@ -20,7 +20,8 @@ namespace DoAnNhom08LTW.Data
         public DbSet<ChiTietDonHang> ChiTietDonHang { get; set; }
         public DbSet<Voucher> Voucher { get; set; }
         public DbSet<ThongBao> ThongBao { get; set; }
-
+        public DbSet<TaiKhoanGoogle> TaiKhoanGoogles
+        { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -122,6 +123,45 @@ namespace DoAnNhom08LTW.Data
                 entity.HasIndex(tb => tb.MaDonHangId)
                     .HasDatabaseName(
                         "IX_ThongBao_MaDonHangId");
+            });
+            // 9. Bảng TaiKhoanGoogle
+            modelBuilder.Entity<TaiKhoanGoogle>(entity =>
+            {
+                // Ánh xạ đúng tên bảng SQL Server
+                entity.ToTable("TaiKhoanGoogle");
+
+                // Khóa chính
+                entity.HasKey(e => e.Id);
+
+                // GoogleId tối đa 255 ký tự
+                entity.Property(e => e.GoogleId)
+                    .HasMaxLength(255)
+                    .IsUnicode(false)
+                    .IsRequired();
+
+                // Ngày liên kết
+                entity.Property(e => e.NgayLienKet)
+                    .HasColumnType("datetime2(0)")
+                    .HasDefaultValueSql("SYSDATETIME()");
+
+                // Quan hệ với TaiKhoan
+                entity.HasOne(e => e.TaiKhoan)
+                    .WithOne()
+                    .HasForeignKey<TaiKhoanGoogle>(
+                        e => e.MaTaiKhoanId)
+                    .OnDelete(DeleteBehavior.NoAction);
+
+                // Mỗi GoogleId chỉ được sử dụng một lần
+                entity.HasIndex(e => e.GoogleId)
+                    .IsUnique()
+                    .HasDatabaseName(
+                        "UQ_TaiKhoanGoogle_GoogleId");
+
+                // Mỗi tài khoản chỉ liên kết một Google
+                entity.HasIndex(e => e.MaTaiKhoanId)
+                    .IsUnique()
+                    .HasDatabaseName(
+                        "UQ_TaiKhoanGoogle_MaTaiKhoanId");
             });
         }
     }

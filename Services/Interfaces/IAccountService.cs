@@ -17,5 +17,9 @@ namespace DoAnNhom08LTW.Services.Interfaces
         Task<TaiKhoan?> GetEmailAsync(string email);
         Task<bool> IsEmailExistsAsync(string email);
         Task<bool> ResetPasswordAsync(string Email, string NewPassword);
+        Task<(TaiKhoan? user, string message)> GoogleLoginAsync(
+            string googleId,
+            string email,
+            string? hoTen);
     }
 }

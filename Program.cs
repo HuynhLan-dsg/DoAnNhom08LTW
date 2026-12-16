@@ -97,20 +97,69 @@ namespace DoAnNhom08LTW
                 options => options.UseSqlServer(
                     builder.Configuration.GetConnectionString("conn")));
 
-            // Authentication
-            builder.Services.AddAuthentication(
-                CookieAuthenticationDefaults.AuthenticationScheme)
+            // ================= AUTHENTICATION =================
+
+            builder.Services
+                .AddAuthentication(options =>
+                {
+                    // Cookie là phương thức đăng nhập chính
+                    options.DefaultScheme =
+                        CookieAuthenticationDefaults.AuthenticationScheme;
+
+                    // Người chưa đăng nhập chuyển đến trang Login
+                    options.DefaultChallengeScheme =
+                        CookieAuthenticationDefaults.AuthenticationScheme;
+                })
+
+                // Đăng nhập bằng tài khoản thông thường
                 .AddCookie(options =>
                 {
                     options.LoginPath = "/Account/Login";
+
                     options.LogoutPath = "/Account/Logout";
-                    options.AccessDeniedPath = "/Account/AccessDenied";
-                    options.ExpireTimeSpan = TimeSpan.FromHours(2);
+
+                    options.AccessDeniedPath =
+                        "/Account/AccessDenied";
+
+                    options.ExpireTimeSpan =
+                        TimeSpan.FromHours(2);
+                })
+
+                // Đăng nhập bằng Google
+                .AddGoogle(options =>
+                {
+                    options.ClientId =
+                        builder.Configuration["Authentication:Google:ClientId"]
+                        ?? throw new InvalidOperationException(
+                            "Chưa cấu hình Google ClientId");
+
+                    options.ClientSecret =
+                        builder.Configuration["Authentication:Google:ClientSecret"]
+                        ?? throw new InvalidOperationException(
+                            "Chưa cấu hình Google ClientSecret");
+
+                    options.CallbackPath = "/signin-google";
+
+                    // Lưu thông tin Google vào Cookie tạm
+                    options.SignInScheme = "GoogleExternal";
+                });
+
+            // Cookie tạm cho Google OAuth
+            builder.Services
+                .AddAuthentication()
+                .AddCookie("GoogleExternal", options =>
+                {
+                    options.Cookie.Name =
+                        ".DoAnNhom08LTW.GoogleExternal";
+
+                    options.ExpireTimeSpan =
+                        TimeSpan.FromMinutes(5);
                 });
 
             builder.Services.AddDistributedMemoryCache();
 
             builder.Services.AddSession();
+
 
             //dang ky
             builder.Services.AddSignalR();

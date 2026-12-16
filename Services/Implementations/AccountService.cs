@@ -3,6 +3,7 @@ using DoAnNhom08LTW.Models.ViewModels;
 using DoAnNhom08LTW.Repositories.Interfaces;
 using DoAnNhom08LTW.Services.Interfaces;
 using Microsoft.AspNetCore.Identity;
+using System.Security.Cryptography;
 
 namespace DoAnNhom08LTW.Services.Implementations
 {
@@ -184,6 +185,103 @@ namespace DoAnNhom08LTW.Services.Implementations
             await _repository.UpdateAsync(user);
 
             return true;
+        }
+        // ==================== GOOGLE LOGIN ====================
+
+        public async Task<(TaiKhoan? user, string message)> GoogleLoginAsync(
+            string googleId,
+            string email,
+            string? hoTen)
+        {
+            // 1. Kiểm tra dữ liệu Google
+            if (string.IsNullOrWhiteSpace(googleId) ||
+                string.IsNullOrWhiteSpace(email))
+            {
+                return (null, "Thông tin Google không hợp lệ.");
+            }
+
+            email = email.Trim();
+
+            // 2. Kiểm tra GoogleId đã liên kết chưa
+            var googleAccount =
+                await _repository.GetGoogleAccountAsync(googleId);
+
+            if (googleAccount != null)
+            {
+                var existingUser =
+                    await _repository.GetByIdAsync(
+                        googleAccount.MaTaiKhoanId);
+
+                if (existingUser == null ||
+                    !existingUser.DangHoatDong)
+                {
+                    return (null, "Tài khoản không tồn tại hoặc đã bị khóa.");
+                }
+
+                return (existingUser, "Đăng nhập Google thành công.");
+            }
+
+            // 3. Kiểm tra Email đã tồn tại chưa
+            var userByEmail =
+                await _repository.GetByEmailAsync(email);
+
+            if (userByEmail != null)
+            {
+                return (
+                    null,
+                    "Email đã có tài khoản TLTStore. " +
+                    "Vui lòng đăng nhập bằng mật khẩu để liên kết Google."
+                );
+            }
+
+            // 4. Tạo tài khoản khách hàng mới
+            var user = new TaiKhoan
+            {
+                HoTen = string.IsNullOrWhiteSpace(hoTen)
+                    ? "Khách hàng Google"
+                    : hoTen.Trim(),
+
+                Email = email,
+
+                VaiTro = "KhachHang",
+
+                DangHoatDong = true,
+
+                NgayTao = DateTime.Now
+            };
+
+            // 5. Tạo mật khẩu ngẫu nhiên
+            var randomPassword =
+                Convert.ToBase64String(
+                    RandomNumberGenerator.GetBytes(32));
+
+            user.MatKhauHash =
+                _passwordHasher.HashPassword(
+                    user,
+                    randomPassword);
+
+            // 6. Thêm tài khoản vào DbContext
+            await _repository.AddAsync(user);
+
+            // 7. Lưu để lấy Id tự tăng
+            await _repository.SaveAsync();
+
+            // 8. Tạo liên kết Google
+            var newGoogleAccount = new TaiKhoanGoogle
+            {
+                MaTaiKhoanId = user.Id,
+
+                GoogleId = googleId,
+
+                NgayLienKet = DateTime.Now
+            };
+
+            await _repository.AddGoogleAccountAsync(
+                newGoogleAccount);
+
+            await _repository.SaveAsync();
+
+            return (user, "Tạo tài khoản Google thành công.");
         }
     }
 }
