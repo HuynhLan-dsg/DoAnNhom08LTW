@@ -5,7 +5,7 @@ namespace DoAnNhom08LTW.Services.Interfaces
     public interface IOrderService
     {
         Task<IEnumerable<DonHang>> GetAllOrdersAsync(
-            string? status = null, string? keyword = null);
+            string? status = null, string? keyword = null, string? paymentStatus = null);
 
         Task<IEnumerable<DonHang>> GetOrdersByUserAsync(int userId);
 

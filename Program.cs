@@ -1,4 +1,4 @@
-﻿using DoAnNhom08LTW.Data;
+using DoAnNhom08LTW.Data;
 using DoAnNhom08LTW.Hubs;
 using DoAnNhom08LTW.Middleware;
 using DoAnNhom08LTW.Repositories.Implementations;
@@ -82,6 +82,12 @@ namespace DoAnNhom08LTW
 
             builder.Services.AddScoped<
                 IPromotionService, PromotionService>();
+
+            builder.Services.AddScoped<
+                IAdminVoucherRepository, AdminVoucherRepository>();
+
+            builder.Services.AddScoped<
+                IAdminVoucherService, AdminVoucherService>();
 
             builder.Services.AddScoped<
                 IDashboardService, DashboardService>();

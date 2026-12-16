@@ -7,6 +7,11 @@
     Layout = "~/Areas/Admin/Views/Shared/_Layout_admin.cshtml";
     var viCulture = CultureInfo.GetCultureInfo("vi-VN");
     var detailsUrl = Url.Action("Details", "Order", new { area = "Admin", id = Model.Id });
+    decimal tamTinh = Model.ChiTietDonHangs?.Sum(ct => ct.ThanhTien > 0 ? ct.ThanhTien : ct.SoLuong * ct.DonGia) ?? 0m;
+    bool hasCancelInfo = OrderStatusHelper.IsCancelled(Model.TrangThai)
+        || !string.IsNullOrWhiteSpace(Model.LyDoHuy)
+        || Model.NgayHuy.HasValue
+        || !string.IsNullOrWhiteSpace(Model.NguoiHuy);
 }
 
 @if (TempData["SuccessMessage"] != null)
@@ -78,7 +83,36 @@
                     <dd class="col-sm-7">@Model.NgayDat.ToString("dd/MM/yyyy HH:mm:ss")</dd>
 
                     <dt class="col-sm-5 text-muted">Phương thức thanh toán</dt>
-                    <dd class="col-sm-7">@Model.PhuongThucThanhToan</dd>
+                    <dd class="col-sm-7">@OrderStatusHelper.GetPaymentMethodDisplayName(Model.PhuongThucThanhToan)</dd>
+
+                    <dt class="col-sm-5 text-muted">Trạng thái thanh toán</dt>
+                    <dd class="col-sm-7 fw-medium">@OrderStatusHelper.GetPaymentStatusDisplayName(Model.TrangThaiThanhToan)</dd>
+
+                    <dt class="col-sm-5 text-muted">Mã voucher</dt>
+                    <dd class="col-sm-7">
+                        @if (Model.Voucher != null)
+                        {
+                            <span class="fw-medium">@Model.Voucher.MaVoucher</span>
+                            @if (!string.IsNullOrWhiteSpace(Model.Voucher.TenVoucher))
+                            {
+                                <span class="text-muted"> (@Model.Voucher.TenVoucher)</span>
+                            }
+                        }
+                        else if (Model.MaVoucherId.HasValue)
+                        {
+                            <span>Voucher #@Model.MaVoucherId</span>
+                        }
+                        else
+                        {
+                            <span class="text-muted">Không áp dụng</span>
+                        }
+                    </dd>
+
+                    <dt class="col-sm-5 text-muted">Tiền giảm voucher</dt>
+                    <dd class="col-sm-7">@(Model.TienGiamVoucher > 0 ? $"-{Model.TienGiamVoucher.ToString("N0", viCulture)} ₫" : "0 ₫")</dd>
+
+                    <dt class="col-sm-5 text-muted">Phí vận chuyển</dt>
+                    <dd class="col-sm-7">@Model.PhiVanChuyen.ToString("N0", viCulture) ₫</dd>
 
                     <dt class="col-sm-5 text-muted">Ghi chú</dt>
                     <dd class="col-sm-7">@(string.IsNullOrWhiteSpace(Model.GhiChu) ? "Không có" : Model.GhiChu)</dd>
@@ -147,6 +181,27 @@
     </div>
 </div>
 
+@if (hasCancelInfo)
+{
+    <div class="card border-0 shadow-sm rounded-3 mt-4 border-start border-4 border-danger">
+        <div class="card-header bg-white py-3">
+            <h6 class="mb-0 fw-bold text-danger"><i class="bi bi-x-octagon me-2"></i>Thông tin hủy đơn hàng</h6>
+        </div>
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-3 text-muted">Người hủy</dt>
+                <dd class="col-sm-9 fw-medium">@OrderStatusHelper.GetCancelActorDisplayName(Model.NguoiHuy)</dd>
+
+                <dt class="col-sm-3 text-muted">Ngày hủy</dt>
+                <dd class="col-sm-9">@(Model.NgayHuy.HasValue ? Model.NgayHuy.Value.ToString("dd/MM/yyyy HH:mm:ss") : "Không có thông tin")</dd>
+
+                <dt class="col-sm-3 text-muted">Lý do hủy</dt>
+                <dd class="col-sm-9">@(string.IsNullOrWhiteSpace(Model.LyDoHuy) ? "Không có thông tin" : Model.LyDoHuy)</dd>
+            </dl>
+        </div>
+    </div>
+}
+
 <div class="card border-0 shadow-sm rounded-3 mt-4">
     <div class="card-header bg-white py-3">
         <h6 class="mb-0 fw-bold">Danh sách sản phẩm (@(Model.ChiTietDonHangs?.Count ?? 0) mặt hàng)</h6>
@@ -202,6 +257,20 @@
                 </tbody>
                 <tfoot class="table-light">
                     <tr>
+                        <th colspan="4" class="text-end fw-normal text-muted">Tạm tính:</th>
+                        <th class="text-end pe-4 fw-medium">@tamTinh.ToString("N0", viCulture) ₫</th>
+                    </tr>
+                    <tr>
+                        <th colspan="4" class="text-end fw-normal text-muted">
+                            Giảm giá voucher@(Model.Voucher != null ? $" ({Model.Voucher.MaVoucher})" : ""):
+                        </th>
+                        <th class="text-end pe-4 fw-medium">@(Model.TienGiamVoucher > 0 ? $"-{Model.TienGiamVoucher.ToString("N0", viCulture)} ₫" : "0 ₫")</th>
+                    </tr>
+                    <tr>
+                        <th colspan="4" class="text-end fw-normal text-muted">Phí vận chuyển:</th>
+                        <th class="text-end pe-4 fw-medium">@Model.PhiVanChuyen.ToString("N0", viCulture) ₫</th>
+                    </tr>
+                    <tr>
                         <th colspan="4" class="text-end">Tổng cộng đơn hàng:</th>
                         <th class="text-end pe-4 text-danger fs-5">@Model.TongTien.ToString("N0", viCulture) ₫</th>
                     </tr>
@@ -226,11 +295,11 @@
                     </div>
                     <div class="modal-body">
                         <p class="small text-muted">
-                            Hủy đơn hàng sẽ tự động cộng lại số lượng sản phẩm đã đặt vào tồn kho.
+                            Hủy đơn hàng sẽ tự động hoàn lại số lượng tồn kho, hoàn lượt voucher (nếu có) và gửi thông báo cho khách hàng.
                         </p>
                         <div class="mb-0">
                             <label for="detailCancelReason" class="form-label fw-medium">Lý do hủy</label>
-                            <textarea name="reason" id="detailCancelReason" rows="3" class="form-control" placeholder="Nhập lý do hủy đơn..."></textarea>
+                            <textarea name="reason" id="detailCancelReason" rows="3" maxlength="500" class="form-control" placeholder="Nhập lý do hủy đơn..."></textarea>
                         </div>
                     </div>
                     <div class="modal-footer">

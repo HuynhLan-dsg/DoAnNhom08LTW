@@ -1,0 +1,137 @@
+@model IEnumerable<DoAnNhom08LTW.Models.Voucher>
+@using System.Globalization
+@using DoAnNhom08LTW.Models.ViewModels.Admin
+@{
+    ViewData["Title"] = "Quản lý voucher";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout_admin.cshtml";
+    var viCulture = CultureInfo.GetCultureInfo("vi-VN");
+    string? keyword = ViewBag.Keyword as string;
+    bool? trangThai = ViewBag.TrangThai as bool?;
+    string? tinhTrang = ViewBag.TinhTrang as string;
+    var usageCounts = ViewBag.UsageCounts as Dictionary<int, int> ?? new Dictionary<int, int>();
+    var currentUrl = Context.Request.Path + Context.Request.QueryString;
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle me-2"></i>@TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle me-2"></i>@TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="card border-0 shadow-sm rounded-3">
+    <div class="card-header bg-white py-3 d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <h5 class="mb-0 fw-bold text-dark">Danh sách voucher (@Model.Count())</h5>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <form asp-area="Admin" asp-controller="Voucher" asp-action="Index" method="get" class="d-flex flex-wrap gap-2">
+                <input type="text" name="keyword" value="@keyword" class="form-control form-control-sm" style="width: 210px;" placeholder="Tìm mã hoặc tên voucher..." />
+                <select name="trangThai" class="form-select form-select-sm w-auto">
+                    <option value="">Tất cả bật/tắt</option>
+                    <option value="true" selected="@(trangThai == true)">Đang kích hoạt</option>
+                    <option value="false" selected="@(trangThai == false)">Tạm tắt</option>
+                </select>
+                <select name="tinhTrang" class="form-select form-select-sm w-auto">
+                    <option value="">Tất cả tình trạng</option>
+                    <option value="@VoucherHelper.ConHieuLuc" selected="@(tinhTrang == VoucherHelper.ConHieuLuc)">Còn hiệu lực</option>
+                    <option value="@VoucherHelper.SapApDung" selected="@(tinhTrang == VoucherHelper.SapApDung)">Sắp áp dụng</option>
+                    <option value="@VoucherHelper.HetLuot" selected="@(tinhTrang == VoucherHelper.HetLuot)">Hết lượt</option>
+                    <option value="@VoucherHelper.HetHan" selected="@(tinhTrang == VoucherHelper.HetHan)">Đã hết hạn</option>
+                    <option value="@VoucherHelper.TamTat" selected="@(tinhTrang == VoucherHelper.TamTat)">Tạm tắt</option>
+                </select>
+                <button type="submit" class="btn btn-sm btn-outline-secondary">
+                    <i class="bi bi-search"></i> Lọc
+                </button>
+                @if (!string.IsNullOrWhiteSpace(keyword) || trangThai.HasValue || !string.IsNullOrWhiteSpace(tinhTrang))
+                {
+                    <a asp-area="Admin" asp-controller="Voucher" asp-action="Index" class="btn btn-sm btn-light border">Đặt lại</a>
+                }
+            </form>
+            <a asp-area="Admin" asp-controller="Voucher" asp-action="Create" class="btn btn-sm btn-danger">
+                <i class="bi bi-plus-lg me-1"></i>Thêm voucher
+            </a>
+        </div>
+    </div>
+
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">Mã voucher</th>
+                        <th>Tên voucher</th>
+                        <th>Mức giảm</th>
+                        <th>Đơn tối thiểu</th>
+                        <th class="text-center">Lượt còn lại</th>
+                        <th>Thời hạn sử dụng</th>
+                        <th>Trạng thái</th>
+                        <th class="text-end pe-4">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Any())
+                    {
+                        @foreach (var item in Model)
+                        {
+                            usageCounts.TryGetValue(item.Id, out var usedOrders);
+                            <tr>
+                                <td class="ps-4 fw-semibold">@item.MaVoucher</td>
+                                <td class="fw-medium text-dark">@item.TenVoucher</td>
+                                <td>
+                                    <div class="fw-semibold text-danger">@PromotionHelper.FormatDiscount(item.LoaiGiam, item.GiaTriGiam)</div>
+                                    @if (item.GiamToiDa.HasValue)
+                                    {
+                                        <small class="text-muted">Tối đa @item.GiamToiDa.Value.ToString("N0", viCulture) ₫</small>
+                                    }
+                                </td>
+                                <td>@item.DonHangToiThieu.ToString("N0", viCulture) ₫</td>
+                                <td class="text-center">
+                                    <div class="fw-medium">@item.SoLuong</div>
+                                    @if (usedOrders > 0)
+                                    {
+                                        <small class="text-muted">Đã dùng: @usedOrders</small>
+                                    }
+                                </td>
+                                <td class="small">
+                                    <div>@item.NgayBatDau.ToString("dd/MM/yyyy HH:mm")</div>
+                                    <div class="text-muted">đến @item.NgayKetThuc.ToString("dd/MM/yyyy HH:mm")</div>
+                                </td>
+                                <td>@VoucherHelper.GetStatusText(item)</td>
+                                <td class="text-end pe-4">
+                                    <div class="d-inline-flex gap-1">
+                                        <a asp-area="Admin" asp-controller="Voucher" asp-action="Edit" asp-route-id="@item.Id"
+                                           class="btn btn-sm btn-outline-primary" title="Chỉnh sửa">
+                                            <i class="bi bi-pencil-square"></i> Sửa
+                                        </a>
+                                        <form asp-area="Admin" asp-controller="Voucher" asp-action="ToggleStatus" method="post" class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="id" value="@item.Id" />
+                                            <input type="hidden" name="returnUrl" value="@currentUrl" />
+                                            <button type="submit" class="btn btn-sm btn-outline-warning" title="@(item.TrangThai ? "Tạm tắt" : "Kích hoạt")">
+                                                <i class="bi @(item.TrangThai ? "bi-toggle-on" : "bi-toggle-off")"></i>
+                                                @(item.TrangThai ? "Tắt" : "Bật")
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center text-muted py-4">Không tìm thấy voucher nào.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
