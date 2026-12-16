@@ -251,7 +251,8 @@ CREATE TABLE dbo.DonHang
         PhuongThucThanhToan IN
         (
             'COD',
-            'ChuyenKhoan'
+            'ChuyenKhoan',
+            'QR'
         )
     ),
 
@@ -391,7 +392,43 @@ ON dbo.ThongBao(MaDonHangId, LoaiThongBao);
 
 GO
 
+-- ==================== 9. TÀI KHOẢN GOOGLE ====================
 
+IF OBJECT_ID(N'dbo.TaiKhoanGoogle', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.TaiKhoanGoogle
+    (
+        Id INT IDENTITY(1,1) NOT NULL,
+
+        MaTaiKhoanId INT NOT NULL,
+
+        GoogleId VARCHAR(255) NOT NULL,
+
+        NgayLienKet DATETIME2(0) NOT NULL
+            CONSTRAINT DF_TaiKhoanGoogle_NgayLienKet
+            DEFAULT (SYSDATETIME()),
+
+        CONSTRAINT PK_TaiKhoanGoogle
+            PRIMARY KEY (Id),
+
+        CONSTRAINT FK_TaiKhoanGoogle_TaiKhoan
+            FOREIGN KEY (MaTaiKhoanId)
+            REFERENCES dbo.TaiKhoan(Id),
+
+        CONSTRAINT UQ_TaiKhoanGoogle_GoogleId
+            UNIQUE (GoogleId),
+
+        CONSTRAINT UQ_TaiKhoanGoogle_MaTaiKhoanId
+            UNIQUE (MaTaiKhoanId)
+    );
+
+    PRINT N'Đã tạo bảng TaiKhoanGoogle thành công.';
+END
+ELSE
+BEGIN
+    PRINT N'Bảng TaiKhoanGoogle đã tồn tại, không tạo lại.';
+END;
+GO
 -- ============================================================
 --                         INSERT DỮ LIỆU
 -- ============================================================

@@ -3,6 +3,7 @@ using DoAnNhom08LTW.Services;
 using DoAnNhom08LTW.Services.Interfaces;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication.Google;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
@@ -393,5 +394,122 @@ namespace DoAnNhom08LTW.Controllers
 
             return RedirectToAction("Login");
         }
+
+        [HttpGet]
+        public IActionResult GoogleLogin()
+        {
+            var properties = new AuthenticationProperties
+            {
+                RedirectUri = Url.Action(
+                    nameof(GoogleResponse),
+                    "Account")
+            };
+
+            return Challenge(
+                properties,
+                GoogleDefaults.AuthenticationScheme);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GoogleResponse()
+        {
+            // 1. Lấy thông tin Google đã xác thực
+            var result = await HttpContext.AuthenticateAsync(
+                "GoogleExternal");
+
+            if (!result.Succeeded || result.Principal == null)
+            {
+                TempData["ErrorMessage"] =
+                    "Đăng nhập Google thất bại.";
+
+                return RedirectToAction("Login");
+            }
+
+            // 2. Lấy thông tin người dùng
+            var googleId = result.Principal.FindFirstValue(
+                ClaimTypes.NameIdentifier);
+
+            var email = result.Principal.FindFirstValue(
+                ClaimTypes.Email);
+
+            var name = result.Principal.FindFirstValue(
+                ClaimTypes.Name);
+
+            if (string.IsNullOrWhiteSpace(googleId) ||
+                string.IsNullOrWhiteSpace(email))
+            {
+                await HttpContext.SignOutAsync("GoogleExternal");
+
+                TempData["ErrorMessage"] =
+                    "Không lấy được thông tin Google.";
+
+                return RedirectToAction("Login");
+            }
+
+            // 3. Gọi Service để tìm hoặc tạo tài khoản
+            var (user, message) =
+                await _accountService.GoogleLoginAsync(
+                    googleId,
+                    email,
+                    name);
+
+            // 4. Xóa Cookie Google tạm
+            await HttpContext.SignOutAsync("GoogleExternal");
+
+            if (user == null)
+            {
+                TempData["ErrorMessage"] = message;
+
+                return RedirectToAction("Login");
+            }
+
+            // 5. Tạo Claims cho tài khoản TLTStore
+            var claims = new List<Claim>
+    {
+        new Claim(
+            ClaimTypes.NameIdentifier,
+            user.Id.ToString()),
+
+        new Claim(
+            ClaimTypes.Name,
+            user.HoTen),
+
+        new Claim(
+            ClaimTypes.Email,
+            user.Email),
+
+        new Claim(
+            ClaimTypes.Role,
+            user.VaiTro)
+    };
+
+            // 6. Tạo danh tính
+            var identity = new ClaimsIdentity(
+                claims,
+                CookieAuthenticationDefaults.AuthenticationScheme);
+
+            var principal = new ClaimsPrincipal(identity);
+
+            // 7. Đăng nhập chính thức vào website
+            await HttpContext.SignInAsync(
+                CookieAuthenticationDefaults.AuthenticationScheme,
+                principal);
+
+            _logger.LogInformation(
+                "Tài khoản ID {UserId} đăng nhập bằng Google thành công.",
+                user.Id);
+
+            // 8. Điều hướng theo quyền
+            if (user.VaiTro == "Admin")
+            {
+                return RedirectToAction(
+                    "Index",
+                    "Dashboard",
+                    new { area = "Admin" });
+            }
+
+            return RedirectToAction("Index", "Home");
+        }
+
     }
 }

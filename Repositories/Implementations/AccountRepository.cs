@@ -45,5 +45,32 @@ namespace DoAnNhom08LTW.Repositories.Implementations
                 .OrderBy(t => t.Id)
                 .ToListAsync();
         }
+        // ==================== GOOGLE LOGIN ====================
+
+        // 7. Tìm tài khoản Google theo GoogleId
+        public async Task<TaiKhoanGoogle?> GetGoogleAccountAsync(
+            string googleId)
+        {
+            return await _context.TaiKhoanGoogles
+                .Include(x => x.TaiKhoan)
+                .FirstOrDefaultAsync(x => x.GoogleId == googleId);
+        }
+
+        // 8. Kiểm tra tài khoản đã liên kết Google chưa
+        public async Task<TaiKhoanGoogle?> GetGoogleByAccountIdAsync(
+            int accountId)
+        {
+            return await _context.TaiKhoanGoogles
+                .FirstOrDefaultAsync(
+                    x => x.MaTaiKhoanId == accountId);
+        }
+
+        // 9. Thêm liên kết Google
+        public async Task AddGoogleAccountAsync(
+            TaiKhoanGoogle googleAccount)
+        {
+            await _context.TaiKhoanGoogles
+                .AddAsync(googleAccount);
+        }
     }
 }

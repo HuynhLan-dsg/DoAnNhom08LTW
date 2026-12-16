@@ -1,9 +1,11 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Authorization;
+﻿using DoAnNhom08LTW.Filters;
 using DoAnNhom08LTW.Services.Interfaces;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
 namespace DoAnNhom08LTW.Controllers
 {
+    [BlockAdminFromUserArea]
     [Authorize]
     public class CartController : Controller
     {
