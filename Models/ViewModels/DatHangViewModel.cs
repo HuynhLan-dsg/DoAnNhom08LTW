@@ -33,9 +33,9 @@ namespace DoAnNhom08LTW.Models.ViewModels
             ErrorMessage = "Ghi chú không được quá 200 ký tự.")]
         public string? GhiChu { get; set; }
 
-        // Thanh toán khi nhận hàng
+        // Phương thức thanh toán (hỗ trợ cả COD và QR)
         [Required(ErrorMessage = "Vui lòng chọn phương thức thanh toán.")]
-        [RegularExpression(@"^COD$",
+        [RegularExpression(@"^(COD|QR)$",
             ErrorMessage = "Phương thức thanh toán không hợp lệ.")]
         public string PhuongThucThanhToan { get; set; } = "COD";
 

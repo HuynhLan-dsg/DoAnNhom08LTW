@@ -246,9 +246,7 @@
             'input[name="PhuongThucThanhToan"]:checked'
         );
 
-        if (!phuongThuc || phuongThuc.value != "COD")
-        {
-
+        if (!phuongThuc || (phuongThuc.value != "COD" && phuongThuc.value != "QR")) {
             hienThiLoiNhap(
                 "PhuongThucThanhToan",
                 "Vui lòng chọn phương thức thanh toán."
@@ -581,7 +579,9 @@
 
         ganNoiDung(
             "xac-nhan-phuong-thuc",
-            "Thanh toán khi nhận hàng"
+            duLieu.phuongThucThanhToan === "QR"
+                ? "Thanh toán chuyển khoản qua mã QR"
+                : "Thanh toán khi nhận hàng (COD)"
         );
 
         nutXacNhan.textContent =

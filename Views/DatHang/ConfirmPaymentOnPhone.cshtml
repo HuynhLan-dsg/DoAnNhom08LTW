@@ -1,0 +1,73 @@
+﻿@model DoAnNhom08LTW.Models.DonHang
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Xác nhận thanh toán</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .card {
+            background: #fff;
+            width: 100%;
+            max-width: 400px;
+            padding: 28px 22px;
+            border-radius: 14px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .amount {
+            font-size: 28px;
+            font-weight: bold;
+            color: #DB4444;
+            margin: 18px 0;
+        }
+
+        .btn-pay {
+            width: 100%;
+            padding: 15px;
+            background: #DB4444;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>EXCLUSIVE STORE</h2>
+        <p>Xác nhận thanh toán cho đơn hàng <strong>#DH@(Model.Id.ToString("D4"))</strong></p>
+        <div class="amount">@Model.TongTien.ToString("N0") VNĐ</div>
+
+        @if (Model.TrangThaiThanhToan == "DaThanhToan")
+        {
+            <p style="color: green; font-weight: bold;">Đơn hàng này đã được thanh toán!</p>
+        }
+        else
+        {
+            <form asp-action="ProcessPhonePayment" asp-controller="DatHang" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="orderId" value="@Model.Id" />
+                <button type="submit" class="btn-pay">XÁC NHẬN THANH TOÁN</button>
+            </form>
+        }
+    </div>
+</body>
+</html>

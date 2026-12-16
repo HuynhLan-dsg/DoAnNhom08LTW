@@ -34,8 +34,7 @@ namespace DoAnNhom08LTW.Services.Implementations
         }
 
         // Lấy thông tin đặt hàng
-        public DatHangViewModel? LayThongTinDatHang(
-            int maTaiKhoan)
+        public DatHangViewModel? LayThongTinDatHang(int maTaiKhoan)
         {
             var taiKhoan = _context.TaiKhoan
                 .AsNoTracking()
@@ -73,8 +72,7 @@ namespace DoAnNhom08LTW.Services.Implementations
             // Lấy thông tin voucher
             moHinh.VoucherId = gioHang.VoucherId;
             moHinh.MaVoucher = gioHang.MaVoucher;
-            moHinh.TienGiamVoucher =
-                gioHang.TienGiamVoucher;
+            moHinh.TienGiamVoucher = gioHang.TienGiamVoucher;
 
             return moHinh;
         }
@@ -100,24 +98,18 @@ namespace DoAnNhom08LTW.Services.Implementations
 
             string noiDung = File.ReadAllText(duongDan);
 
-            _danhSachDiaChi =
-                JsonSerializer.Deserialize
-                <List<TinhThanhViewModel>>(noiDung);
+            _danhSachDiaChi = JsonSerializer.Deserialize<List<TinhThanhViewModel>>(noiDung);
 
             if (_danhSachDiaChi == null)
             {
-                _danhSachDiaChi =
-                    new List<TinhThanhViewModel>();
+                _danhSachDiaChi = new List<TinhThanhViewModel>();
             }
 
             return _danhSachDiaChi;
         }
 
         // Kiểm tra và ghép địa chỉ giao hàng
-        public string? LayDiaChiGiao(
-            int maTinh,
-            int maXa,
-            string diaChiCuThe)
+        public string? LayDiaChiGiao(int maTinh, int maXa, string diaChiCuThe)
         {
             if (string.IsNullOrWhiteSpace(diaChiCuThe))
             {
@@ -126,16 +118,14 @@ namespace DoAnNhom08LTW.Services.Implementations
 
             var danhSach = LayDanhSachDiaChi();
 
-            var tinh = danhSach.FirstOrDefault(
-                t => t.MaTinh == maTinh);
+            var tinh = danhSach.FirstOrDefault(t => t.MaTinh == maTinh);
 
             if (tinh == null)
             {
                 return null;
             }
 
-            var xa = tinh.PhuongXas.FirstOrDefault(
-                x => x.MaXa == maXa);
+            var xa = tinh.PhuongXas.FirstOrDefault(x => x.MaXa == maXa);
 
             if (xa == null)
             {
@@ -148,16 +138,13 @@ namespace DoAnNhom08LTW.Services.Implementations
         }
 
         // Tính phí vận chuyển
-        public decimal TinhPhiVanChuyen(
-            int maTinh,
-            decimal tienSauGiam)
+        public decimal TinhPhiVanChuyen(int maTinh, decimal tienSauGiam)
         {
             var danhSach = LayDanhSachDiaChi();
 
             if (!danhSach.Any(t => t.MaTinh == maTinh))
             {
-                throw new ArgumentException(
-                    "Tỉnh/thành phố không hợp lệ.");
+                throw new ArgumentException("Tỉnh/thành phố không hợp lệ.");
             }
 
             // Miễn phí vận chuyển từ 1 triệu đồng
@@ -188,8 +175,7 @@ namespace DoAnNhom08LTW.Services.Implementations
         }
 
         // Trả kết quả thất bại
-        private KetQuaDatHangViewModel ThatBai(
-            string thongBao)
+        private KetQuaDatHangViewModel ThatBai(string thongBao)
         {
             return new KetQuaDatHangViewModel
             {
@@ -199,8 +185,7 @@ namespace DoAnNhom08LTW.Services.Implementations
         }
 
         // Trả kết quả đặt hàng thành công
-        private KetQuaDatHangViewModel ThanhCong(
-            DonHang donHang)
+        private KetQuaDatHangViewModel ThanhCong(DonHang donHang)
         {
             return new KetQuaDatHangViewModel
             {
@@ -212,48 +197,37 @@ namespace DoAnNhom08LTW.Services.Implementations
             };
         }
 
-        // So sánh giỏ hàng hiện tại với thông tin
-        // khách hàng đã xác nhận
-        private bool KiemTraThayDoiDonHang(
-            DatHangViewModel hienTai,
-            DatHangViewModel daXacNhan)
+        // So sánh giỏ hàng hiện tại với thông tin khách hàng đã xác nhận
+        private bool KiemTraThayDoiDonHang(DatHangViewModel hienTai, DatHangViewModel daXacNhan)
         {
-            if (hienTai.SanPhams.Count !=
-                daXacNhan.SanPhams.Count)
+            if (hienTai.SanPhams.Count != daXacNhan.SanPhams.Count)
             {
                 return true;
             }
 
-            if (hienTai.VoucherId !=
-                daXacNhan.VoucherId)
+            if (hienTai.VoucherId != daXacNhan.VoucherId)
             {
                 return true;
             }
 
-            if (hienTai.TienGiamVoucher !=
-                daXacNhan.TienGiamVoucher)
+            if (hienTai.TienGiamVoucher != daXacNhan.TienGiamVoucher)
             {
                 return true;
             }
 
-            if (hienTai.PhiVanChuyen !=
-                daXacNhan.PhiVanChuyen)
+            if (hienTai.PhiVanChuyen != daXacNhan.PhiVanChuyen)
             {
                 return true;
             }
 
-            if (hienTai.TongThanhToan !=
-                daXacNhan.TongThanhToan)
+            if (hienTai.TongThanhToan != daXacNhan.TongThanhToan)
             {
                 return true;
             }
 
             foreach (var sanPham in hienTai.SanPhams)
             {
-                var sanPhamCu =
-                    daXacNhan.SanPhams.FirstOrDefault(
-                        sp => sp.SanPhamId ==
-                              sanPham.SanPhamId);
+                var sanPhamCu = daXacNhan.SanPhams.FirstOrDefault(sp => sp.SanPhamId == sanPham.SanPhamId);
 
                 if (sanPhamCu == null)
                 {
@@ -270,26 +244,23 @@ namespace DoAnNhom08LTW.Services.Implementations
             return false;
         }
 
-        // Xử lý yêu cầu đặt hàng đã tồn tại
-        // Không tạo thêm đơn hàng khi gửi lại yêu cầu
-        private KetQuaDatHangViewModel XuLyDonHangCu(
-            DonHang donHang)
+        // Xử lý yêu cầu đặt hàng đã tồn tại - Không tạo thêm đơn hàng khi gửi lại yêu cầu
+        private KetQuaDatHangViewModel XuLyDonHangCu(DonHang donHang)
         {
             if (donHang.TrangThai == "DaHuy")
             {
                 return ThatBai("Đơn hàng đã bị hủy.");
             }
 
-            if (donHang.PhuongThucThanhToan != "COD")
+            if (donHang.PhuongThucThanhToan != "COD" && donHang.PhuongThucThanhToan != "QR")
             {
-                return ThatBai(
-                    "Phương thức thanh toán không hợp lệ.");
+                return ThatBai("Phương thức thanh toán không hợp lệ.");
             }
 
             return ThanhCong(donHang);
         }
 
-        // Tạo đơn hàng thanh toán khi nhận hàng
+        // Tạo đơn hàng (hỗ trợ cả COD và QR)
         public KetQuaDatHangViewModel TaoDonHangCOD(
             int maTaiKhoan,
             DatHangViewModel thongTin,
@@ -299,68 +270,52 @@ namespace DoAnNhom08LTW.Services.Implementations
             // Kiểm tra mã yêu cầu
             if (!Guid.TryParse(maYeuCau, out Guid ma))
             {
-                return ThatBai(
-                    "Yêu cầu đặt hàng không hợp lệ.");
+                return ThatBai("Yêu cầu đặt hàng không hợp lệ.");
             }
 
             maYeuCau = ma.ToString();
 
             if (maTaiKhoan <= 0)
             {
-                return ThatBai(
-                    "Vui lòng đăng nhập để đặt hàng.");
+                return ThatBai("Vui lòng đăng nhập để đặt hàng.");
             }
 
-            // Chỉ chấp nhận thanh toán khi nhận hàng
-            if (thongTin.PhuongThucThanhToan != "COD")
+            // Cho phép cả COD và QR
+            if (thongTin.PhuongThucThanhToan != "COD" && thongTin.PhuongThucThanhToan != "QR")
             {
-                return ThatBai(
-                    "Phương thức thanh toán không hợp lệ.");
+                return ThatBai("Phương thức thanh toán không hợp lệ.");
             }
 
-            if (thongTinDaXacNhan.PhuongThucThanhToan
-                != "COD")
+            if (thongTinDaXacNhan.PhuongThucThanhToan != "COD" && thongTinDaXacNhan.PhuongThucThanhToan != "QR")
             {
-                return ThatBai(
-                    "Phương thức thanh toán đã thay đổi.");
+                return ThatBai("Phương thức thanh toán đã thay đổi.");
             }
 
             // Kiểm tra họ tên
-            if (string.IsNullOrWhiteSpace(
-                thongTin.TenNguoiNhan) ||
+            if (string.IsNullOrWhiteSpace(thongTin.TenNguoiNhan) ||
                 thongTin.TenNguoiNhan.Trim().Length > 100)
             {
-                return ThatBai(
-                    "Họ tên người nhận không hợp lệ.");
+                return ThatBai("Họ tên người nhận không hợp lệ.");
             }
 
             // Kiểm tra số điện thoại
-            if (string.IsNullOrWhiteSpace(
-                thongTin.SoDienThoai) ||
-                !Regex.IsMatch(
-                    thongTin.SoDienThoai,
-                    @"^0[0-9]{9}$"))
+            if (string.IsNullOrWhiteSpace(thongTin.SoDienThoai) ||
+                !Regex.IsMatch(thongTin.SoDienThoai, @"^0[0-9]{9}$"))
             {
-                return ThatBai(
-                    "Số điện thoại phải gồm 10 chữ số "
-                    + "và bắt đầu bằng số 0.");
+                return ThatBai("Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0.");
             }
 
             // Kiểm tra địa chỉ cụ thể
-            if (string.IsNullOrWhiteSpace(
-                thongTin.DiaChiCuThe) ||
+            if (string.IsNullOrWhiteSpace(thongTin.DiaChiCuThe) ||
                 thongTin.DiaChiCuThe.Trim().Length > 150)
             {
-                return ThatBai(
-                    "Địa chỉ cụ thể không hợp lệ.");
+                return ThatBai("Địa chỉ cụ thể không hợp lệ.");
             }
 
             // Kiểm tra ghi chú
-            if (thongTin.GhiChu != null &&
-                thongTin.GhiChu.Length > 200)
+            if (thongTin.GhiChu != null && thongTin.GhiChu.Length > 200)
             {
-                return ThatBai(
-                    "Ghi chú không được quá 200 ký tự.");
+                return ThatBai("Ghi chú không được quá 200 ký tự.");
             }
 
             // Ghép địa chỉ giao hàng
@@ -369,38 +324,30 @@ namespace DoAnNhom08LTW.Services.Implementations
                 thongTin.MaXa,
                 thongTin.DiaChiCuThe);
 
-            if (diaChiGiao == null ||
-                diaChiGiao.Length > 255)
+            if (diaChiGiao == null || diaChiGiao.Length > 255)
             {
-                return ThatBai(
-                    "Địa chỉ giao hàng không hợp lệ.");
+                return ThatBai("Địa chỉ giao hàng không hợp lệ.");
             }
 
             DonHang? donHangMoi = null;
-
-            var danhSachDaMua =
-                new List<CartItemViewModel>();
+            var danhSachDaMua = new List<CartItemViewModel>();
 
             try
             {
                 // Bắt đầu transaction SQL
-                using var giaoDichSQL =
-                    _context.Database.BeginTransaction(
-                        IsolationLevel.Serializable);
+                using var giaoDichSQL = _context.Database.BeginTransaction(IsolationLevel.Serializable);
 
                 // Kiểm tra yêu cầu đã được xử lý chưa
                 var donHangCu = _context.DonHang
                     .AsNoTracking()
-                    .FirstOrDefault(dh =>
-                        dh.MaYeuCau == maYeuCau);
+                    .FirstOrDefault(dh => dh.MaYeuCau == maYeuCau);
 
                 if (donHangCu != null)
                 {
                     if (donHangCu.MaTaiKhoanId != maTaiKhoan ||
-                        donHangCu.PhuongThucThanhToan != "COD")
+                        (donHangCu.PhuongThucThanhToan != "COD" && donHangCu.PhuongThucThanhToan != "QR"))
                     {
-                        return ThatBai(
-                            "Yêu cầu đặt hàng không hợp lệ.");
+                        return ThatBai("Yêu cầu đặt hàng không hợp lệ.");
                     }
 
                     // Không tạo thêm đơn hàng
@@ -408,59 +355,42 @@ namespace DoAnNhom08LTW.Services.Implementations
                 }
 
                 // Kiểm tra lại giỏ hàng từ máy chủ
-                var moHinh =
-                    LayThongTinDatHang(maTaiKhoan);
+                var moHinh = LayThongTinDatHang(maTaiKhoan);
 
-                if (moHinh == null ||
-                    moHinh.SanPhams.Count == 0)
+                if (moHinh == null || moHinh.SanPhams.Count == 0)
                 {
-                    return ThatBai(
-                        "Giỏ hàng không còn hợp lệ.");
+                    return ThatBai("Giỏ hàng không còn hợp lệ.");
                 }
 
                 // Tính lại phí vận chuyển
-                moHinh.PhiVanChuyen =
-                    TinhPhiVanChuyen(
-                        thongTin.MaTinh,
-                        moHinh.TienSauGiam);
+                moHinh.PhiVanChuyen = TinhPhiVanChuyen(
+                    thongTin.MaTinh,
+                    moHinh.TienSauGiam);
 
                 // Kiểm tra thay đổi thông tin đơn hàng
-                if (KiemTraThayDoiDonHang(
-                    moHinh,
-                    thongTinDaXacNhan))
+                if (KiemTraThayDoiDonHang(moHinh, thongTinDaXacNhan))
                 {
-                    return ThatBai(
-                        "Thông tin đơn hàng đã thay đổi. "
-                        + "Vui lòng kiểm tra và xác nhận lại.");
+                    return ThatBai("Thông tin đơn hàng đã thay đổi. Vui lòng kiểm tra và xác nhận lại.");
                 }
 
                 // Kiểm tra lại tồn kho
-                foreach (var muc in moHinh.SanPhams
-                    .OrderBy(sp => sp.SanPhamId))
+                foreach (var muc in moHinh.SanPhams.OrderBy(sp => sp.SanPhamId))
                 {
                     var sanPham = _context.SanPham
                         .Include(sp => sp.DanhMuc)
-                        .FirstOrDefault(sp =>
-                            sp.Id == muc.SanPhamId);
+                        .FirstOrDefault(sp => sp.Id == muc.SanPhamId);
 
                     if (sanPham == null ||
                         !sanPham.DangBan ||
                         sanPham.DanhMuc == null ||
                         !sanPham.DanhMuc.DangHoatDong)
                     {
-                        return ThatBai(
-                            "Sản phẩm " +
-                            muc.TenSanPham +
-                            " hiện không còn được bán.");
+                        return ThatBai("Sản phẩm " + muc.TenSanPham + " hiện không còn được bán.");
                     }
 
-                    if (muc.SoLuong <= 0 ||
-                        sanPham.SoLuongTon < muc.SoLuong)
+                    if (muc.SoLuong <= 0 || sanPham.SoLuongTon < muc.SoLuong)
                     {
-                        return ThatBai(
-                            "Sản phẩm " +
-                            muc.TenSanPham +
-                            " không đủ số lượng tồn kho.");
+                        return ThatBai("Sản phẩm " + muc.TenSanPham + " không đủ số lượng tồn kho.");
                     }
 
                     // Trừ tồn kho khi đặt hàng
@@ -470,82 +400,49 @@ namespace DoAnNhom08LTW.Services.Implementations
                 // Kiểm tra và trừ lượt sử dụng voucher
                 if (moHinh.VoucherId.HasValue)
                 {
-                    var voucher = _context.Voucher
-                        .FirstOrDefault(v =>
-                            v.Id == moHinh.VoucherId.Value);
+                    var voucher = _context.Voucher.FirstOrDefault(v => v.Id == moHinh.VoucherId.Value);
 
                     if (voucher == null)
                     {
-                        return ThatBai(
-                            "Voucher không còn tồn tại.");
+                        return ThatBai("Voucher không còn tồn tại.");
                     }
 
-                    string loiVoucher =
-                        _dichVuVoucher.KiemTraVoucher(
-                            voucher,
-                            moHinh.TamTinh);
+                    string loiVoucher = _dichVuVoucher.KiemTraVoucher(voucher, moHinh.TamTinh);
 
                     if (!string.IsNullOrEmpty(loiVoucher))
                     {
                         return ThatBai(loiVoucher);
                     }
 
-                    decimal tienGiam =
-                        _dichVuVoucher.TinhTienGiam(
-                            voucher,
-                            moHinh.TamTinh);
+                    decimal tienGiam = _dichVuVoucher.TinhTienGiam(voucher, moHinh.TamTinh);
 
-                    if (tienGiam !=
-                        moHinh.TienGiamVoucher)
+                    if (tienGiam != moHinh.TienGiamVoucher)
                     {
-                        return ThatBai(
-                            "Giá trị voucher đã thay đổi. "
-                            + "Vui lòng xác nhận lại.");
+                        return ThatBai("Giá trị voucher đã thay đổi. Vui lòng xác nhận lại.");
                     }
 
                     voucher.SoLuong -= 1;
                 }
 
                 // Thời gian theo giờ Việt Nam
-                DateTime thoiGian =
-                    DateTime.UtcNow.AddHours(7);
+                DateTime thoiGian = DateTime.UtcNow.AddHours(7);
 
                 // Tạo đơn hàng
                 donHangMoi = new DonHang
                 {
                     MaTaiKhoanId = maTaiKhoan,
-
                     NgayDat = thoiGian,
-
-                    TenNguoiNhan =
-                        thongTin.TenNguoiNhan.Trim(),
-
-                    SoDienThoai =
-                        thongTin.SoDienThoai,
-
+                    TenNguoiNhan = thongTin.TenNguoiNhan.Trim(),
+                    SoDienThoai = thongTin.SoDienThoai,
                     DiaChiGiao = diaChiGiao,
-
                     GhiChu = thongTin.GhiChu?.Trim(),
-
-                    TongTien =
-                        moHinh.TongThanhToan,
-
-                    PhiVanChuyen =
-                        moHinh.PhiVanChuyen,
-
-                    MaVoucherId =
-                        moHinh.VoucherId,
-
-                    TienGiamVoucher =
-                        moHinh.TienGiamVoucher,
-
-                    PhuongThucThanhToan = "COD",
-
-                    TrangThaiThanhToan =
-                        "ChuaThanhToan",
-
+                    TongTien = moHinh.TongThanhToan,
+                    PhiVanChuyen = moHinh.PhiVanChuyen,
+                    MaVoucherId = moHinh.VoucherId,
+                    TienGiamVoucher = moHinh.TienGiamVoucher,
+                    PhuongThucThanhToan = thongTin.PhuongThucThanhToan,
+                    TrangThaiThanhToan = "ChuaThanhToan",
                     TrangThai = "ChoXacNhan",
-
                     MaYeuCau = maYeuCau
                 };
 
@@ -560,12 +457,8 @@ namespace DoAnNhom08LTW.Services.Implementations
                     var chiTiet = new ChiTietDonHang
                     {
                         MaDonHangId = donHangMoi.Id,
-
-                        MaSanPhamId =
-                            sanPham.SanPhamId,
-
+                        MaSanPhamId = sanPham.SanPhamId,
                         SoLuong = sanPham.SoLuong,
-
                         DonGia = sanPham.DonGia
                     };
 
@@ -580,19 +473,13 @@ namespace DoAnNhom08LTW.Services.Implementations
                 var thongBao = new ThongBao
                 {
                     MaTaiKhoanId = donHangMoi!.MaTaiKhoanId,
-
                     MaDonHangId = donHangMoi.Id,
-
                     TieuDe = "Đặt hàng thành công",
-
                     NoiDung = "Bạn đã đặt đơn hàng "
                         + donHangMoi.MaDonHang
                         + " thành công. Đơn hàng đang chờ cửa hàng xác nhận.",
-
                     LoaiThongBao = "DatHangThanhCong",
-
                     DaDoc = false,
-
                     NgayTao = DateTime.Now
                 };
 
@@ -607,27 +494,21 @@ namespace DoAnNhom08LTW.Services.Implementations
             {
                 _context.ChangeTracker.Clear();
 
-                _ghiLog.LogError(
-                    loi,
-                    "Lỗi khi tạo đơn hàng COD.");
+                _ghiLog.LogError(loi, "Lỗi khi tạo đơn hàng.");
 
-                return ThatBai(
-                    "Chưa thể xác nhận kết quả đặt hàng. "
-                    + "Vui lòng thử lại cùng yêu cầu.");
+                return ThatBai("Chưa thể xác nhận kết quả đặt hàng. Vui lòng thử lại cùng yêu cầu.");
             }
             finally
             {
                 _context.ChangeTracker.Clear();
             }
 
-            // Chỉ cập nhật giỏ hàng sau khi SQL
-            // đã lưu đơn hàng thành công
+            // Chỉ cập nhật giỏ hàng sau khi SQL đã lưu đơn hàng thành công
             try
             {
                 foreach (var sanPham in danhSachDaMua)
                 {
-                    _dichVuGioHang.XoaSanPham(
-                        sanPham.SanPhamId);
+                    _dichVuGioHang.XoaSanPham(sanPham.SanPhamId);
                 }
 
                 _dichVuGioHang.BoVoucher();
@@ -635,19 +516,14 @@ namespace DoAnNhom08LTW.Services.Implementations
             catch (Exception loi)
             {
                 // Đơn hàng đã lưu nên không báo thất bại
-                _ghiLog.LogWarning(
-                    loi,
-                    "Đã tạo đơn hàng nhưng chưa "
-                    + "cập nhật được giỏ hàng.");
+                _ghiLog.LogWarning(loi, "Đã tạo đơn hàng nhưng chưa cập nhật được giỏ hàng.");
             }
 
             return ThanhCong(donHangMoi!);
         }
 
         // Lấy đơn hàng thuộc tài khoản đang đăng nhập
-        public DonHang? LayDonHang(
-            int donHangId,
-            int maTaiKhoan)
+        public DonHang? LayDonHang(int donHangId, int maTaiKhoan)
         {
             return _context.DonHang
                 .AsNoTracking()
