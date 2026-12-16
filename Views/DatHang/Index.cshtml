@@ -177,22 +177,27 @@
                         Phương thức thanh toán
                     </h2>
 
-                    <!-- Thanh toán khi nhận hàng -->
+                    <!-- 1. Thanh toán khi nhận hàng (COD) -->
                     <label class="dat_hang_phuong_thuc">
-
                         <input type="radio"
                                name="PhuongThucThanhToan"
                                value="COD"
                                checked />
-
                         <div>
-                            <strong>
-                                Thanh toán khi nhận hàng
-                            </strong>
-
+                            <strong>Thanh toán khi nhận hàng</strong>
                             <p>Thanh toán tiền mặt (COD)</p>
                         </div>
+                    </label>
 
+                    <!-- 2. Thanh toán chuyển khoản qua mã QR -->
+                    <label class="dat_hang_phuong_thuc">
+                        <input type="radio"
+                               name="PhuongThucThanhToan"
+                               value="QR" />
+                        <div>
+                            <strong>Thanh toán chuyển khoản qua mã QR</strong>
+                            <p>Quét mã QR bằng điện thoại để thanh toán ngay</p>
+                        </div>
                     </label>
 
                     <span id="loi-PhuongThucThanhToan"

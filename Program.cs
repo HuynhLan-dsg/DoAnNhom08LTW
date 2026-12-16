@@ -1,4 +1,5 @@
 ﻿using DoAnNhom08LTW.Data;
+using DoAnNhom08LTW.Hubs;
 using DoAnNhom08LTW.Middleware;
 using DoAnNhom08LTW.Repositories.Implementations;
 using DoAnNhom08LTW.Repositories.Interfaces;
@@ -105,6 +106,9 @@ namespace DoAnNhom08LTW
 
             builder.Services.AddSession();
 
+            //dang ky
+            builder.Services.AddSignalR();
+
             var app = builder.Build();
 
             app.UseMiddleware<ExceptionMiddleware>();
@@ -126,6 +130,8 @@ namespace DoAnNhom08LTW
             app.UseAuthentication();
 
             app.UseAuthorization();
+
+            app.MapHub<PaymentHub>("/paymentHub");
 
             app.MapControllerRoute(
                 name: "areas",

@@ -1,0 +1,39 @@
+﻿@{
+    ViewData["Title"] = "Thanh toán QR Code";
+    Layout = "~/Views/Shared/_Layout_user.cshtml";
+}
+
+<div style="max-width: 480px; margin: 60px auto; padding: 35px; background: #fff; border-radius: 12px; box-shadow: 0 8px 25px rgba(0,0,0,0.08); text-align: center;">
+    <h3 style="color: #111; font-weight: 700;">Quét mã QR để thanh toán</h3>
+    <p style="color: #666; font-size: 14px;">Mã đơn hàng: <strong>#DH@(((int)ViewBag.OrderId).ToString("D4"))</strong></p>
+
+    <div style="margin: 20px auto; padding: 15px; border: 2px dashed #DB4444; border-radius: 10px; display: inline-block;">
+        <img src="@ViewBag.QrCodeImage" alt="QR Thanh Toán" style="width: 240px; height: 240px;" />
+    </div>
+
+    <h4 style="color: #DB4444; margin: 15px 0;">Số tiền: @(((decimal)ViewBag.TongTien).ToString("N0")) VNĐ</h4>
+    <p style="font-size: 13px; color: #888;">
+        Dùng camera điện thoại quét mã trên và bấm xác nhận. Trang web sẽ tự động chuyển ngay sau khi thanh toán hoàn tất...
+    </p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
+<script>
+    const orderId = "@ViewBag.OrderId";
+    const connection = new signalR.HubConnectionBuilder()
+        .withUrl("/paymentHub")
+        .withAutomaticReconnect()
+        .build();
+
+    connection.on("ReceivePaymentSuccess", function (paidOrderId) {
+        if (paidOrderId.toString() === orderId) {
+            window.location.href = "/DatHang/PaymentSuccess?orderId=" + paidOrderId;
+        }
+    });
+
+    connection.start().then(function () {
+        connection.invoke("JoinOrderGroup", orderId);
+    }).catch(function (err) {
+        console.error("Lỗi kết nối SignalR:", err.toString());
+    });
+</script>
