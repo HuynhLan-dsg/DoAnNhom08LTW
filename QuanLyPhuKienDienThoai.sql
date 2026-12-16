@@ -251,7 +251,8 @@ CREATE TABLE dbo.DonHang
         PhuongThucThanhToan IN
         (
             'COD',
-            'ChuyenKhoan'
+            'ChuyenKhoan',
+            'QR'
         )
     ),
 

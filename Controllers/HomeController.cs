@@ -1,10 +1,12 @@
-﻿using System.Diagnostics;
+﻿using DoAnNhom08LTW.Filters;
 using DoAnNhom08LTW.Models;
 using DoAnNhom08LTW.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using System.Diagnostics;
 
 namespace DoAnNhom08LTW.Controllers
 {
+    [BlockAdminFromUserArea]
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;

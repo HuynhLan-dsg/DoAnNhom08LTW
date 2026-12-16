@@ -1,10 +1,12 @@
-﻿using DoAnNhom08LTW.Services.Interfaces;
+﻿using DoAnNhom08LTW.Filters;
+using DoAnNhom08LTW.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 
 namespace DoAnNhom08LTW.Controllers
 {
+    [BlockAdminFromUserArea]
     [Authorize]
     public class OrderController : Controller
     {
