@@ -8,6 +8,10 @@ namespace DoAnNhom08LTW.Models.ViewModels.Admin
         public const string DaGiao = "DaGiao";
         public const string DaHuy = "DaHuy";
 
+        public const string ChuaThanhToan = "ChuaThanhToan";
+        public const string DaThanhToan = "DaThanhToan";
+        public const string DaHoanTien = "DaHoanTien";
+
         public static readonly string[] AllStatuses =
         {
             ChoXacNhan,
@@ -16,6 +20,63 @@ namespace DoAnNhom08LTW.Models.ViewModels.Admin
             DaGiao,
             DaHuy
         };
+
+        public static readonly string[] AllPaymentStatuses =
+        {
+            ChuaThanhToan,
+            DaThanhToan,
+            DaHoanTien
+        };
+
+        public static string NormalizePaymentStatus(string? paymentStatus)
+        {
+            if (string.IsNullOrWhiteSpace(paymentStatus)) return ChuaThanhToan;
+
+            var trimmed = paymentStatus.Trim();
+            return trimmed.ToLowerInvariant() switch
+            {
+                "chuathanhtoan" or "chưa thanh toán" => ChuaThanhToan,
+                "dathanhtoan" or "đã thanh toán" => DaThanhToan,
+                "dahoantien" or "đã hoàn tiền" => DaHoanTien,
+                _ => trimmed
+            };
+        }
+
+        public static string GetPaymentStatusDisplayName(string? paymentStatus)
+        {
+            return NormalizePaymentStatus(paymentStatus) switch
+            {
+                ChuaThanhToan => "Chưa thanh toán",
+                DaThanhToan => "Đã thanh toán",
+                DaHoanTien => "Đã hoàn tiền",
+                _ => paymentStatus ?? "Không xác định"
+            };
+        }
+
+        public static string GetPaymentMethodDisplayName(string? paymentMethod)
+        {
+            if (string.IsNullOrWhiteSpace(paymentMethod)) return "Không xác định";
+
+            return paymentMethod.Trim().ToLowerInvariant() switch
+            {
+                "cod" => "COD (Thanh toán khi nhận hàng)",
+                "chuyenkhoan" => "Chuyển khoản",
+                "qr" => "Quét mã QR",
+                _ => paymentMethod.Trim()
+            };
+        }
+
+        public static string GetCancelActorDisplayName(string? nguoiHuy)
+        {
+            if (string.IsNullOrWhiteSpace(nguoiHuy)) return "Không có thông tin";
+
+            return nguoiHuy.Trim().ToLowerInvariant() switch
+            {
+                "admin" => "Admin (Cửa hàng)",
+                "khachhang" => "Khách hàng",
+                _ => nguoiHuy.Trim()
+            };
+        }
 
         public static string Normalize(string? status)
         {

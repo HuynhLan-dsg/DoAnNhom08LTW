@@ -10,6 +10,7 @@
     var viCulture = CultureInfo.GetCultureInfo("vi-VN");
     string? currentStatus = ViewBag.Status as string;
     string? keyword = ViewBag.Keyword as string;
+    string? currentPaymentStatus = ViewBag.PaymentStatus as string;
     var currentUrl = Context.Request.Path + Context.Request.QueryString;
 }
 
@@ -37,38 +38,62 @@
                 {
                     <input type="hidden" name="status" value="@currentStatus" />
                 }
-                <input type="text" name="keyword" value="@keyword" class="form-control form-control-sm" style="width: 260px;"
+                <input type="text" name="keyword" value="@keyword" class="form-control form-control-sm" style="width: 240px;"
                        placeholder="Tìm mã đơn, tên khách, SĐT..." />
+                <select name="paymentStatus" class="form-select form-select-sm w-auto">
+                    <option value="">Tất cả thanh toán</option>
+                    @foreach (var ps in OrderStatusHelper.AllPaymentStatuses)
+                    {
+                        bool isPaymentSelected = !string.IsNullOrWhiteSpace(currentPaymentStatus) &&
+                                                 OrderStatusHelper.NormalizePaymentStatus(currentPaymentStatus) == ps;
+                        <option value="@ps" selected="@isPaymentSelected">@OrderStatusHelper.GetPaymentStatusDisplayName(ps)</option>
+                    }
+                </select>
                 <button type="submit" class="btn btn-sm btn-outline-secondary">
                     <i class="bi bi-search"></i> Tìm kiếm
                 </button>
-                @if (!string.IsNullOrWhiteSpace(keyword) || !string.IsNullOrWhiteSpace(currentStatus))
+                @if (!string.IsNullOrWhiteSpace(keyword) || !string.IsNullOrWhiteSpace(currentStatus) || !string.IsNullOrWhiteSpace(currentPaymentStatus))
                 {
                     <a asp-area="Admin" asp-controller="Order" asp-action="Index" class="btn btn-sm btn-light border">Đặt lại</a>
                 }
             </form>
         </div>
 
-        <ul class="nav nav-pills gap-2">
-            <li class="nav-item">
-                <a asp-area="Admin" asp-controller="Order" asp-action="Index" asp-route-keyword="@keyword"
-                   class="nav-link py-1 px-3 small @(string.IsNullOrWhiteSpace(currentStatus) ? "active bg-danger" : "text-dark bg-light")">
-                    Tất cả
-                </a>
-            </li>
-            @foreach (var st in OrderStatusHelper.AllStatuses)
-            {
-                bool isSelected = !string.IsNullOrWhiteSpace(currentStatus) &&
-                                  OrderStatusHelper.Normalize(currentStatus) == st;
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <ul class="nav nav-pills gap-2">
                 <li class="nav-item">
                     <a asp-area="Admin" asp-controller="Order" asp-action="Index"
-                       asp-route-status="@st" asp-route-keyword="@keyword"
-                       class="nav-link py-1 px-3 small @(isSelected ? "active bg-danger" : "text-dark bg-light")">
-                        @OrderStatusHelper.GetDisplayName(st)
+                       asp-route-keyword="@keyword" asp-route-paymentStatus="@currentPaymentStatus"
+                       class="nav-link py-1 px-3 small @(string.IsNullOrWhiteSpace(currentStatus) ? "active bg-danger" : "text-dark bg-light")">
+                        Tất cả
                     </a>
                 </li>
+                @foreach (var st in OrderStatusHelper.AllStatuses)
+                {
+                    bool isSelected = !string.IsNullOrWhiteSpace(currentStatus) &&
+                                      OrderStatusHelper.Normalize(currentStatus) == st;
+                    <li class="nav-item">
+                        <a asp-area="Admin" asp-controller="Order" asp-action="Index"
+                           asp-route-status="@st" asp-route-keyword="@keyword" asp-route-paymentStatus="@currentPaymentStatus"
+                           class="nav-link py-1 px-3 small @(isSelected ? "active bg-danger" : "text-dark bg-light")">
+                            @OrderStatusHelper.GetDisplayName(st)
+                        </a>
+                    </li>
+                }
+            </ul>
+
+            @{
+                bool isUnpaidOnly = !string.IsNullOrWhiteSpace(currentPaymentStatus) &&
+                                    OrderStatusHelper.NormalizePaymentStatus(currentPaymentStatus) == OrderStatusHelper.ChuaThanhToan;
             }
-        </ul>
+            <a asp-area="Admin" asp-controller="Order" asp-action="Index"
+               asp-route-status="@currentStatus"
+               asp-route-keyword="@keyword"
+               asp-route-paymentStatus="@(isUnpaidOnly ? null : OrderStatusHelper.ChuaThanhToan)"
+               class="btn btn-sm @(isUnpaidOnly ? "btn-danger" : "btn-outline-danger")">
+                <i class="bi bi-cash-coin me-1"></i>Chưa thanh toán
+            </a>
+        </div>
     </div>
 
     <div class="card-body p-0">
@@ -80,6 +105,7 @@
                         <th>Người nhận / Khách hàng</th>
                         <th>Ngày đặt</th>
                         <th>Thanh toán</th>
+                        <th>Trạng thái thanh toán</th>
                         <th>Tổng tiền</th>
                         <th>Trạng thái</th>
                         <th class="text-end pe-4">Thao tác</th>
@@ -98,7 +124,8 @@
                                     <small class="text-muted">@order.SoDienThoai</small>
                                 </td>
                                 <td>@order.NgayDat.ToString("dd/MM/yyyy HH:mm")</td>
-                                <td>@order.PhuongThucThanhToan</td>
+                                <td>@OrderStatusHelper.GetPaymentMethodDisplayName(order.PhuongThucThanhToan)</td>
+                                <td>@OrderStatusHelper.GetPaymentStatusDisplayName(order.TrangThaiThanhToan)</td>
                                 <td class="fw-semibold text-danger">@order.TongTien.ToString("N0", viCulture) ₫</td>
                                 <td>@OrderStatusHelper.GetDisplayName(order.TrangThai)</td>
                                 <td class="text-end pe-4">
@@ -164,7 +191,7 @@
                     else
                     {
                         <tr>
-                            <td colspan="7" class="text-center text-muted py-4">Không tìm thấy đơn hàng nào.</td>
+                            <td colspan="8" class="text-center text-muted py-4">Không tìm thấy đơn hàng nào.</td>
                         </tr>
                     }
                 </tbody>
@@ -186,11 +213,11 @@
                 </div>
                 <div class="modal-body">
                     <p class="small text-muted">
-                        Khi hủy đơn hàng, số lượng sản phẩm trong đơn sẽ tự động được hoàn lại vào tồn kho.
+                        Khi hủy đơn hàng, hệ thống sẽ tự động hoàn lại tồn kho, hoàn lượt voucher (nếu có) và gửi thông báo cho khách hàng.
                     </p>
                     <div class="mb-0">
                         <label for="cancelReason" class="form-label fw-medium">Lý do hủy (tùy chọn)</label>
-                        <textarea name="reason" id="cancelReason" rows="3" class="form-control" placeholder="Nhập lý do hủy đơn..."></textarea>
+                        <textarea name="reason" id="cancelReason" rows="3" maxlength="500" class="form-control" placeholder="Nhập lý do hủy đơn..."></textarea>
                     </div>
                 </div>
                 <div class="modal-footer">

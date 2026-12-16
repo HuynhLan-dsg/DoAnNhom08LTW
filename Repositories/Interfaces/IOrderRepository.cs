@@ -5,7 +5,7 @@ namespace DoAnNhom08LTW.Repositories.Interfaces
 {
     public interface IOrderRepository
     {
-        Task<IEnumerable<DonHang>> GetAllAsync(string? status = null, string? keyword = null);
+        Task<IEnumerable<DonHang>> GetAllAsync(string? status = null, string? keyword = null, string? paymentStatus = null);
         Task<IEnumerable<DonHang>> GetByUserIdAsync(int userId);
         Task<DonHang?> GetByIdAsync(int id);
         Task<DonHang?> GetByIdWithDetailsAsync(int id);

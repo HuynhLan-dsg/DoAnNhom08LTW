@@ -20,12 +20,13 @@ namespace DoAnNhom08LTW.Areas.Admin.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Index(string? status, string? keyword)
+        public async Task<IActionResult> Index(string? status, string? keyword, string? paymentStatus)
         {
             ViewBag.Status = status;
             ViewBag.Keyword = keyword;
+            ViewBag.PaymentStatus = paymentStatus;
 
-            var orders = await _orderService.GetAllOrdersAsync(status, keyword);
+            var orders = await _orderService.GetAllOrdersAsync(status, keyword, paymentStatus);
             return View(orders);
         }
 

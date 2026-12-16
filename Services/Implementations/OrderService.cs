@@ -22,9 +22,9 @@ namespace DoAnNhom08LTW.Services.Implementations
         }
 
         public async Task<IEnumerable<DonHang>> GetAllOrdersAsync(
-            string? status = null, string? keyword = null)
+            string? status = null, string? keyword = null, string? paymentStatus = null)
         {
-            return await _orderRepository.GetAllAsync(status, keyword);
+            return await _orderRepository.GetAllAsync(status, keyword, paymentStatus);
         }
 
         public async Task<IEnumerable<DonHang>> GetOrdersByUserAsync(

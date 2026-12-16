@@ -15,10 +15,11 @@ namespace DoAnNhom08LTW.Repositories.Implementations
             _context = context;
         }
 
-        public async Task<IEnumerable<DonHang>> GetAllAsync(string? status = null, string? keyword = null)
+        public async Task<IEnumerable<DonHang>> GetAllAsync(string? status = null, string? keyword = null, string? paymentStatus = null)
         {
             var query = _context.DonHang
                 .Include(d => d.TaiKhoan)
+                .Include(d => d.Voucher)
                 .Include(d => d.ChiTietDonHangs!)
                     .ThenInclude(ct => ct.SanPham)
                 .AsQueryable();
@@ -27,6 +28,12 @@ namespace DoAnNhom08LTW.Repositories.Implementations
             {
                 var aliases = OrderStatusHelper.GetStatusAliases(status);
                 query = query.Where(d => aliases.Contains(d.TrangThai));
+            }
+
+            if (!string.IsNullOrWhiteSpace(paymentStatus))
+            {
+                var normalizedPaymentStatus = OrderStatusHelper.NormalizePaymentStatus(paymentStatus);
+                query = query.Where(d => d.TrangThaiThanhToan == normalizedPaymentStatus);
             }
 
             if (!string.IsNullOrWhiteSpace(keyword))
@@ -65,6 +72,7 @@ namespace DoAnNhom08LTW.Repositories.Implementations
         {
             return await _context.DonHang
                 .Include(d => d.TaiKhoan)
+                .Include(d => d.Voucher)
                 .Include(d => d.ChiTietDonHangs!)
                     .ThenInclude(ct => ct.SanPham)
                 .FirstOrDefaultAsync(d => d.Id == id);
@@ -91,19 +99,28 @@ namespace DoAnNhom08LTW.Repositories.Implementations
             return await _context.DonHang.CountAsync(d => aliases.Contains(d.TrangThai));
         }
 
-        public async Task<decimal> GetTotalRevenueAsync()
+        private IQueryable<DonHang> QueryRealizedRevenueOrders()
         {
             var cancelledStatuses = OrderStatusHelper.GetStatusAliases(OrderStatusHelper.DaHuy);
-            return await _context.DonHang
-                .Where(d => !cancelledStatuses.Contains(d.TrangThai))
+            var deliveredStatuses = OrderStatusHelper.GetStatusAliases(OrderStatusHelper.DaGiao);
+
+            return _context.DonHang.Where(d =>
+                !cancelledStatuses.Contains(d.TrangThai)
+                && d.TrangThaiThanhToan != OrderStatusHelper.DaHoanTien
+                && (d.TrangThaiThanhToan == OrderStatusHelper.DaThanhToan
+                    || deliveredStatuses.Contains(d.TrangThai)));
+        }
+
+        public async Task<decimal> GetTotalRevenueAsync()
+        {
+            return await QueryRealizedRevenueOrders()
                 .SumAsync(d => (decimal?)d.TongTien) ?? 0m;
         }
 
         public async Task<List<MonthlyRevenueItem>> GetMonthlyRevenueAsync(int year)
         {
-            var cancelledStatuses = OrderStatusHelper.GetStatusAliases(OrderStatusHelper.DaHuy);
-            var grouped = await _context.DonHang
-                .Where(d => d.NgayDat.Year == year && !cancelledStatuses.Contains(d.TrangThai))
+            var grouped = await QueryRealizedRevenueOrders()
+                .Where(d => d.NgayDat.Year == year)
                 .GroupBy(d => d.NgayDat.Month)
                 .Select(g => new MonthlyRevenueItem
                 {
